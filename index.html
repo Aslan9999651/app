@@ -14,37 +14,19 @@
 
     <title>Binance</title>
     <style>
-        /* تعريف خط BinancePlex بجميع الأوزان الجديدة داخل مجلد Binance PLEX */
+        /* خط التاريخ والوقت: Metropolis-Medium.otf */
         @font-face {
-            font-family: 'Binance PLEX';
-            src: url('Binance PLEX/BinancePlex-Light.woff2') format('woff2');
-            font-weight: 300;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        @font-face {
-            font-family: 'Binance PLEX';
-            src: url('Binance PLEX/BinancePlex-Regular.woff2') format('woff2'),
-                 url('Binance PLEX/BinancePlex-Regular.otf') format('opentype');
-            font-weight: 400;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        @font-face {
-            font-family: 'Binance PLEX';
-            src: url('Binance PLEX/BinancePlex-Medium.woff2') format('woff2'),
-                 url('Binance PLEX/BinancePlex-Medium.otf') format('opentype');
+            font-family: 'MetropolisDateTime';
+            src: url('Binance PLEX/Metropolis-Medium.otf') format('opentype');
             font-weight: 500;
             font-style: normal;
             font-display: swap;
         }
 
+        /* خط المبلغ والـ USDT والمبالغ الرقمية: Metropolis-SemiBold.otf */
         @font-face {
-            font-family: 'Binance PLEX';
-            src: url('Binance PLEX/BinancePlex-SemiBold.woff2') format('woff2'),
-                 url('Binance PLEX/BinancePlex-SemiBold.otf') format('opentype');
+            font-family: 'MetropolisAmount';
+            src: url('Binance PLEX/Metropolis-SemiBold.otf') format('opentype');
             font-weight: 600 700;
             font-style: normal;
             font-display: swap;
@@ -62,8 +44,9 @@
             --border-line: #2E3744;
             --green-status: #0ECB81;
             --yellow-status: #F0B90B;
-            --font-binance-ar: "Binance PLEX", -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "SF Arabic", "SF Pro Text", "SF Pro Display", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
-            --font-binance-num: "Binance PLEX", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+            --font-binance-ar: -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "SF Arabic", "SF Pro Text", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+            --font-binance-num: "MetropolisAmount", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+            --font-binance-datetime: "MetropolisDateTime", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
         }
 
         * {
@@ -151,9 +134,9 @@
         }
 
         .ios-time {
-            font-family: var(--font-binance-num);
+            font-family: var(--font-binance-datetime);
             font-size: 15.5px;
-            font-weight: 600;
+            font-weight: 500;
             color: #FFFFFF;
             letter-spacing: -0.3px;
             line-height: 1;
@@ -252,6 +235,10 @@
             color: var(--text-primary);
             letter-spacing: -0.2px;
         }
+        .header-title .q-dynamic-token-txt {
+            font-family: var(--font-binance-num);
+            font-weight: 600;
+        }
 
         /* --- محتوى الحقول الرئيسية --- */
         .scroll-content {
@@ -338,8 +325,11 @@
             border-radius: 6px;
             font-family: var(--font-binance-num);
             font-size: 13px;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-primary);
+        }
+        .token-pill span:not(.token-dot) {
+            font-family: var(--font-binance-num);
         }
         .token-dot {
             width: 8px;
@@ -375,7 +365,8 @@
             font-size: 12.5px;
         }
         .balance-label { color: var(--text-secondary); }
-        .balance-value {
+        .balance-value,
+        .balance-value span {
             color: var(--text-primary);
             font-family: var(--font-binance-num);
             font-weight: 600;
@@ -414,22 +405,28 @@
             color: var(--text-secondary);
         }
 
-        .receive-amount {
+        .receive-amount,
+        .receive-amount span {
             font-family: var(--font-binance-num);
             font-size: 19px;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-primary);
             direction: ltr;
             text-align: right;
         }
-        .receive-amount span {
+        .receive-amount span:not(#quantum-net-result) {
             font-size: 13px;
             font-weight: 600;
         }
 
-        .fee-subtext {
+        .fee-subtext,
+        .fee-subtext span {
             font-size: 11.5px;
             color: var(--text-secondary);
+        }
+        .fee-subtext span.q-dynamic-token-txt {
+            font-family: var(--font-binance-num);
+            font-weight: 600;
         }
 
         .btn-primary-yellow {
@@ -530,7 +527,7 @@
         .modal-amount-val {
             font-family: var(--font-binance-num);
             font-size: 26px;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-primary);
             direction: ltr;
         }
@@ -585,7 +582,7 @@
         }
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* --- شاشة "جارٍ مُعالجة السحب" بخط Binance PLEX --- */
+        /* --- شاشة "جارٍ مُعالجة السحب" --- */
         .processing-screen {
             position: absolute;
             top: 0;
@@ -647,10 +644,11 @@
             line-height: 1.4;
         }
 
+        /* المبلغ والـ USDT بخط Metropolis-SemiBold.otf */
         .proc-amount {
             font-family: var(--font-binance-num);
             font-size: 30px;
-            font-weight: 700;
+            font-weight: 600;
             color: #EAECEF;
             direction: ltr;
             margin-bottom: 20px;
@@ -658,6 +656,7 @@
             line-height: 1.2;
         }
 
+        /* التاريخ والوقت بخط Metropolis-Medium.otf */
         .proc-time-line {
             font-family: var(--font-binance-ar);
             font-size: 14px;
@@ -668,7 +667,7 @@
             line-height: 1.6;
         }
         .proc-time-line #proc-live-clock {
-            font-family: var(--font-binance-num);
+            font-family: var(--font-binance-datetime);
             font-size: 14.5px;
             color: #EAECEF;
             font-weight: 500;
@@ -818,7 +817,7 @@
         }
         .history-amount {
             font-family: var(--font-binance-num);
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-primary);
             direction: ltr;
         }
@@ -837,7 +836,8 @@
             padding-top: 8px;
         }
         .history-date {
-            font-family: var(--font-binance-num);
+            font-family: var(--font-binance-datetime);
+            font-weight: 500;
             direction: ltr;
         }
 
@@ -976,7 +976,7 @@
                 <div class="input-box">
                     <input type="number" step="0.01" inputmode="decimal" class="input-field ltr-input" id="quantum-qty" value="32655.36" oninput="calculateQuantumFlow()">
                     <div class="input-actions">
-                        <span style="color: var(--text-secondary); font-size: 13px; font-weight: 600;" class="q-dynamic-token-txt">USDT</span>
+                        <span style="color: var(--text-secondary); font-family: var(--font-binance-num); font-size: 13px; font-weight: 600;" class="q-dynamic-token-txt">USDT</span>
                         <span class="text-action-btn" onclick="maximizeQuantumFlow()">الحد الأقصى</span>
                     </div>
                 </div>
