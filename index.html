@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <!-- تفعيل وضع التطبيق المستقل في الآيفون لإخفاء شريط سفاري بالكامل -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -59,9 +59,16 @@
             -moz-osx-font-smoothing: grayscale;
         }
 
+        html {
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
         html, body {
             width: 100%;
             height: 100%;
+            font-size: 1rem;
             background-color: var(--bg-main);
             color: var(--text-primary);
             overflow: hidden;
@@ -92,7 +99,7 @@
             display: none;
             justify-content: space-between;
             align-items: center;
-            padding: 13px 25px 8px;
+            padding: 0.8rem 1.55rem 0.5rem;
             background-color: var(--bg-main);
             direction: ltr;
             z-index: 1000;
@@ -130,15 +137,15 @@
         .status-left {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 0.3rem;
         }
 
         .ios-time {
             font-family: var(--font-binance-datetime);
-            font-size: 15.5px;
+            font-size: 0.97rem;
             font-weight: 500;
             color: #FFFFFF;
-            letter-spacing: -0.3px;
+            letter-spacing: -0.02em;
             line-height: 1;
             font-variant-numeric: tabular-nums;
         }
@@ -147,13 +154,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-top: 0.5px;
+            margin-top: 0.03rem;
         }
 
         .status-right {
             display: flex;
             align-items: center;
-            gap: 6.5px;
+            gap: 0.4rem;
         }
 
         .ios-cellular-svg, .ios-wifi-svg {
@@ -165,13 +172,13 @@
         .ios-battery {
             display: flex;
             align-items: center;
-            margin-left: 0.5px;
+            margin-left: 0.03rem;
         }
         .battery-body {
-            width: 26.5px;
-            height: 12.5px;
+            width: 1.65rem;
+            height: 0.78rem;
             background-color: rgba(255, 255, 255, 0.32);
-            border-radius: 3.8px;
+            border-radius: 0.24rem;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -192,18 +199,18 @@
             position: relative;
             z-index: 2;
             font-family: var(--font-binance-num);
-            font-size: 10px;
+            font-size: 0.625rem;
             font-weight: 800;
             color: #1F2630;
             line-height: 1;
-            letter-spacing: -0.4px;
+            letter-spacing: -0.025em;
         }
         .battery-cap {
-            width: 1.8px;
-            height: 4.2px;
+            width: 0.11rem;
+            height: 0.26rem;
             background-color: rgba(255, 255, 255, 0.38);
-            border-radius: 0 1.5px 1.5px 0;
-            margin-left: 1.4px;
+            border-radius: 0 0.1rem 0.1rem 0;
+            margin-left: 0.09rem;
         }
 
         /* --- الترويسة العليا للمنصة --- */
@@ -211,7 +218,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 18px 12px;
+            padding: 0.625rem 1.125rem 0.75rem;
             flex-shrink: 0;
         }
 
@@ -223,17 +230,17 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 4px;
+            padding: 0.25rem;
         }
         .header-history-icon {
             color: var(--text-secondary);
         }
 
         .header-title {
-            font-size: 17px;
+            font-size: 1.0625rem;
             font-weight: 600;
             color: var(--text-primary);
-            letter-spacing: -0.2px;
+            letter-spacing: -0.0125em;
         }
         .header-title .q-dynamic-token-txt {
             font-family: var(--font-binance-num);
@@ -242,7 +249,7 @@
 
         /* --- محتوى الحقول الرئيسية --- */
         .scroll-content {
-            padding: 4px 18px 16px;
+            padding: 0.25rem 1.125rem 1rem;
             flex-grow: 1;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
@@ -251,25 +258,25 @@
         .scroll-content::-webkit-scrollbar { display: none; }
 
         .form-group {
-            margin-bottom: 16px;
+            margin-bottom: 1rem;
         }
 
         .form-label {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 7px;
+            margin-bottom: 0.44rem;
             color: var(--text-secondary);
-            font-size: 13px;
+            font-size: 0.8125rem;
             font-weight: 500;
         }
 
         .input-box {
             background-color: var(--bg-input);
             border: 1px solid transparent;
-            border-radius: 10px;
-            height: 48px;
-            padding: 0 14px;
+            border-radius: 0.625rem;
+            min-height: 3rem;
+            padding: 0.25rem 0.875rem;
             display: flex;
             align-items: center;
             transition: border-color 0.2s;
@@ -285,7 +292,7 @@
             border: none;
             outline: none;
             color: var(--text-primary);
-            font-size: 16px;
+            font-size: 1rem;
             font-weight: 500;
             width: 100%;
             text-align: right;
@@ -294,24 +301,24 @@
         }
         .input-field.ltr-input {
             font-family: var(--font-binance-num);
-            font-size: 16px;
+            font-size: 1rem;
         }
         .input-field::placeholder {
             color: var(--text-muted);
-            font-size: 14px;
+            font-size: 0.875rem;
         }
 
         .input-actions {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-right: 10px;
+            gap: 0.75rem;
+            margin-right: 0.625rem;
             flex-shrink: 0;
         }
 
         .text-action-btn {
             color: var(--brand-yellow);
-            font-size: 13px;
+            font-size: 0.8125rem;
             font-weight: 600;
             cursor: pointer;
         }
@@ -319,12 +326,12 @@
         .token-pill {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 0.375rem;
             background: rgba(255, 255, 255, 0.06);
-            padding: 4px 10px;
-            border-radius: 6px;
+            padding: 0.25rem 0.625rem;
+            border-radius: 0.375rem;
             font-family: var(--font-binance-num);
-            font-size: 13px;
+            font-size: 0.8125rem;
             font-weight: 600;
             color: var(--text-primary);
         }
@@ -332,8 +339,8 @@
             font-family: var(--font-binance-num);
         }
         .token-dot {
-            width: 8px;
-            height: 8px;
+            width: 0.5rem;
+            height: 0.5rem;
             border-radius: 50%;
             background-color: #26A17B;
         }
@@ -351,7 +358,7 @@
 
         .select-arrow {
             position: absolute;
-            left: 14px;
+            left: 0.875rem;
             color: var(--text-secondary);
             pointer-events: none;
             display: flex;
@@ -361,8 +368,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 8px;
-            font-size: 12.5px;
+            margin-top: 0.5rem;
+            font-size: 0.78rem;
         }
         .balance-label { color: var(--text-secondary); }
         .balance-value,
@@ -375,17 +382,17 @@
 
         .info-notice {
             background-color: rgba(255, 255, 255, 0.03);
-            border-radius: 8px;
-            padding: 10px 14px;
-            font-size: 12px;
+            border-radius: 0.5rem;
+            padding: 0.625rem 0.875rem;
+            font-size: 0.75rem;
             color: var(--text-secondary);
             line-height: 1.65;
-            margin-top: 6px;
+            margin-top: 0.375rem;
         }
 
         /* --- الشريط السفلي للسحب --- */
         .bottom-checkout-bar {
-            padding: 12px 18px max(16px, calc(env(safe-area-inset-bottom, 20px) - 10px));
+            padding: 0.75rem 1.125rem max(1rem, calc(env(safe-area-inset-bottom, 1.25rem) - 0.625rem));
             background-color: var(--bg-main);
             border-top: 1px solid var(--border-line);
             display: flex;
@@ -397,31 +404,31 @@
         .checkout-details {
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 0.125rem;
         }
 
         .receive-label {
-            font-size: 12px;
+            font-size: 0.75rem;
             color: var(--text-secondary);
         }
 
         .receive-amount,
         .receive-amount span {
             font-family: var(--font-binance-num);
-            font-size: 19px;
+            font-size: 1.1875rem;
             font-weight: 600;
             color: var(--text-primary);
             direction: ltr;
             text-align: right;
         }
         .receive-amount span:not(#quantum-net-result) {
-            font-size: 13px;
+            font-size: 0.8125rem;
             font-weight: 600;
         }
 
         .fee-subtext,
         .fee-subtext span {
-            font-size: 11.5px;
+            font-size: 0.72rem;
             color: var(--text-secondary);
         }
         .fee-subtext span.q-dynamic-token-txt {
@@ -433,10 +440,10 @@
             background-color: var(--brand-yellow);
             color: #1E2329;
             border: none;
-            border-radius: 10px;
-            font-size: 15px;
+            border-radius: 0.625rem;
+            font-size: 0.9375rem;
             font-weight: 600;
-            padding: 12px 42px;
+            padding: 0.75rem 2.625rem;
             cursor: pointer;
             transition: opacity 0.15s, transform 0.1s;
         }
@@ -453,10 +460,10 @@
         /* --- زر الذكاء الاصطناعي الأصفر العائم --- */
         .ai-floating-btn {
             position: absolute;
-            right: 12px;
-            bottom: 132px;
-            width: 48px;
-            height: 48px;
+            right: 0.75rem;
+            bottom: 8.25rem;
+            width: 3rem;
+            height: 3rem;
             z-index: 650;
             cursor: pointer;
             display: flex;
@@ -489,8 +496,8 @@
         .modal-sheet {
             width: 100%;
             background-color: var(--bg-modal);
-            border-radius: 20px 20px 0 0;
-            padding: 20px 18px max(20px, calc(env(safe-area-inset-bottom, 20px) - 8px));
+            border-radius: 1.25rem 1.25rem 0 0;
+            padding: 1.25rem 1.125rem max(1.25rem, calc(env(safe-area-inset-bottom, 1.25rem) - 0.5rem));
             transform: translateY(100%);
             transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -502,10 +509,10 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 18px;
+            margin-bottom: 1.125rem;
         }
         .modal-title {
-            font-size: 16px;
+            font-size: 1rem;
             font-weight: 600;
             color: var(--text-primary);
         }
@@ -517,16 +524,16 @@
 
         .modal-amount-box {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 1.25rem;
         }
         .modal-amount-sub {
-            font-size: 12.5px;
+            font-size: 0.78rem;
             color: var(--text-secondary);
-            margin-bottom: 4px;
+            margin-bottom: 0.25rem;
         }
         .modal-amount-val {
             font-family: var(--font-binance-num);
-            font-size: 26px;
+            font-size: 1.625rem;
             font-weight: 600;
             color: var(--text-primary);
             direction: ltr;
@@ -534,17 +541,17 @@
 
         .modal-info-list {
             border-top: 1px solid var(--border-line);
-            padding-top: 14px;
-            margin-bottom: 22px;
+            padding-top: 0.875rem;
+            margin-bottom: 1.375rem;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 0.75rem;
         }
         .modal-row {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            font-size: 13.5px;
+            font-size: 0.84rem;
         }
         .modal-row-lbl { color: var(--text-secondary); }
         .modal-row-val {
@@ -558,12 +565,12 @@
 
         .btn-modal-confirm {
             width: 100%;
-            height: 48px;
+            min-height: 3rem;
             background-color: var(--brand-yellow);
             color: #1E2329;
             border: none;
-            border-radius: 10px;
-            font-size: 15.5px;
+            border-radius: 0.625rem;
+            font-size: 0.97rem;
             font-weight: 600;
             cursor: pointer;
             display: flex;
@@ -572,9 +579,9 @@
         }
 
         .loader-spinner {
-            width: 20px;
-            height: 20px;
-            border: 2.5px solid rgba(30, 35, 41, 0.2);
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 0.15rem solid rgba(30, 35, 41, 0.2);
             border-top-color: #1E2329;
             border-radius: 50%;
             animation: spin 0.6s linear infinite;
@@ -603,7 +610,7 @@
         }
 
         .proc-top-bar {
-            padding: 12px 20px 0;
+            padding: 0.75rem 1.25rem 0;
             display: flex;
             justify-content: flex-start;
             flex-shrink: 0;
@@ -614,7 +621,7 @@
             border: none;
             color: #B7BDC6;
             cursor: pointer;
-            padding: 4px;
+            padding: 0.25rem;
             display: flex;
             align-items: center;
         }
@@ -625,11 +632,11 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
-            padding: 8vh 20px 0;
+            padding: 8vh 1.25rem 0;
         }
 
         .hourglass-container {
-            margin-bottom: 24px;
+            margin-bottom: 1.5rem;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -637,48 +644,48 @@
 
         .proc-heading {
             font-family: var(--font-binance-ar);
-            font-size: 22px;
+            font-size: 1.375rem;
             font-weight: 600;
             color: #EAECEF;
-            margin-bottom: 12px;
+            margin-bottom: 0.75rem;
             line-height: 1.4;
         }
 
         /* المبلغ والـ USDT بخط Metropolis-SemiBold.otf */
         .proc-amount {
             font-family: var(--font-binance-num);
-            font-size: 30px;
+            font-size: 1.875rem;
             font-weight: 600;
             color: #EAECEF;
             direction: ltr;
-            margin-bottom: 20px;
-            letter-spacing: -0.3px;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.018em;
             line-height: 1.2;
         }
 
         /* التاريخ والوقت بخط Metropolis-Medium.otf */
         .proc-time-line {
             font-family: var(--font-binance-ar);
-            font-size: 14px;
+            font-size: 0.875rem;
             font-weight: 400;
             color: #848E9C;
             text-align: center;
-            margin-bottom: 3px;
+            margin-bottom: 0.2rem;
             line-height: 1.6;
         }
         .proc-time-line #proc-live-clock {
             font-family: var(--font-binance-datetime);
-            font-size: 14.5px;
+            font-size: 0.90625rem;
             color: #EAECEF;
             font-weight: 500;
             direction: ltr;
             display: inline-block;
-            letter-spacing: -0.1px;
+            letter-spacing: -0.006em;
         }
 
         .proc-email-note {
             font-family: var(--font-binance-ar);
-            font-size: 14px;
+            font-size: 0.875rem;
             font-weight: 400;
             color: #848E9C;
             text-align: center;
@@ -686,18 +693,18 @@
         }
 
         .proc-footer {
-            padding: 12px 16px max(16px, calc(env(safe-area-inset-bottom, 20px) - 12px));
+            padding: 0.75rem 1rem max(1rem, calc(env(safe-area-inset-bottom, 1.25rem) - 0.75rem));
             flex-shrink: 0;
         }
 
         .btn-view-history {
             width: 100%;
-            height: 48px;
+            min-height: 3rem;
             background-color: var(--brand-yellow);
             color: #1E2329;
             border: none;
-            border-radius: 10px;
-            font-size: 16px;
+            border-radius: 0.625rem;
+            font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
             transition: opacity 0.15s;
@@ -726,7 +733,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 12px 18px;
+            padding: 0.75rem 1.125rem;
             border-bottom: 1px solid var(--border-line);
             flex-shrink: 0;
         }
@@ -740,8 +747,8 @@
         .history-tab {
             flex: 1;
             text-align: center;
-            padding: 14px 0;
-            font-size: 14px;
+            padding: 0.875rem 0;
+            font-size: 0.875rem;
             font-weight: 600;
             color: var(--text-secondary);
             cursor: pointer;
@@ -757,29 +764,29 @@
             bottom: 0;
             left: 50%;
             transform: translateX(-50%);
-            width: 40px;
-            height: 3px;
+            width: 2.5rem;
+            height: 0.1875rem;
             background-color: var(--brand-yellow);
-            border-radius: 2px;
+            border-radius: 0.125rem;
         }
 
         .history-list {
             flex-grow: 1;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
-            padding: 12px 18px max(16px, env(safe-area-inset-bottom, 16px));
+            padding: 0.75rem 1.125rem max(1rem, env(safe-area-inset-bottom, 1rem));
             scrollbar-width: none;
         }
         .history-list::-webkit-scrollbar { display: none; }
 
         .history-item {
             background-color: var(--bg-input);
-            border-radius: 12px;
-            padding: 14px 16px;
-            margin-bottom: 12px;
+            border-radius: 0.75rem;
+            padding: 0.875rem 1rem;
+            margin-bottom: 0.75rem;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 0.5rem;
             border: 1px solid rgba(255, 255, 255, 0.02);
         }
 
@@ -789,16 +796,16 @@
             align-items: center;
         }
         .history-token-name {
-            font-size: 15px;
+            font-size: 0.9375rem;
             font-weight: 700;
             color: var(--text-primary);
             font-family: var(--font-binance-ar);
         }
         .history-status {
-            font-size: 12px;
+            font-size: 0.75rem;
             font-weight: 600;
-            padding: 3px 8px;
-            border-radius: 4px;
+            padding: 0.1875rem 0.5rem;
+            border-radius: 0.25rem;
         }
         .status-processing {
             color: var(--yellow-status);
@@ -813,7 +820,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 13.5px;
+            font-size: 0.84rem;
         }
         .history-amount {
             font-family: var(--font-binance-num);
@@ -823,17 +830,17 @@
         }
         .history-network {
             color: var(--text-secondary);
-            font-size: 12px;
+            font-size: 0.75rem;
         }
 
         .history-item-bottom {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 11.5px;
+            font-size: 0.72rem;
             color: var(--text-secondary);
             border-top: 1px solid rgba(255, 255, 255, 0.04);
-            padding-top: 8px;
+            padding-top: 0.5rem;
         }
         .history-date {
             font-family: var(--font-binance-datetime);
@@ -843,9 +850,9 @@
 
         .empty-history {
             text-align: center;
-            padding: 60px 20px;
+            padding: 3.75rem 1.25rem;
             color: var(--text-secondary);
-            font-size: 14px;
+            font-size: 0.875rem;
         }
     </style>
 </head>
@@ -920,7 +927,7 @@
             <div class="form-group">
                 <div class="form-label">
                     <span>العملة الرقمية</span>
-                    <span style="font-size: 11.5px; color: var(--brand-yellow);">يدعم جميع الرموز والعملات</span>
+                    <span style="font-size: 0.72rem; color: var(--brand-yellow);">يدعم جميع الرموز والعملات</span>
                 </div>
                 <div class="input-box">
                     <input type="text" class="input-field ltr-input" id="custom-token-input" value="USDT" oninput="syncQuantumToken()" placeholder="أدخل رمز العملة (مثال: BTC, ETH, SOL)">
@@ -976,7 +983,7 @@
                 <div class="input-box">
                     <input type="number" step="0.01" inputmode="decimal" class="input-field ltr-input" id="quantum-qty" value="32655.36" oninput="calculateQuantumFlow()">
                     <div class="input-actions">
-                        <span style="color: var(--text-secondary); font-family: var(--font-binance-num); font-size: 13px; font-weight: 600;" class="q-dynamic-token-txt">USDT</span>
+                        <span style="color: var(--text-secondary); font-family: var(--font-binance-num); font-size: 0.8125rem; font-weight: 600;" class="q-dynamic-token-txt">USDT</span>
                         <span class="text-action-btn" onclick="maximizeQuantumFlow()">الحد الأقصى</span>
                     </div>
                 </div>
@@ -1125,7 +1132,7 @@
                     </svg>
                 </button>
                 <span class="header-title">سجل المعاملات</span>
-                <div style="width: 22px;"></div>
+                <div style="width: 1.375rem;"></div>
             </div>
 
             <div class="history-tabs">
@@ -1139,6 +1146,35 @@
     </div>
 
     <script>
+        /* ضبط حجم الخط تلقائياً حسب مقياس خط النظام وعرض كل جهاز */
+        (function syncAutoFontScale() {
+            function applyDeviceFontScale() {
+                const probe = document.createElement('span');
+                probe.style.position = 'absolute';
+                probe.style.visibility = 'hidden';
+                probe.style.pointerEvents = 'none';
+                probe.style.fontSize = '1rem';
+                probe.textContent = '0';
+                document.body.appendChild(probe);
+                const systemRootPx = parseFloat(getComputedStyle(probe).fontSize) || 16;
+                document.body.removeChild(probe);
+
+                const screenWidth = Math.min(window.innerWidth || 390, 440);
+                const widthRatio = screenWidth / 390;
+                const clampedRatio = Math.max(0.85, Math.min(1.25, widthRatio));
+                const finalRootPx = Math.max(13, Math.min(22, systemRootPx * clampedRatio));
+
+                document.documentElement.style.fontSize = `${finalRootPx.toFixed(2)}px`;
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', applyDeviceFontScale);
+            } else {
+                applyDeviceFontScale();
+            }
+            window.addEventListener('resize', applyDeviceFontScale);
+        })();
+
         (function generateIOSAppIcon() {
             try {
                 const canvas = document.createElement('canvas');
