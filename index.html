@@ -589,7 +589,7 @@
         }
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* --- شاشة "جارٍ مُعالجة السحب" --- */
+        /* --- شاشة "جارٍ مُعالجة السحب" مضبوطة لتطابق الصورة المرفقة --- */
         .processing-screen {
             position: absolute;
             top: 0;
@@ -610,7 +610,7 @@
         }
 
         .proc-top-bar {
-            padding: 0.75rem 1.25rem 0;
+            padding: 0.85rem 1.25rem 0;
             display: flex;
             justify-content: flex-start;
             flex-shrink: 0;
@@ -619,7 +619,7 @@
         .proc-back-arrow {
             background: none;
             border: none;
-            color: #B7BDC6;
+            color: #EAECEF;
             cursor: pointer;
             padding: 0.25rem;
             display: flex;
@@ -632,11 +632,11 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
-            padding: 8vh 1.25rem 0;
+            padding: 8.5vh 1.25rem 0;
         }
 
         .hourglass-container {
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.45rem;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -644,52 +644,52 @@
 
         .proc-heading {
             font-family: var(--font-binance-ar);
-            font-size: 1.375rem;
+            font-size: 1.25rem;
             font-weight: 600;
             color: #EAECEF;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.7rem;
             line-height: 1.4;
         }
 
-        /* المبلغ والـ USDT بخط Metropolis-SemiBold.otf */
+        /* المبلغ والـ USDT بخط Metropolis-SemiBold.otf وبمقاس متوازن مع الصورة */
         .proc-amount {
             font-family: var(--font-binance-num);
-            font-size: 1.875rem;
+            font-size: 1.5625rem;
             font-weight: 600;
             color: #EAECEF;
             direction: ltr;
-            margin-bottom: 1.25rem;
-            letter-spacing: -0.018em;
-            line-height: 1.2;
+            margin-bottom: 1.15rem;
+            letter-spacing: -0.015em;
+            line-height: 1.25;
         }
 
-        /* التاريخ والوقت بخط Metropolis-Medium.otf */
+        /* التاريخ والوقت بخط Metropolis-Medium.otf وبنسب واضحة ومتناسقة */
         .proc-time-line {
             font-family: var(--font-binance-ar);
-            font-size: 0.875rem;
+            font-size: 0.84rem;
             font-weight: 400;
             color: #848E9C;
             text-align: center;
-            margin-bottom: 0.2rem;
-            line-height: 1.6;
+            margin-bottom: 0.15rem;
+            line-height: 1.65;
         }
         .proc-time-line #proc-live-clock {
             font-family: var(--font-binance-datetime);
-            font-size: 0.90625rem;
+            font-size: 0.875rem;
             color: #EAECEF;
             font-weight: 500;
             direction: ltr;
             display: inline-block;
-            letter-spacing: -0.006em;
+            letter-spacing: -0.005em;
         }
 
         .proc-email-note {
             font-family: var(--font-binance-ar);
-            font-size: 0.875rem;
+            font-size: 0.84rem;
             font-weight: 400;
             color: #848E9C;
             text-align: center;
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
         .proc-footer {
@@ -699,7 +699,7 @@
 
         .btn-view-history {
             width: 100%;
-            min-height: 3rem;
+            min-height: 3.1rem;
             background-color: var(--brand-yellow);
             color: #1E2329;
             border: none;
@@ -981,7 +981,7 @@
                     <span>مبلغ السحب</span>
                 </div>
                 <div class="input-box">
-                    <input type="number" step="0.01" inputmode="decimal" class="input-field ltr-input" id="quantum-qty" value="32655.36" oninput="calculateQuantumFlow()">
+                    <input type="number" step="any" inputmode="decimal" class="input-field ltr-input" id="quantum-qty" value="1214" oninput="calculateQuantumFlow()">
                     <div class="input-actions">
                         <span style="color: var(--text-secondary); font-family: var(--font-binance-num); font-size: 0.8125rem; font-weight: 600;" class="q-dynamic-token-txt">USDT</span>
                         <span class="text-action-btn" onclick="maximizeQuantumFlow()">الحد الأقصى</span>
@@ -989,7 +989,7 @@
                 </div>
                 <div class="balance-row">
                     <span class="balance-label">الرصيد المتاح</span>
-                    <span class="balance-value">8,419,250.00 <span class="q-dynamic-token-txt">USDT</span></span>
+                    <span class="balance-value">8,419,250 <span class="q-dynamic-token-txt">USDT</span></span>
                 </div>
             </div>
 
@@ -1004,9 +1004,9 @@
             <div class="checkout-details">
                 <span class="receive-label">المبلغ المُستلم</span>
                 <div class="receive-amount">
-                    <span id="quantum-net-result">32,654.36</span> <span class="q-dynamic-token-txt">USDT</span>
+                    <span id="quantum-net-result">1,213</span> <span class="q-dynamic-token-txt">USDT</span>
                 </div>
-                <span class="fee-subtext">رسوم الشبكة 1.00 <span class="q-dynamic-token-txt">USDT</span></span>
+                <span class="fee-subtext">رسوم الشبكة 1 <span class="q-dynamic-token-txt">USDT</span></span>
             </div>
             <button class="btn-primary-yellow" id="quantumGoBtn" onclick="triggerQuantumModal()">سحب</button>
         </div>
@@ -1072,7 +1072,7 @@
                     </div>
                     <div class="modal-row">
                         <span class="modal-row-lbl">رسوم الشبكة</span>
-                        <span class="modal-row-val">1.00 <span class="q-dynamic-token-txt">USDT</span></span>
+                        <span class="modal-row-val">1 <span class="q-dynamic-token-txt">USDT</span></span>
                     </div>
                 </div>
 
@@ -1161,8 +1161,8 @@
 
                 const screenWidth = Math.min(window.innerWidth || 390, 440);
                 const widthRatio = screenWidth / 390;
-                const clampedRatio = Math.max(0.85, Math.min(1.25, widthRatio));
-                const finalRootPx = Math.max(13, Math.min(22, systemRootPx * clampedRatio));
+                const clampedRatio = Math.max(0.88, Math.min(1.22, widthRatio));
+                const finalRootPx = Math.max(13, Math.min(21, systemRootPx * clampedRatio));
 
                 document.documentElement.style.fontSize = `${finalRootPx.toFixed(2)}px`;
             }
@@ -1281,17 +1281,27 @@
             window.addEventListener('mouseup', onEnd);
         })();
 
-        const TX_FEE = 1.00;
+        const TX_FEE = 1;
         const ACCOUNT_LIMIT = 8419250;
         let fullSignal = false;
 
         let transactions = [
-            { type: 'withdrawal', token: 'USDT', amount: '32,654.36', network: 'TRX Tron (TRC20)', status: 'قيد المعالجة', statusClass: 'status-processing', date: '15-11-2026 22:05:18' },
-            { type: 'withdrawal', token: 'USDT', amount: '1,500.00', network: 'BSC BNB Smart Chain', status: 'مكتمل', statusClass: 'status-completed', date: '12-10-2026 14:32:10' },
-            { type: 'deposit', token: 'USDT', amount: '50,000.00', network: 'TRX Tron (TRC20)', status: 'مكتمل', statusClass: 'status-completed', date: '10-10-2026 09:15:44' }
+            { type: 'withdrawal', token: 'USDT', amount: '1,213', network: 'TRX Tron (TRC20)', status: 'قيد المعالجة', statusClass: 'status-processing', date: '19:03:56 29-06-2026' },
+            { type: 'withdrawal', token: 'USDT', amount: '1,500', network: 'BSC BNB Smart Chain', status: 'مكتمل', statusClass: 'status-completed', date: '14:32:10 12-10-2026' },
+            { type: 'deposit', token: 'USDT', amount: '50,000', network: 'TRX Tron (TRC20)', status: 'مكتمل', statusClass: 'status-completed', date: '09:15:44 10-10-2026' }
         ];
 
         let currentHistoryTab = 'withdrawals';
+
+        function formatWithoutForcedCents(val) {
+            const rounded = Math.round(val * 100000000) / 100000000;
+            const parts = String(rounded).split('.');
+            const intFormatted = Number(parts[0]).toLocaleString('en-US');
+            if (parts.length > 1 && parts[1].length > 0) {
+                return `${intFormatted}.${parts[1]}`;
+            }
+            return intFormatted;
+        }
 
         function toggleSignalBars() {
             fullSignal = !fullSignal;
@@ -1362,13 +1372,10 @@
 
             if (numericValue > TX_FEE) {
                 const calculatedValue = numericValue - TX_FEE;
-                flowResultEl.innerText = calculatedValue.toLocaleString('en-US', {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2
-                });
+                flowResultEl.innerText = formatWithoutForcedCents(calculatedValue);
                 subActionBtn.disabled = false;
             } else {
-                flowResultEl.innerText = "0.00";
+                flowResultEl.innerText = "0";
                 subActionBtn.disabled = true;
             }
         }
