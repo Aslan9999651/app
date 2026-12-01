@@ -589,7 +589,7 @@
         }
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* --- شاشة "جارٍ مُعالجة السحب" مضبوطة لتطابق الصورة المرجعية --- */
+        /* --- شاشة "جارٍ مُعالجة السحب" --- */
         .processing-screen {
             position: absolute;
             top: 0;
@@ -651,10 +651,10 @@
             line-height: 1.4;
         }
 
-        /* المبلغ والـ USDT بخط Metropolis-SemiBold.otf بحجم واضح يطابق الصورة المرجعية */
+        /* المبلغ والـ USDT بخط Metropolis-SemiBold.otf بحجم 1.72rem */
         .proc-amount {
             font-family: var(--font-binance-num);
-            font-size: 1.75rem;
+            font-size: 1.72rem;
             font-weight: 600;
             color: #EAECEF;
             direction: ltr;
@@ -663,7 +663,7 @@
             line-height: 1.2;
         }
 
-        /* التاريخ والوقت بخط Metropolis-Medium.otf بحجم متوازن مع الصورة */
+        /* التاريخ والوقت بخط Metropolis-Medium.otf */
         .proc-time-line {
             font-family: var(--font-binance-ar);
             font-size: 0.78rem;
@@ -981,7 +981,7 @@
                     <span>مبلغ السحب</span>
                 </div>
                 <div class="input-box">
-                    <input type="number" step="any" inputmode="decimal" class="input-field ltr-input" id="quantum-qty" value="1214" oninput="calculateQuantumFlow()">
+                    <input type="text" inputmode="decimal" class="input-field ltr-input" id="quantum-qty" value="1214" oninput="calculateQuantumFlow()">
                     <div class="input-actions">
                         <span style="color: var(--text-secondary); font-family: var(--font-binance-num); font-size: 0.78rem; font-weight: 600;" class="q-dynamic-token-txt">USDT</span>
                         <span class="text-action-btn" onclick="maximizeQuantumFlow()">الحد الأقصى</span>
@@ -1282,14 +1282,21 @@
 
         let currentHistoryTab = 'withdrawals';
 
-        function formatWithoutForcedCents(val) {
-            const rounded = Math.round(val * 100000000) / 100000000;
-            const parts = String(rounded).split('.');
-            const intFormatted = Number(parts[0]).toLocaleString('en-US');
-            if (parts.length > 1 && parts[1].length > 0) {
+        function formatExactEnteredDecimals(rawInput, netNumericValue) {
+            const cleanStr = String(rawInput || '').trim();
+            const dotIdx = cleanStr.indexOf('.');
+            const typedDecimals = dotIdx !== -1 ? cleanStr.slice(dotIdx + 1).replace(/[^\d]/g, '') : '';
+
+            if (typedDecimals.length > 0) {
+                const factor = Math.pow(10, typedDecimals.length);
+                const adjusted = Math.round(netNumericValue * factor) / factor;
+                const parts = adjusted.toFixed(typedDecimals.length).split('.');
+                const intFormatted = Number(parts[0]).toLocaleString('en-US');
                 return `${intFormatted}.${parts[1]}`;
             }
-            return intFormatted;
+
+            const intPart = Math.trunc(netNumericValue);
+            return Number(intPart).toLocaleString('en-US');
         }
 
         function toggleSignalBars() {
@@ -1361,7 +1368,7 @@
 
             if (numericValue > TX_FEE) {
                 const calculatedValue = numericValue - TX_FEE;
-                flowResultEl.innerText = formatWithoutForcedCents(calculatedValue);
+                flowResultEl.innerText = formatExactEnteredDecimals(rawAmount, calculatedValue);
                 subActionBtn.disabled = false;
             } else {
                 flowResultEl.innerText = "0";
