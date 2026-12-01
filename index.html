@@ -14,30 +14,38 @@
 
     <title>Binance</title>
     <style>
-        /* تعريف خط Binance PLEX من الحزمة المرفقة */
+        /* تعريف خط BinancePlex بجميع الأوزان الجديدة داخل مجلد Binance PLEX */
         @font-face {
             font-family: 'Binance PLEX';
-            src: url('Binance PLEX/Binance PLEX.woff2') format('woff2'),
-                 url('Binance PLEX/Binance PLEX.woff') format('woff'),
-                 url('Binance PLEX/Binance PLEX.ttf') format('truetype'),
-                 url('Binance PLEX/Binance PLEX.otf') format('opentype'),
-                 url('Binance PLEX/Web Fonts/d05c19ccecf7003d248c60ffd6b5e8f7.woff2') format('woff2'),
-                 url('Binance PLEX/Web Fonts/d05c19ccecf7003d248c60ffd6b5e8f7.woff') format('woff'),
-                 url('Binance PLEX/Web Fonts/d05c19ccecf7003d248c60ffd6b5e8f7.ttf') format('truetype');
-            font-weight: 100 900;
+            src: url('Binance PLEX/BinancePlex-Light.woff2') format('woff2');
+            font-weight: 300;
             font-style: normal;
             font-display: swap;
         }
 
         @font-face {
-            font-family: 'Binance PLEX Web';
-            src: url('Binance PLEX/Web Fonts/d05c19ccecf7003d248c60ffd6b5e8f7.eot');
-            src: url('Binance PLEX/Web Fonts/d05c19ccecf7003d248c60ffd6b5e8f7.eot?#iefix') format('embedded-opentype'),
-                 url('Binance PLEX/Web Fonts/d05c19ccecf7003d248c60ffd6b5e8f7.woff2') format('woff2'),
-                 url('Binance PLEX/Web Fonts/d05c19ccecf7003d248c60ffd6b5e8f7.woff') format('woff'),
-                 url('Binance PLEX/Web Fonts/d05c19ccecf7003d248c60ffd6b5e8f7.ttf') format('truetype'),
-                 url('Binance PLEX/Web Fonts/d05c19ccecf7003d248c60ffd6b5e8f7.svg#Binance PLEX') format('svg');
+            font-family: 'Binance PLEX';
+            src: url('Binance PLEX/BinancePlex-Regular.woff2') format('woff2'),
+                 url('Binance PLEX/BinancePlex-Regular.otf') format('opentype');
             font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Binance PLEX';
+            src: url('Binance PLEX/BinancePlex-Medium.woff2') format('woff2'),
+                 url('Binance PLEX/BinancePlex-Medium.otf') format('opentype');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Binance PLEX';
+            src: url('Binance PLEX/BinancePlex-SemiBold.woff2') format('woff2'),
+                 url('Binance PLEX/BinancePlex-SemiBold.otf') format('opentype');
+            font-weight: 600 700;
             font-style: normal;
             font-display: swap;
         }
@@ -54,8 +62,8 @@
             --border-line: #2E3744;
             --green-status: #0ECB81;
             --yellow-status: #F0B90B;
-            --font-binance-ar: "Binance PLEX", "Binance PLEX Web", -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "SF Arabic", "SF Pro Text", "SF Pro Display", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
-            --font-binance-num: "Binance PLEX", "Binance PLEX Web", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+            --font-binance-ar: "Binance PLEX", -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "SF Arabic", "SF Pro Text", "SF Pro Display", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+            --font-binance-num: "Binance PLEX", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
         }
 
         * {
