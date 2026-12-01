@@ -14,246 +14,31 @@
 
     <title>Binance</title>
     <style>
-        /* =====================================================================
-           1) تعريف خطوط الأرقام والإنجليزية واللاتينية (BinancePlexNum)
-              مع unicode-range مخصص للأرقام (0-9)، الفواصل، النقاط، الحروف
-              الإنجليزية واللاتينية، والرموز المالية
-           ===================================================================== */
+        /* تعريف خط Binance PLEX من الحزمة المرفقة */
         @font-face {
-            font-family: 'BinancePlexNum';
-            src: local('BinancePlex-Bold'), local('Binance PLEX Bold'), local('BinancePlex'),
-                 url('./BinancePlex-Bold.woff2') format('woff2'),
-                 url('./BinancePlex-Bold.otf') format('opentype'),
-                 url('./BinancePlex-Bold.ttf') format('truetype'),
-                 url('./fonts/BinancePlex-Bold.woff2') format('woff2'),
-                 url('./fonts/BinancePlex-Bold.ttf') format('truetype');
-            font-weight: 700;
+            font-family: 'Binance PLEX';
+            src: url('Binance PLEX/Binance PLEX.woff2') format('woff2'),
+                 url('Binance PLEX/Binance PLEX.woff') format('woff'),
+                 url('Binance PLEX/Binance PLEX.ttf') format('truetype'),
+                 url('Binance PLEX/Binance PLEX.otf') format('opentype'),
+                 url('Binance PLEX/Web Fonts/d05c19ccecf7003d248c60ffd6b5e8f7.woff2') format('woff2'),
+                 url('Binance PLEX/Web Fonts/d05c19ccecf7003d248c60ffd6b5e8f7.woff') format('woff'),
+                 url('Binance PLEX/Web Fonts/d05c19ccecf7003d248c60ffd6b5e8f7.ttf') format('truetype');
+            font-weight: 100 900;
             font-style: normal;
             font-display: swap;
-            unicode-range: U+0020-007F, U+00A0-00FF, U+2000-206F, U+20A0-20CF;
         }
 
         @font-face {
-            font-family: 'BinancePlexNum';
-            src: local('BinancePlex-SemiBold'), local('Binance PLEX SemiBold'), local('BinancePlex'),
-                 url('./BinancePlex-SemiBold.woff2') format('woff2'),
-                 url('./BinancePlex-SemiBold.otf') format('opentype'),
-                 url('./BinancePlex-SemiBold.ttf') format('truetype'),
-                 url('./fonts/BinancePlex-SemiBold.woff2') format('woff2'),
-                 url('./fonts/BinancePlex-SemiBold.ttf') format('truetype');
-            font-weight: 600;
-            font-style: normal;
-            font-display: swap;
-            unicode-range: U+0020-007F, U+00A0-00FF, U+2000-206F, U+20A0-20CF;
-        }
-
-        @font-face {
-            font-family: 'BinancePlexNum';
-            src: local('BinancePlex-Medium'), local('Binance PLEX Medium'), local('BinancePlex'),
-                 url('./BinancePlex-Medium.woff2') format('woff2'),
-                 url('./BinancePlex-Medium.otf') format('opentype'),
-                 url('./BinancePlex-Medium.ttf') format('truetype'),
-                 url('./fonts/BinancePlex-Medium.woff2') format('woff2'),
-                 url('./fonts/BinancePlex-Medium.ttf') format('truetype');
-            font-weight: 500;
-            font-style: normal;
-            font-display: swap;
-            unicode-range: U+0020-007F, U+00A0-00FF, U+2000-206F, U+20A0-20CF;
-        }
-
-        @font-face {
-            font-family: 'BinancePlexNum';
-            src: local('BinancePlex-Regular'), local('Binance PLEX Regular'), local('BinancePlex'),
-                 url('./BinancePlex-Regular.woff2') format('woff2'),
-                 url('./BinancePlex-Regular.otf') format('opentype'),
-                 url('./BinancePlex-Regular.ttf') format('truetype'),
-                 url('./fonts/BinancePlex-Regular.woff2') format('woff2'),
-                 url('./fonts/BinancePlex-Regular.ttf') format('truetype');
+            font-family: 'Binance PLEX Web';
+            src: url('Binance PLEX/Web Fonts/d05c19ccecf7003d248c60ffd6b5e8f7.eot');
+            src: url('Binance PLEX/Web Fonts/d05c19ccecf7003d248c60ffd6b5e8f7.eot?#iefix') format('embedded-opentype'),
+                 url('Binance PLEX/Web Fonts/d05c19ccecf7003d248c60ffd6b5e8f7.woff2') format('woff2'),
+                 url('Binance PLEX/Web Fonts/d05c19ccecf7003d248c60ffd6b5e8f7.woff') format('woff'),
+                 url('Binance PLEX/Web Fonts/d05c19ccecf7003d248c60ffd6b5e8f7.ttf') format('truetype'),
+                 url('Binance PLEX/Web Fonts/d05c19ccecf7003d248c60ffd6b5e8f7.svg#Binance PLEX') format('svg');
             font-weight: 400;
             font-style: normal;
-            font-display: swap;
-            unicode-range: U+0020-007F, U+00A0-00FF, U+2000-206F, U+20A0-20CF;
-        }
-
-        @font-face {
-            font-family: 'BinancePlexNum';
-            src: local('BinancePlex-Light'), local('Binance PLEX Light'), local('BinancePlex'),
-                 url('./BinancePlex-Light.woff2') format('woff2'),
-                 url('./BinancePlex-Light.otf') format('opentype'),
-                 url('./BinancePlex-Light.ttf') format('truetype'),
-                 url('./fonts/BinancePlex-Light.woff2') format('woff2'),
-                 url('./fonts/BinancePlex-Light.ttf') format('truetype');
-            font-weight: 300;
-            font-style: normal;
-            font-display: swap;
-            unicode-range: U+0020-007F, U+00A0-00FF, U+2000-206F, U+20A0-20CF;
-        }
-
-        /* =====================================================================
-           2) تعريف خطوط العربية (BinancePlexAr) بجميع الأوزان والأنماط
-           ===================================================================== */
-        @font-face {
-            font-family: 'BinancePlexAr';
-            src: local('BinancePlex-Bold'), local('Binance PLEX Bold'), local('BinancePlex'),
-                 url('./BinancePlex-Bold.woff2') format('woff2'),
-                 url('./BinancePlex-Bold.otf') format('opentype'),
-                 url('./BinancePlex-Bold.ttf') format('truetype'),
-                 url('./fonts/BinancePlex-Bold.woff2') format('woff2'),
-                 url('./fonts/BinancePlex-Bold.ttf') format('truetype');
-            font-weight: 700;
-            font-style: normal;
-            font-display: swap;
-            unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+0610-061A, U+064B-065F;
-        }
-
-        @font-face {
-            font-family: 'BinancePlexAr';
-            src: local('BinancePlex-SemiBold'), local('Binance PLEX SemiBold'), local('BinancePlex'),
-                 url('./BinancePlex-SemiBold.woff2') format('woff2'),
-                 url('./BinancePlex-SemiBold.otf') format('opentype'),
-                 url('./BinancePlex-SemiBold.ttf') format('truetype'),
-                 url('./fonts/BinancePlex-SemiBold.woff2') format('woff2'),
-                 url('./fonts/BinancePlex-SemiBold.ttf') format('truetype');
-            font-weight: 600;
-            font-style: normal;
-            font-display: swap;
-            unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+0610-061A, U+064B-065F;
-        }
-
-        @font-face {
-            font-family: 'BinancePlexAr';
-            src: local('BinancePlex-Medium'), local('Binance PLEX Medium'), local('BinancePlex'),
-                 url('./BinancePlex-Medium.woff2') format('woff2'),
-                 url('./BinancePlex-Medium.otf') format('opentype'),
-                 url('./BinancePlex-Medium.ttf') format('truetype'),
-                 url('./fonts/BinancePlex-Medium.woff2') format('woff2'),
-                 url('./fonts/BinancePlex-Medium.ttf') format('truetype');
-            font-weight: 500;
-            font-style: normal;
-            font-display: swap;
-            unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+0610-061A, U+064B-065F;
-        }
-
-        @font-face {
-            font-family: 'BinancePlexAr';
-            src: local('BinancePlex-Regular'), local('Binance PLEX Regular'), local('BinancePlex'),
-                 url('./BinancePlex-Regular.woff2') format('woff2'),
-                 url('./BinancePlex-Regular.otf') format('opentype'),
-                 url('./BinancePlex-Regular.ttf') format('truetype'),
-                 url('./fonts/BinancePlex-Regular.woff2') format('woff2'),
-                 url('./fonts/BinancePlex-Regular.ttf') format('truetype');
-            font-weight: 400;
-            font-style: normal;
-            font-display: swap;
-            unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+0610-061A, U+064B-065F;
-        }
-
-        @font-face {
-            font-family: 'BinancePlexAr';
-            src: local('BinancePlex-Light'), local('Binance PLEX Light'), local('BinancePlex'),
-                 url('./BinancePlex-Light.woff2') format('woff2'),
-                 url('./BinancePlex-Light.otf') format('opentype'),
-                 url('./BinancePlex-Light.ttf') format('truetype'),
-                 url('./fonts/BinancePlex-Light.woff2') format('woff2'),
-                 url('./fonts/BinancePlex-Light.ttf') format('truetype');
-            font-weight: 300;
-            font-style: normal;
-            font-display: swap;
-            unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+0610-061A, U+064B-065F;
-        }
-
-        @font-face {
-            font-family: 'BinancePlexAr';
-            src: local('BinancePlex-Italic'), local('Binance PLEX Italic'), local('BinancePlex'),
-                 url('./BinancePlex-Italic.woff2') format('woff2'),
-                 url('./BinancePlex-Italic.otf') format('opentype'),
-                 url('./BinancePlex-Italic.ttf') format('truetype'),
-                 url('./fonts/BinancePlex-Italic.woff2') format('woff2'),
-                 url('./fonts/BinancePlex-Italic.ttf') format('truetype');
-            font-weight: 400;
-            font-style: italic;
-            font-display: swap;
-            unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+0610-061A, U+064B-065F;
-        }
-
-        /* =====================================================================
-           3) تعريف عائلة BinancePlex الموحدة التي تجمع الأرقام واللاتيني والعربي معاً
-           ===================================================================== */
-        @font-face {
-            font-family: 'BinancePlex';
-            src: local('BinancePlex-Bold'), local('Binance PLEX Bold'),
-                 url('./BinancePlex-Bold.woff2') format('woff2'),
-                 url('./BinancePlex-Bold.otf') format('opentype'),
-                 url('./BinancePlex-Bold.ttf') format('truetype'),
-                 url('./fonts/BinancePlex-Bold.woff2') format('woff2'),
-                 url('./fonts/BinancePlex-Bold.ttf') format('truetype');
-            font-weight: 700;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        @font-face {
-            font-family: 'BinancePlex';
-            src: local('BinancePlex-SemiBold'), local('Binance PLEX SemiBold'),
-                 url('./BinancePlex-SemiBold.woff2') format('woff2'),
-                 url('./BinancePlex-SemiBold.otf') format('opentype'),
-                 url('./BinancePlex-SemiBold.ttf') format('truetype'),
-                 url('./fonts/BinancePlex-SemiBold.woff2') format('woff2'),
-                 url('./fonts/BinancePlex-SemiBold.ttf') format('truetype');
-            font-weight: 600;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        @font-face {
-            font-family: 'BinancePlex';
-            src: local('BinancePlex-Medium'), local('Binance PLEX Medium'),
-                 url('./BinancePlex-Medium.woff2') format('woff2'),
-                 url('./BinancePlex-Medium.otf') format('opentype'),
-                 url('./BinancePlex-Medium.ttf') format('truetype'),
-                 url('./fonts/BinancePlex-Medium.woff2') format('woff2'),
-                 url('./fonts/BinancePlex-Medium.ttf') format('truetype');
-            font-weight: 500;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        @font-face {
-            font-family: 'BinancePlex';
-            src: local('BinancePlex-Regular'), local('Binance PLEX Regular'),
-                 url('./BinancePlex-Regular.woff2') format('woff2'),
-                 url('./BinancePlex-Regular.otf') format('opentype'),
-                 url('./BinancePlex-Regular.ttf') format('truetype'),
-                 url('./fonts/BinancePlex-Regular.woff2') format('woff2'),
-                 url('./fonts/BinancePlex-Regular.ttf') format('truetype');
-            font-weight: 400;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        @font-face {
-            font-family: 'BinancePlex';
-            src: local('BinancePlex-Light'), local('Binance PLEX Light'),
-                 url('./BinancePlex-Light.woff2') format('woff2'),
-                 url('./BinancePlex-Light.otf') format('opentype'),
-                 url('./BinancePlex-Light.ttf') format('truetype'),
-                 url('./fonts/BinancePlex-Light.woff2') format('woff2'),
-                 url('./fonts/BinancePlex-Light.ttf') format('truetype');
-            font-weight: 300;
-            font-style: normal;
-            font-display: swap;
-        }
-
-        @font-face {
-            font-family: 'BinancePlex';
-            src: local('BinancePlex-Italic'), local('Binance PLEX Italic'),
-                 url('./BinancePlex-Italic.woff2') format('woff2'),
-                 url('./BinancePlex-Italic.otf') format('opentype'),
-                 url('./BinancePlex-Italic.ttf') format('truetype'),
-                 url('./fonts/BinancePlex-Italic.woff2') format('woff2'),
-                 url('./fonts/BinancePlex-Italic.ttf') format('truetype');
-            font-weight: 400;
-            font-style: italic;
             font-display: swap;
         }
 
@@ -269,17 +54,15 @@
             --border-line: #2E3744;
             --green-status: #0ECB81;
             --yellow-status: #F0B90B;
-
-            --font-binance-plex: "BinancePlexNum", "BinancePlexAr", "BinancePlex", "IBM Plex Sans Arabic", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "SF Arabic", "SF Pro Text", "SF Pro Display", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
-            --font-ios-ar: var(--font-binance-plex);
-            --font-ios-num: "BinancePlexNum", "BinancePlex", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+            --font-binance-ar: "Binance PLEX", "Binance PLEX Web", -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "SF Arabic", "SF Pro Text", "SF Pro Display", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+            --font-binance-num: "Binance PLEX", "Binance PLEX Web", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: var(--font-binance-plex);
+            font-family: var(--font-binance-ar);
             -webkit-tap-highlight-color: transparent;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
@@ -290,8 +73,6 @@
             height: 100%;
             background-color: var(--bg-main);
             color: var(--text-primary);
-            font-family: var(--font-binance-plex);
-            font-weight: 400;
             overflow: hidden;
             overscroll-behavior: none;
             user-select: none;
@@ -300,25 +81,7 @@
             touch-action: manipulation;
         }
 
-        .num,
-        .en-text,
-        .ios-time,
-        .battery-body span,
-        .input-field.ltr-input,
-        .token-pill,
-        .balance-value,
-        .receive-amount,
-        .modal-amount-val,
-        .modal-row-val,
-        .proc-amount,
-        .proc-time-line #proc-live-clock,
-        .history-amount,
-        .history-date {
-            font-family: var(--font-ios-num);
-            font-variant-numeric: tabular-nums lining-nums;
-            font-feature-settings: "tnum" 1, "lnum" 1, "kern" 1;
-        }
-
+        /* ملء الشاشة بالكامل من الحافة العلوية إلى الحافة السفلية */
         .app-shell {
             position: fixed;
             top: 0;
@@ -333,6 +96,7 @@
             overflow: hidden;
         }
 
+        /* إخفاء شريط البطارية والشبكة الوهمي تلقائياً على الجوال */
         .ios-status-bar {
             display: none;
             justify-content: space-between;
@@ -344,6 +108,7 @@
             flex-shrink: 0;
         }
 
+        /* إظهار إطار الجوال وشريط الحالة الوهمي عند الفتح من الكمبيوتر فقط */
         @media (min-width: 540px) and (hover: hover) {
             html, body {
                 background-color: #0B0E11;
@@ -378,7 +143,7 @@
         }
 
         .ios-time {
-            font-family: var(--font-ios-num);
+            font-family: var(--font-binance-num);
             font-size: 15.5px;
             font-weight: 600;
             color: #FFFFFF;
@@ -435,9 +200,9 @@
         .battery-body span {
             position: relative;
             z-index: 2;
-            font-family: var(--font-ios-num);
+            font-family: var(--font-binance-num);
             font-size: 10px;
-            font-weight: 700;
+            font-weight: 800;
             color: #1F2630;
             line-height: 1;
             letter-spacing: -0.4px;
@@ -450,6 +215,7 @@
             margin-left: 1.4px;
         }
 
+        /* --- الترويسة العليا للمنصة --- */
         .app-header {
             display: flex;
             justify-content: space-between;
@@ -479,6 +245,7 @@
             letter-spacing: -0.2px;
         }
 
+        /* --- محتوى الحقول الرئيسية --- */
         .scroll-content {
             padding: 4px 18px 16px;
             flex-grow: 1;
@@ -531,14 +298,12 @@
             -webkit-user-select: text;
         }
         .input-field.ltr-input {
-            font-family: var(--font-ios-num);
+            font-family: var(--font-binance-num);
             font-size: 16px;
-            font-weight: 500;
         }
         .input-field::placeholder {
             color: var(--text-muted);
             font-size: 14px;
-            font-weight: 400;
         }
 
         .input-actions {
@@ -563,9 +328,9 @@
             background: rgba(255, 255, 255, 0.06);
             padding: 4px 10px;
             border-radius: 6px;
-            font-family: var(--font-ios-num);
+            font-family: var(--font-binance-num);
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text-primary);
         }
         .token-dot {
@@ -579,13 +344,11 @@
             appearance: none;
             -webkit-appearance: none;
             cursor: pointer;
-            font-family: var(--font-ios-num), var(--font-ios-ar);
-            font-weight: 500;
+            font-family: var(--font-binance-num), var(--font-binance-ar);
         }
         select.input-field option {
             background-color: var(--bg-modal);
             color: var(--text-primary);
-            font-family: var(--font-ios-num), var(--font-ios-ar);
         }
 
         .select-arrow {
@@ -603,13 +366,10 @@
             margin-top: 8px;
             font-size: 12.5px;
         }
-        .balance-label {
-            color: var(--text-secondary);
-            font-weight: 400;
-        }
+        .balance-label { color: var(--text-secondary); }
         .balance-value {
             color: var(--text-primary);
-            font-family: var(--font-ios-num);
+            font-family: var(--font-binance-num);
             font-weight: 600;
             direction: ltr;
         }
@@ -619,12 +379,12 @@
             border-radius: 8px;
             padding: 10px 14px;
             font-size: 12px;
-            font-weight: 400;
             color: var(--text-secondary);
             line-height: 1.65;
             margin-top: 6px;
         }
 
+        /* --- الشريط السفلي للسحب --- */
         .bottom-checkout-bar {
             padding: 12px 18px max(16px, calc(env(safe-area-inset-bottom, 20px) - 10px));
             background-color: var(--bg-main);
@@ -643,12 +403,11 @@
 
         .receive-label {
             font-size: 12px;
-            font-weight: 400;
             color: var(--text-secondary);
         }
 
         .receive-amount {
-            font-family: var(--font-ios-num);
+            font-family: var(--font-binance-num);
             font-size: 19px;
             font-weight: 700;
             color: var(--text-primary);
@@ -662,7 +421,6 @@
 
         .fee-subtext {
             font-size: 11.5px;
-            font-weight: 400;
             color: var(--text-secondary);
         }
 
@@ -687,6 +445,7 @@
             cursor: not-allowed;
         }
 
+        /* --- زر الذكاء الاصطناعي الأصفر العائم --- */
         .ai-floating-btn {
             position: absolute;
             right: 12px;
@@ -705,6 +464,7 @@
             transform: scale(0.94);
         }
 
+        /* --- نافذة تأكيد الطلب (Modal) --- */
         .modal-overlay {
             position: absolute;
             inset: 0;
@@ -756,12 +516,11 @@
         }
         .modal-amount-sub {
             font-size: 12.5px;
-            font-weight: 400;
             color: var(--text-secondary);
             margin-bottom: 4px;
         }
         .modal-amount-val {
-            font-family: var(--font-ios-num);
+            font-family: var(--font-binance-num);
             font-size: 26px;
             font-weight: 700;
             color: var(--text-primary);
@@ -782,17 +541,14 @@
             align-items: flex-start;
             font-size: 13.5px;
         }
-        .modal-row-lbl {
-            color: var(--text-secondary);
-            font-weight: 400;
-        }
+        .modal-row-lbl { color: var(--text-secondary); }
         .modal-row-val {
             color: var(--text-primary);
             font-weight: 500;
             max-width: 65%;
             text-align: left;
             word-break: break-all;
-            font-family: var(--font-ios-num), var(--font-ios-ar);
+            font-family: var(--font-binance-num), var(--font-binance-ar);
         }
 
         .btn-modal-confirm {
@@ -821,6 +577,7 @@
         }
         @keyframes spin { to { transform: rotate(360deg); } }
 
+        /* --- شاشة "جارٍ مُعالجة السحب" بخط Binance PLEX --- */
         .processing-screen {
             position: absolute;
             top: 0;
@@ -874,7 +631,7 @@
         }
 
         .proc-heading {
-            font-family: var(--font-ios-ar);
+            font-family: var(--font-binance-ar);
             font-size: 22px;
             font-weight: 600;
             color: #EAECEF;
@@ -883,7 +640,7 @@
         }
 
         .proc-amount {
-            font-family: var(--font-ios-num);
+            font-family: var(--font-binance-num);
             font-size: 30px;
             font-weight: 700;
             color: #EAECEF;
@@ -894,7 +651,7 @@
         }
 
         .proc-time-line {
-            font-family: var(--font-ios-ar);
+            font-family: var(--font-binance-ar);
             font-size: 14px;
             font-weight: 400;
             color: #848E9C;
@@ -903,7 +660,7 @@
             line-height: 1.6;
         }
         .proc-time-line #proc-live-clock {
-            font-family: var(--font-ios-num);
+            font-family: var(--font-binance-num);
             font-size: 14.5px;
             color: #EAECEF;
             font-weight: 500;
@@ -913,7 +670,7 @@
         }
 
         .proc-email-note {
-            font-family: var(--font-ios-ar);
+            font-family: var(--font-binance-ar);
             font-size: 14px;
             font-weight: 400;
             color: #848E9C;
@@ -942,6 +699,7 @@
             background-color: var(--brand-yellow-active);
         }
 
+        /* --- شاشة سجل المعاملات --- */
         .history-screen {
             position: absolute;
             inset: 0;
@@ -1025,9 +783,9 @@
         }
         .history-token-name {
             font-size: 15px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text-primary);
-            font-family: var(--font-ios-ar);
+            font-family: var(--font-binance-ar);
         }
         .history-status {
             font-size: 12px;
@@ -1051,7 +809,7 @@
             font-size: 13.5px;
         }
         .history-amount {
-            font-family: var(--font-ios-num);
+            font-family: var(--font-binance-num);
             font-weight: 700;
             color: var(--text-primary);
             direction: ltr;
@@ -1059,7 +817,6 @@
         .history-network {
             color: var(--text-secondary);
             font-size: 12px;
-            font-weight: 400;
         }
 
         .history-item-bottom {
@@ -1072,8 +829,7 @@
             padding-top: 8px;
         }
         .history-date {
-            font-family: var(--font-ios-num);
-            font-weight: 500;
+            font-family: var(--font-binance-num);
             direction: ltr;
         }
 
@@ -1140,7 +896,7 @@
                     <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
             </button>
-            <span class="header-title">إرسال <span class="q-dynamic-token-txt en-text">USDT</span></span>
+            <span class="header-title">إرسال <span class="q-dynamic-token-txt">USDT</span></span>
             <div class="header-history-icon" onclick="openHistoryScreen()" title="سجل المعاملات">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -1163,7 +919,7 @@
                     <div class="input-actions">
                         <div class="token-pill">
                             <span class="token-dot"></span>
-                            <span id="token-display-badge" class="en-text">USDT</span>
+                            <span id="token-display-badge">USDT</span>
                         </div>
                     </div>
                 </div>
@@ -1212,13 +968,13 @@
                 <div class="input-box">
                     <input type="number" step="0.01" inputmode="decimal" class="input-field ltr-input" id="quantum-qty" value="32655.36" oninput="calculateQuantumFlow()">
                     <div class="input-actions">
-                        <span style="color: var(--text-secondary); font-size: 13px; font-weight: 600;" class="q-dynamic-token-txt en-text">USDT</span>
+                        <span style="color: var(--text-secondary); font-size: 13px; font-weight: 600;" class="q-dynamic-token-txt">USDT</span>
                         <span class="text-action-btn" onclick="maximizeQuantumFlow()">الحد الأقصى</span>
                     </div>
                 </div>
                 <div class="balance-row">
                     <span class="balance-label">الرصيد المتاح</span>
-                    <span class="balance-value">8,419,250.00 <span class="q-dynamic-token-txt en-text">USDT</span></span>
+                    <span class="balance-value">8,419,250.00 <span class="q-dynamic-token-txt">USDT</span></span>
                 </div>
             </div>
 
@@ -1233,9 +989,9 @@
             <div class="checkout-details">
                 <span class="receive-label">المبلغ المُستلم</span>
                 <div class="receive-amount">
-                    <span id="quantum-net-result">32,654.36</span> <span class="q-dynamic-token-txt en-text">USDT</span>
+                    <span id="quantum-net-result">32,654.36</span> <span class="q-dynamic-token-txt">USDT</span>
                 </div>
-                <span class="fee-subtext">رسوم الشبكة <span class="num">1.00</span> <span class="q-dynamic-token-txt en-text">USDT</span></span>
+                <span class="fee-subtext">رسوم الشبكة 1.00 <span class="q-dynamic-token-txt">USDT</span></span>
             </div>
             <button class="btn-primary-yellow" id="quantumGoBtn" onclick="triggerQuantumModal()">سحب</button>
         </div>
@@ -1301,7 +1057,7 @@
                     </div>
                     <div class="modal-row">
                         <span class="modal-row-lbl">رسوم الشبكة</span>
-                        <span class="modal-row-val"><span class="num">1.00</span> <span class="q-dynamic-token-txt en-text">USDT</span></span>
+                        <span class="modal-row-val">1.00 <span class="q-dynamic-token-txt">USDT</span></span>
                     </div>
                 </div>
 
@@ -1430,6 +1186,7 @@
             } catch (e) {}
         })();
 
+        // إتاحة سحب وتحريك زر الذكاء الاصطناعي العائم بسلاسة
         (function initDraggableAIButton() {
             const btn = document.getElementById('aiFloatingBtn');
             const shell = document.querySelector('.app-shell');
@@ -1692,11 +1449,11 @@
                 item.className = 'history-item';
                 item.innerHTML = `
                     <div class="history-item-top">
-                        <span class="history-token-name">${tx.type === 'withdrawal' ? 'سحب' : 'إيداع'} <span class="en-text">${tx.token}</span></span>
+                        <span class="history-token-name">${tx.type === 'withdrawal' ? 'سحب' : 'إيداع'} ${tx.token}</span>
                         <span class="history-status ${tx.statusClass}">${tx.status}</span>
                     </div>
                     <div class="history-item-middle">
-                        <span class="history-amount">${tx.amount} <span class="en-text">${tx.token}</span></span>
+                        <span class="history-amount">${tx.amount} ${tx.token}</span>
                         <span class="history-network">${tx.network}</span>
                     </div>
                     <div class="history-item-bottom">
