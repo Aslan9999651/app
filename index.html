@@ -9,7 +9,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Binance">
-    <meta name="theme-color" content="#1F2630">
+    <meta name="theme-color" content="#1F2630" id="themeColorMeta">
     <link rel="apple-touch-icon" id="ios-app-icon" href="">
 
     <title>Binance</title>
@@ -36,17 +36,41 @@
             --bg-main: #1F2630;
             --bg-input: #29323F;
             --bg-modal: #222A35;
+            --bg-tabs: #1B212A;
+            --bg-pill: rgba(255, 255, 255, 0.06);
+            --bg-notice: rgba(255, 255, 255, 0.03);
             --text-primary: #EAECEF;
             --text-secondary: #848E9C;
             --text-muted: #5E6673;
             --brand-yellow: #FCD535;
             --brand-yellow-active: #F0B90B;
+            --btn-text-dark: #1E2329;
             --border-line: #2E3744;
+            --border-subtle: rgba(255, 255, 255, 0.04);
             --green-status: #0ECB81;
             --yellow-status: #F0B90B;
             --font-binance-ar: -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "SF Arabic", "SF Pro Text", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
             --font-binance-num: "MetropolisAmount", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
             --font-binance-datetime: "MetropolisDateTime", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+        }
+
+        .app-shell.theme-light {
+            --bg-main: #FFFFFF;
+            --bg-input: #F5F5F5;
+            --bg-modal: #FFFFFF;
+            --bg-tabs: #FAFAFA;
+            --bg-pill: rgba(24, 26, 32, 0.05);
+            --bg-notice: #F8F9FA;
+            --text-primary: #1E2329;
+            --text-secondary: #707A8A;
+            --text-muted: #929AA5;
+            --brand-yellow: #FCD535;
+            --brand-yellow-active: #F0B90B;
+            --btn-text-dark: #1E2329;
+            --border-line: #EAECEF;
+            --border-subtle: #F0F1F3;
+            --green-status: #03A66D;
+            --yellow-status: #C99400;
         }
 
         * {
@@ -69,7 +93,7 @@
             width: 100%;
             height: 100%;
             font-size: 1rem;
-            background-color: var(--bg-main);
+            background-color: #1F2630;
             color: var(--text-primary);
             overflow: hidden;
             overscroll-behavior: none;
@@ -89,9 +113,11 @@
             width: 100%;
             padding-top: env(safe-area-inset-top, 0px);
             background-color: var(--bg-main);
+            color: var(--text-primary);
             display: flex;
             flex-direction: column;
             overflow: hidden;
+            transition: background-color 0.22s ease, color 0.22s ease;
         }
 
         /* إخفاء شريط البطارية والشبكة الوهمي تلقائياً على الجوال */
@@ -101,6 +127,7 @@
             align-items: center;
             padding: 0.8rem 1.55rem 0.5rem;
             background-color: var(--bg-main);
+            color: var(--text-primary);
             direction: ltr;
             z-index: 1000;
             flex-shrink: 0;
@@ -144,7 +171,7 @@
             font-family: var(--font-binance-datetime);
             font-size: 0.9rem;
             font-weight: 500;
-            color: #FFFFFF;
+            color: var(--text-primary);
             letter-spacing: -0.02em;
             line-height: 1;
             font-variant-numeric: tabular-nums;
@@ -155,12 +182,14 @@
             align-items: center;
             justify-content: center;
             margin-top: 0.03rem;
+            color: var(--text-primary);
         }
 
         .status-right {
             display: flex;
             align-items: center;
             gap: 0.4rem;
+            color: var(--text-primary);
         }
 
         .ios-cellular-svg, .ios-wifi-svg {
@@ -177,7 +206,7 @@
         .battery-body {
             width: 1.65rem;
             height: 0.78rem;
-            background-color: rgba(255, 255, 255, 0.32);
+            background-color: rgba(132, 142, 156, 0.32);
             border-radius: 0.24rem;
             display: flex;
             align-items: center;
@@ -208,7 +237,7 @@
         .battery-cap {
             width: 0.11rem;
             height: 0.26rem;
-            background-color: rgba(255, 255, 255, 0.38);
+            background-color: rgba(132, 142, 156, 0.4);
             border-radius: 0 0.1rem 0.1rem 0;
             margin-left: 0.09rem;
         }
@@ -222,15 +251,36 @@
             flex-shrink: 0;
         }
 
-        .header-back-btn, .header-history-icon {
-            background: none;
-            border: none;
+        .header-left-group,
+        .header-right-group {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .header-back-btn,
+        .header-history-icon,
+        .header-toggle-btn {
+            background: var(--bg-pill);
+            border: 1px solid var(--border-line);
             color: var(--text-primary);
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
+            height: 1.9rem;
+            border-radius: 0.45rem;
+            padding: 0 0.5rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .header-back-btn,
+        .header-history-icon {
+            background: none;
+            border: none;
             padding: 0.25rem;
+            width: auto;
         }
         .header-history-icon {
             color: var(--text-secondary);
@@ -279,7 +329,7 @@
             padding: 0.25rem 0.875rem;
             display: flex;
             align-items: center;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, background-color 0.22s;
             position: relative;
         }
         .input-box:focus-within {
@@ -295,13 +345,15 @@
             font-size: 0.95rem;
             font-weight: 500;
             width: 100%;
-            text-align: right;
+            text-align: start;
             user-select: text;
             -webkit-user-select: text;
         }
         .input-field.ltr-input {
             font-family: var(--font-binance-num);
             font-size: 0.95rem;
+            direction: ltr;
+            text-align: left;
         }
         .input-field::placeholder {
             color: var(--text-muted);
@@ -312,7 +364,7 @@
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            margin-right: 0.625rem;
+            margin-inline-start: 0.625rem;
             flex-shrink: 0;
         }
 
@@ -327,7 +379,7 @@
             display: flex;
             align-items: center;
             gap: 0.375rem;
-            background: rgba(255, 255, 255, 0.06);
+            background: var(--bg-pill);
             padding: 0.25rem 0.625rem;
             border-radius: 0.375rem;
             font-family: var(--font-binance-num);
@@ -350,6 +402,7 @@
             -webkit-appearance: none;
             cursor: pointer;
             font-family: var(--font-binance-num), var(--font-binance-ar);
+            padding-inline-end: 1.5rem;
         }
         select.input-field option {
             background-color: var(--bg-modal);
@@ -358,7 +411,7 @@
 
         .select-arrow {
             position: absolute;
-            left: 0.875rem;
+            inset-inline-end: 0.875rem;
             color: var(--text-secondary);
             pointer-events: none;
             display: flex;
@@ -381,7 +434,7 @@
         }
 
         .info-notice {
-            background-color: rgba(255, 255, 255, 0.03);
+            background-color: var(--bg-notice);
             border-radius: 0.5rem;
             padding: 0.625rem 0.875rem;
             font-size: 0.72rem;
@@ -419,7 +472,7 @@
             font-weight: 600;
             color: var(--text-primary);
             direction: ltr;
-            text-align: right;
+            text-align: start;
         }
         .receive-amount span:not(#quantum-net-result) {
             font-size: 0.78rem;
@@ -438,7 +491,7 @@
 
         .btn-primary-yellow {
             background-color: var(--brand-yellow);
-            color: #1E2329;
+            color: var(--btn-text-dark);
             border: none;
             border-radius: 0.625rem;
             font-size: 0.9rem;
@@ -452,7 +505,7 @@
             background-color: var(--brand-yellow-active);
         }
         .btn-primary-yellow:disabled {
-            background-color: #363C45;
+            background-color: var(--bg-input);
             color: var(--text-muted);
             cursor: not-allowed;
         }
@@ -460,7 +513,7 @@
         /* --- زر الذكاء الاصطناعي الأصفر العائم --- */
         .ai-floating-btn {
             position: absolute;
-            right: 0.75rem;
+            inset-inline-end: 0.75rem;
             bottom: 8.25rem;
             width: 3rem;
             height: 3rem;
@@ -558,7 +611,7 @@
             color: var(--text-primary);
             font-weight: 500;
             max-width: 65%;
-            text-align: left;
+            text-align: end;
             word-break: break-all;
             font-family: var(--font-binance-num), var(--font-binance-ar);
         }
@@ -567,7 +620,7 @@
             width: 100%;
             min-height: 3rem;
             background-color: var(--brand-yellow);
-            color: #1E2329;
+            color: var(--btn-text-dark);
             border: none;
             border-radius: 0.625rem;
             font-size: 0.95rem;
@@ -582,7 +635,7 @@
             width: 1.25rem;
             height: 1.25rem;
             border: 0.15rem solid rgba(30, 35, 41, 0.2);
-            border-top-color: #1E2329;
+            border-top-color: var(--btn-text-dark);
             border-radius: 50%;
             animation: spin 0.6s linear infinite;
             display: none;
@@ -603,9 +656,13 @@
             flex-direction: column;
             justify-content: space-between;
             transform: translateX(-100%);
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s ease;
         }
-        .processing-screen.active {
+        .app-shell[dir="ltr"] .processing-screen {
+            transform: translateX(100%);
+        }
+        .processing-screen.active,
+        .app-shell[dir="ltr"] .processing-screen.active {
             transform: translateX(0);
         }
 
@@ -619,7 +676,7 @@
         .proc-back-arrow {
             background: none;
             border: none;
-            color: #EAECEF;
+            color: var(--text-primary);
             cursor: pointer;
             padding: 0.25rem;
             display: flex;
@@ -646,7 +703,7 @@
             font-family: var(--font-binance-ar);
             font-size: 1.125rem;
             font-weight: 600;
-            color: #EAECEF;
+            color: var(--text-primary);
             margin-bottom: 0.65rem;
             line-height: 1.4;
         }
@@ -656,7 +713,7 @@
             font-family: var(--font-binance-num);
             font-size: 1.72rem;
             font-weight: 600;
-            color: #EAECEF;
+            color: var(--text-primary);
             direction: ltr;
             margin-bottom: 1.05rem;
             letter-spacing: -0.02em;
@@ -668,7 +725,7 @@
             font-family: var(--font-binance-ar);
             font-size: 0.78rem;
             font-weight: 400;
-            color: #848E9C;
+            color: var(--text-secondary);
             text-align: center;
             margin-bottom: 0.15rem;
             line-height: 1.65;
@@ -676,7 +733,7 @@
         .proc-time-line #proc-live-clock {
             font-family: var(--font-binance-datetime);
             font-size: 0.78rem;
-            color: #EAECEF;
+            color: var(--text-primary);
             font-weight: 500;
             direction: ltr;
             display: inline-block;
@@ -687,25 +744,32 @@
             font-family: var(--font-binance-ar);
             font-size: 0.78rem;
             font-weight: 400;
-            color: #848E9C;
+            color: var(--text-secondary);
             text-align: center;
             line-height: 1.65;
         }
 
+        /* ضبط مكان الشريط/الزر الأصفر السفلي ليكون معتدلاً على الآيفون */
         .proc-footer {
-            padding: 0.75rem 1rem max(1rem, calc(env(safe-area-inset-bottom, 1.25rem) - 0.75rem));
+            width: 100%;
+            padding: 0.65rem 1rem calc(env(safe-area-inset-bottom, 0px) + 0.65rem);
+            background-color: var(--bg-main);
             flex-shrink: 0;
         }
 
         .btn-view-history {
             width: 100%;
-            min-height: 3.1rem;
+            height: 3rem;
+            min-height: 3rem;
             background-color: var(--brand-yellow);
-            color: #1E2329;
+            color: var(--btn-text-dark);
             border: none;
             border-radius: 0.625rem;
             font-size: 0.95rem;
             font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
             transition: opacity 0.15s;
         }
@@ -723,9 +787,13 @@
             display: flex;
             flex-direction: column;
             transform: translateX(100%);
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s ease;
         }
-        .history-screen.active {
+        .app-shell[dir="ltr"] .history-screen {
+            transform: translateX(-100%);
+        }
+        .history-screen.active,
+        .app-shell[dir="ltr"] .history-screen.active {
             transform: translateX(0);
         }
 
@@ -740,7 +808,7 @@
 
         .history-tabs {
             display: flex;
-            background-color: #1B212A;
+            background-color: var(--bg-tabs);
             border-bottom: 1px solid var(--border-line);
             flex-shrink: 0;
         }
@@ -787,7 +855,7 @@
             display: flex;
             flex-direction: column;
             gap: 0.5rem;
-            border: 1px solid rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-subtle);
         }
 
         .history-item-top {
@@ -799,7 +867,7 @@
             font-size: 0.9rem;
             font-weight: 700;
             color: var(--text-primary);
-            font-family: var(--font-binance-ar);
+            font-family: var(--font-binance-num), var(--font-binance-ar);
         }
         .history-status {
             font-size: 0.72rem;
@@ -809,11 +877,11 @@
         }
         .status-processing {
             color: var(--yellow-status);
-            background-color: rgba(240, 185, 11, 0.12);
+            background-color: rgba(240, 185, 11, 0.14);
         }
         .status-completed {
             color: var(--green-status);
-            background-color: rgba(14, 203, 129, 0.12);
+            background-color: rgba(14, 203, 129, 0.14);
         }
 
         .history-item-middle {
@@ -839,7 +907,7 @@
             align-items: center;
             font-size: 0.7rem;
             color: var(--text-secondary);
-            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            border-top: 1px solid var(--border-subtle);
             padding-top: 0.5rem;
         }
         .history-date {
@@ -858,7 +926,7 @@
 </head>
 <body>
 
-    <div class="app-shell">
+    <div class="app-shell" id="appShell" dir="rtl">
 
         <!-- شريط حالة iPhone (يظهر على الكمبيوتر فقط ويختفي تلقائياً على الجوال) -->
         <div class="ios-status-bar">
@@ -866,30 +934,30 @@
                 <span class="ios-time" id="v-phone-time">--:--</span>
                 <span class="silent-bell-icon">
                     <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M18.5 11.2C18.5 7.9 16.7 5.2 13.8 4.4V3.6C13.8 2.6 13 1.8 12 1.8C11 1.8 10.2 2.6 10.2 3.6V4.4C9.5 4.6 8.8 4.9 8.2 5.4L18.5 15.7V11.2Z" fill="#FFFFFF"/>
-                        <path d="M5.5 9.2C5.5 9.8 5.5 10.5 5.5 11.2V16L3.4 18.1C3.1 18.4 3.3 19 3.8 19H16.6L5.5 7.9V9.2Z" fill="#FFFFFF"/>
-                        <path d="M12 22.2C13.2 22.2 14.2 21.3 14.3 20.2H9.7C9.8 21.3 10.8 22.2 12 22.2Z" fill="#FFFFFF"/>
-                        <line x1="2.2" y1="2.8" x2="21.2" y2="21.8" stroke="#1F2630" stroke-width="3.6" stroke-linecap="round"/>
-                        <line x1="2.2" y1="2.8" x2="21.2" y2="21.8" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+                        <path d="M18.5 11.2C18.5 7.9 16.7 5.2 13.8 4.4V3.6C13.8 2.6 13 1.8 12 1.8C11 1.8 10.2 2.6 10.2 3.6V4.4C9.5 4.6 8.8 4.9 8.2 5.4L18.5 15.7V11.2Z" fill="currentColor"/>
+                        <path d="M5.5 9.2C5.5 9.8 5.5 10.5 5.5 11.2V16L3.4 18.1C3.1 18.4 3.3 19 3.8 19H16.6L5.5 7.9V9.2Z" fill="currentColor"/>
+                        <path d="M12 22.2C13.2 22.2 14.2 21.3 14.3 20.2H9.7C9.8 21.3 10.8 22.2 12 22.2Z" fill="currentColor"/>
+                        <line x1="2.2" y1="2.8" x2="21.2" y2="21.8" stroke="var(--bg-main)" stroke-width="3.6" stroke-linecap="round"/>
+                        <line x1="2.2" y1="2.8" x2="21.2" y2="21.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
                     </svg>
                 </span>
             </div>
 
             <div class="status-right">
-                <div class="ios-cellular-svg" onclick="toggleSignalBars()" title="تبديل الشبكة">
+                <div class="ios-cellular-svg" onclick="toggleSignalBars()" title="Network">
                     <svg width="18" height="12" viewBox="0 0 18 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="0.2" y="7.6" width="3.1" height="4.4" rx="1.1" fill="#FFFFFF"/>
-                        <rect x="5.0" y="5.2" width="3.1" height="6.8" rx="1.1" fill="#FFFFFF"/>
-                        <rect id="sig-bar-3" x="9.8" y="2.6" width="3.1" height="9.4" rx="1.1" fill="#FFFFFF" fill-opacity="0.32"/>
-                        <rect id="sig-bar-4" x="14.6" y="0" width="3.1" height="12" rx="1.1" fill="#FFFFFF" fill-opacity="0.32"/>
+                        <rect x="0.2" y="7.6" width="3.1" height="4.4" rx="1.1" fill="currentColor"/>
+                        <rect x="5.0" y="5.2" width="3.1" height="6.8" rx="1.1" fill="currentColor"/>
+                        <rect id="sig-bar-3" x="9.8" y="2.6" width="3.1" height="9.4" rx="1.1" fill="currentColor" fill-opacity="0.32"/>
+                        <rect id="sig-bar-4" x="14.6" y="0" width="3.1" height="12" rx="1.1" fill="currentColor" fill-opacity="0.32"/>
                     </svg>
                 </div>
 
                 <div class="ios-wifi-svg">
                     <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M2.28 5.28 L0.82 3.82 A10.15 10.15 0 0 1 15.18 3.82 L13.72 5.28 A8.08 8.08 0 0 0 2.28 5.28 Z" fill="#FFFFFF"/>
-                        <path d="M4.82 7.82 L3.36 6.36 A6.56 6.56 0 0 1 12.64 6.36 L11.18 7.82 A4.50 4.50 0 0 0 4.82 7.82 Z" fill="#FFFFFF"/>
-                        <path d="M8 11.45 L5.85 9.30 A3.04 3.04 0 0 1 10.15 9.30 Z" fill="#FFFFFF"/>
+                        <path d="M2.28 5.28 L0.82 3.82 A10.15 10.15 0 0 1 15.18 3.82 L13.72 5.28 A8.08 8.08 0 0 0 2.28 5.28 Z" fill="currentColor"/>
+                        <path d="M4.82 7.82 L3.36 6.36 A6.56 6.56 0 0 1 12.64 6.36 L11.18 7.82 A4.50 4.50 0 0 0 4.82 7.82 Z" fill="currentColor"/>
+                        <path d="M8 11.45 L5.85 9.30 A3.04 3.04 0 0 1 10.15 9.30 Z" fill="currentColor"/>
                     </svg>
                 </div>
 
@@ -905,20 +973,27 @@
 
         <!-- الترويسة العليا -->
         <div class="app-header">
-            <button class="header-back-btn">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-            </button>
-            <span class="header-title">إرسال <span class="q-dynamic-token-txt">USDT</span></span>
-            <div class="header-history-icon" onclick="openHistoryScreen()" title="سجل المعاملات">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                </svg>
+            <div class="header-left-group">
+                <button class="header-back-btn" id="mainBackBtn" aria-label="Back">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+                <span class="header-title"><span id="t-send-prefix">إرسال</span> <span class="q-dynamic-token-txt">USDT</span></span>
+            </div>
+
+            <div class="header-right-group">
+                <button class="header-toggle-btn" id="langToggleBtn" onclick="toggleLanguage()" title="Language">EN</button>
+                <button class="header-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Theme">☀️</button>
+                <div class="header-history-icon" onclick="openHistoryScreen()" title="History">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                </div>
             </div>
         </div>
 
@@ -926,8 +1001,8 @@
         <div class="scroll-content">
             <div class="form-group">
                 <div class="form-label">
-                    <span>العملة الرقمية</span>
-                    <span style="font-size: 0.7rem; color: var(--brand-yellow);">يدعم جميع الرموز والعملات</span>
+                    <span id="t-lbl-coin">العملة الرقمية</span>
+                    <span id="t-lbl-all-coins" style="font-size: 0.7rem; color: var(--brand-yellow);">يدعم جميع الرموز والعملات</span>
                 </div>
                 <div class="input-box">
                     <input type="text" class="input-field ltr-input" id="custom-token-input" value="USDT" oninput="syncQuantumToken()" placeholder="أدخل رمز العملة (مثال: BTC, ETH, SOL)">
@@ -942,12 +1017,12 @@
 
             <div class="form-group">
                 <div class="form-label">
-                    <span>العنوان</span>
+                    <span id="t-lbl-address">العنوان</span>
                 </div>
                 <div class="input-box">
                     <input type="text" class="input-field ltr-input" id="quantum-address" value="0x71C7656EC7ab88b098defB751B7401B5f6d147a3" placeholder="اضغط مطولاً للصق العنوان">
                     <div class="input-actions">
-                        <span class="text-action-btn" onclick="pasteClipboard()">لصق</span>
+                        <span class="text-action-btn" id="t-btn-paste" onclick="pasteClipboard()">لصق</span>
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#848E9C" stroke-width="2">
                             <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
                             <line x1="7" y1="12" x2="17" y2="12"/>
@@ -958,7 +1033,7 @@
 
             <div class="form-group">
                 <div class="form-label">
-                    <span>الشبكة</span>
+                    <span id="t-lbl-network">الشبكة</span>
                 </div>
                 <div class="input-box">
                     <select class="input-field" id="quantum-network">
@@ -978,22 +1053,22 @@
 
             <div class="form-group">
                 <div class="form-label">
-                    <span>مبلغ السحب</span>
+                    <span id="t-lbl-amount">مبلغ السحب</span>
                 </div>
                 <div class="input-box">
                     <input type="text" inputmode="decimal" class="input-field ltr-input" id="quantum-qty" value="1214" oninput="calculateQuantumFlow()">
                     <div class="input-actions">
                         <span style="color: var(--text-secondary); font-family: var(--font-binance-num); font-size: 0.78rem; font-weight: 600;" class="q-dynamic-token-txt">USDT</span>
-                        <span class="text-action-btn" onclick="maximizeQuantumFlow()">الحد الأقصى</span>
+                        <span class="text-action-btn" id="t-btn-max" onclick="maximizeQuantumFlow()">الحد الأقصى</span>
                     </div>
                 </div>
                 <div class="balance-row">
-                    <span class="balance-label">الرصيد المتاح</span>
+                    <span class="balance-label" id="t-lbl-available">الرصيد المتاح</span>
                     <span class="balance-value">8,419,250 <span class="q-dynamic-token-txt">USDT</span></span>
                 </div>
             </div>
 
-            <div class="info-notice">
+            <div class="info-notice" id="t-info-notice">
                 • يُرجى التأكد من مطابقة شبكة الاستلام مع شبكة الإرسال لتفادي فقدان الأصول.<br>
                 • تتم معالجة السحب تلقائياً فور تأكيد العقد على السلسلة.
             </div>
@@ -1002,17 +1077,17 @@
         <!-- الشريط السفلي -->
         <div class="bottom-checkout-bar">
             <div class="checkout-details">
-                <span class="receive-label">المبلغ المُستلم</span>
+                <span class="receive-label" id="t-lbl-receive">المبلغ المُستلم</span>
                 <div class="receive-amount">
                     <span id="quantum-net-result">1,213</span> <span class="q-dynamic-token-txt">USDT</span>
                 </div>
-                <span class="fee-subtext">رسوم الشبكة 1 <span class="q-dynamic-token-txt">USDT</span></span>
+                <span class="fee-subtext"><span id="t-lbl-fee-prefix">رسوم الشبكة</span> 1 <span class="q-dynamic-token-txt">USDT</span></span>
             </div>
             <button class="btn-primary-yellow" id="quantumGoBtn" onclick="triggerQuantumModal()">سحب</button>
         </div>
 
         <!-- زر الذكاء الاصطناعي الأصفر العائم (قابل للسحب) -->
-        <div class="ai-floating-btn" id="aiFloatingBtn" title="المساعد الذكي">
+        <div class="ai-floating-btn" id="aiFloatingBtn" title="AI Assistant">
             <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <radialGradient id="aiCoreGrad" cx="48%" cy="44%" r="56%">
@@ -1043,7 +1118,7 @@
         <div class="modal-overlay" id="quantumModal">
             <div class="modal-sheet">
                 <div class="modal-header">
-                    <span class="modal-title">تأكيد الطلب</span>
+                    <span class="modal-title" id="t-modal-title">تأكيد الطلب</span>
                     <div class="modal-close" onclick="dismissQuantumModal()">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -1053,25 +1128,25 @@
                 </div>
 
                 <div class="modal-amount-box">
-                    <div class="modal-amount-sub">المبلغ الفعلي المستلم</div>
+                    <div class="modal-amount-sub" id="t-modal-sub">المبلغ الفعلي المستلم</div>
                     <div class="modal-amount-val" id="modal-node-amount">---</div>
                 </div>
 
                 <div class="modal-info-list">
                     <div class="modal-row">
-                        <span class="modal-row-lbl">العنوان</span>
+                        <span class="modal-row-lbl" id="t-modal-lbl-addr">العنوان</span>
                         <span class="modal-row-val" id="node-target-address">---</span>
                     </div>
                     <div class="modal-row">
-                        <span class="modal-row-lbl">الشبكة</span>
+                        <span class="modal-row-lbl" id="t-modal-lbl-net">الشبكة</span>
                         <span class="modal-row-val" id="node-target-protocol">---</span>
                     </div>
                     <div class="modal-row">
-                        <span class="modal-row-lbl">المصدر</span>
-                        <span class="modal-row-val">محفظة التداول الفوري</span>
+                        <span class="modal-row-lbl" id="t-modal-lbl-src">المصدر</span>
+                        <span class="modal-row-val" id="t-modal-val-src">محفظة التداول الفوري</span>
                     </div>
                     <div class="modal-row">
-                        <span class="modal-row-lbl">رسوم الشبكة</span>
+                        <span class="modal-row-lbl" id="t-modal-lbl-fee">رسوم الشبكة</span>
                         <span class="modal-row-val">1 <span class="q-dynamic-token-txt">USDT</span></span>
                     </div>
                 </div>
@@ -1097,28 +1172,28 @@
             <div class="proc-body">
                 <div class="hourglass-container">
                     <svg width="68" height="78" viewBox="0 0 68 78" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="6" y="4" width="56" height="5.5" rx="2.75" stroke="#EAECEF" stroke-width="2.2" fill="#1F2630"/>
-                        <rect x="6" y="68.5" width="56" height="5.5" rx="2.75" stroke="#EAECEF" stroke-width="2.2" fill="#1F2630"/>
+                        <rect x="6" y="4" width="56" height="5.5" rx="2.75" stroke="currentColor" stroke-width="2.2" fill="var(--bg-main)"/>
+                        <rect x="6" y="68.5" width="56" height="5.5" rx="2.75" stroke="currentColor" stroke-width="2.2" fill="var(--bg-main)"/>
                         <path d="M18.5 23.5 H49.5 C46.5 31 38 35.5 34 37.5 C30 35.5 21.5 31 18.5 23.5 Z" fill="#F0B90B"/>
                         <path d="M13.5 61.5 H54.5 C55.2 64 55.5 66.5 55.5 67.5 H12.5 C12.5 66.5 12.8 64 13.5 61.5 Z" fill="#F0B90B"/>
-                        <path d="M12 9.5 C12 24.5 27.5 33 31.5 37.2 C32.8 38.5 32.8 39.5 31.5 40.8 C27.5 45 12 53.5 12 68.5 H56 C56 53.5 40.5 45 36.5 40.8 C35.2 39.5 35.2 38.5 36.5 37.2 C40.5 33 56 24.5 56 9.5 Z" stroke="#EAECEF" stroke-width="2.3" stroke-linejoin="round"/>
+                        <path d="M12 9.5 C12 24.5 27.5 33 31.5 37.2 C32.8 38.5 32.8 39.5 31.5 40.8 C27.5 45 12 53.5 12 68.5 H56 C56 53.5 40.5 45 36.5 40.8 C35.2 39.5 35.2 38.5 36.5 37.2 C40.5 33 56 24.5 56 9.5 Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
                     </svg>
                 </div>
 
-                <h2 class="proc-heading">جارٍ مُعالجة السحب</h2>
+                <h2 class="proc-heading" id="t-proc-heading">جارٍ مُعالجة السحب</h2>
                 <div class="proc-amount" id="proc-display-final-amount">---</div>
 
                 <div class="proc-time-line">
-                    الوقت المُقدّر للانتهاء: <span id="proc-live-clock"></span> .
+                    <span id="t-proc-eta">الوقت المُقدّر للانتهاء:</span> <span id="proc-live-clock"></span> .
                 </div>
 
-                <div class="proc-email-note">
+                <div class="proc-email-note" id="t-proc-email">
                     ستتلقى بريداً إلكترونياً بمُجرّد الانتهاء من السحب.
                 </div>
             </div>
 
             <div class="proc-footer">
-                <button class="btn-view-history" onclick="openHistoryScreen()">عرض السجل</button>
+                <button class="btn-view-history" id="t-btn-view-history" onclick="openHistoryScreen()">عرض السجل</button>
             </div>
         </div>
 
@@ -1131,7 +1206,7 @@
                         <polyline points="13 6 19 12 13 18"></polyline>
                     </svg>
                 </button>
-                <span class="header-title">سجل المعاملات</span>
+                <span class="header-title" id="t-history-title">سجل المعاملات</span>
                 <div style="width: 1.375rem;"></div>
             </div>
 
@@ -1273,14 +1348,172 @@
         const TX_FEE = 1;
         const ACCOUNT_LIMIT = 8419250;
         let fullSignal = false;
+        let currentLang = 'ar';
+        let isLightTheme = false;
+
+        const I18N = {
+            ar: {
+                sendPrefix: 'إرسال',
+                coinLabel: 'العملة الرقمية',
+                allCoins: 'يدعم جميع الرموز والعملات',
+                coinPlaceholder: 'أدخل رمز العملة (مثال: BTC, ETH, SOL)',
+                addressLabel: 'العنوان',
+                addressPlaceholder: 'اضغط مطولاً للصق العنوان',
+                pasteBtn: 'لصق',
+                networkLabel: 'الشبكة',
+                amountLabel: 'مبلغ السحب',
+                maxBtn: 'الحد الأقصى',
+                availableLabel: 'الرصيد المتاح',
+                noticeHtml: '• يُرجى التأكد من مطابقة شبكة الاستلام مع شبكة الإرسال لتفادي فقدان الأصول.<br>• تتم معالجة السحب تلقائياً فور تأكيد العقد على السلسلة.',
+                receiveLabel: 'المبلغ المُستلم',
+                feePrefix: 'رسوم الشبكة',
+                withdrawBtn: 'سحب',
+                modalTitle: 'تأكيد الطلب',
+                modalSub: 'المبلغ الفعلي المستلم',
+                modalAddr: 'العنوان',
+                modalNet: 'الشبكة',
+                modalSrc: 'المصدر',
+                modalSrcVal: 'محفظة التداول الفوري',
+                modalFee: 'رسوم الشبكة',
+                confirmBtn: 'تأكيد',
+                procHeading: 'جارٍ مُعالجة السحب',
+                procEta: 'الوقت المُقدّر للانتهاء:',
+                procEmail: 'ستتلقى بريداً إلكترونياً بمُجرّد الانتهاء من السحب.',
+                viewHistoryBtn: 'عرض السجل',
+                historyTitle: 'سجل المعاملات',
+                tabWithdrawals: 'السحوبات',
+                tabDeposits: 'الإيداعات',
+                emptyHistory: 'لا توجد سجلات مطابقة',
+                txWithdrawal: 'سحب',
+                txDeposit: 'إيداع',
+                statusProcessing: 'قيد المعالجة',
+                statusCompleted: 'مكتمل',
+                txDateLabel: 'التاريخ والوقت',
+                langBtnText: 'EN'
+            },
+            en: {
+                sendPrefix: 'Send',
+                coinLabel: 'Coin',
+                allCoins: 'Supports all tokens & coins',
+                coinPlaceholder: 'Enter coin ticker (e.g., BTC, ETH, SOL)',
+                addressLabel: 'Address',
+                addressPlaceholder: 'Long press to paste address',
+                pasteBtn: 'Paste',
+                networkLabel: 'Network',
+                amountLabel: 'Withdraw Amount',
+                maxBtn: 'MAX',
+                availableLabel: 'Available',
+                noticeHtml: '• Ensure the receiving network matches the sending network to avoid asset loss.<br>• Withdrawals are processed automatically once confirmed on-chain.',
+                receiveLabel: 'Receive Amount',
+                feePrefix: 'Network Fee',
+                withdrawBtn: 'Withdraw',
+                modalTitle: 'Order Confirmation',
+                modalSub: 'Actual Receive Amount',
+                modalAddr: 'Address',
+                modalNet: 'Network',
+                modalSrc: 'Wallet',
+                modalSrcVal: 'Spot Wallet',
+                modalFee: 'Network Fee',
+                confirmBtn: 'Confirm',
+                procHeading: 'Withdrawal Processing',
+                procEta: 'Estimated completion time:',
+                procEmail: 'You will receive an email once the withdrawal is completed.',
+                viewHistoryBtn: 'View History',
+                historyTitle: 'Transaction History',
+                tabWithdrawals: 'Withdrawals',
+                tabDeposits: 'Deposits',
+                emptyHistory: 'No matching records',
+                txWithdrawal: 'Withdraw',
+                txDeposit: 'Deposit',
+                statusProcessing: 'Processing',
+                statusCompleted: 'Completed',
+                txDateLabel: 'Date & Time',
+                langBtnText: 'AR'
+            }
+        };
 
         let transactions = [
-            { type: 'withdrawal', token: 'USDT', amount: '1,213', network: 'TRX Tron (TRC20)', status: 'قيد المعالجة', statusClass: 'status-processing', date: '19:03:56 29-06-2026' },
-            { type: 'withdrawal', token: 'USDT', amount: '1,500', network: 'BSC BNB Smart Chain', status: 'مكتمل', statusClass: 'status-completed', date: '14:32:10 12-10-2026' },
-            { type: 'deposit', token: 'USDT', amount: '50,000', network: 'TRX Tron (TRC20)', status: 'مكتمل', statusClass: 'status-completed', date: '09:15:44 10-10-2026' }
+            { type: 'withdrawal', token: 'USDT', amount: '1,213', network: 'TRX Tron (TRC20)', statusKey: 'processing', date: '19:03:56 29-06-2026' },
+            { type: 'withdrawal', token: 'USDT', amount: '1,500', network: 'BSC BNB Smart Chain', statusKey: 'completed', date: '14:32:10 12-10-2026' },
+            { type: 'deposit', token: 'USDT', amount: '50,000', network: 'TRX Tron (TRC20)', statusKey: 'completed', date: '09:15:44 10-10-2026' }
         ];
 
         let currentHistoryTab = 'withdrawals';
+
+        function applyLanguage() {
+            const d = I18N[currentLang];
+            const shell = document.getElementById('appShell');
+            shell.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+            document.documentElement.setAttribute('lang', currentLang);
+            document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+
+            document.getElementById('langToggleBtn').innerText = d.langBtnText;
+            document.getElementById('t-send-prefix').innerText = d.sendPrefix;
+            document.getElementById('t-lbl-coin').innerText = d.coinLabel;
+            document.getElementById('t-lbl-all-coins').innerText = d.allCoins;
+            document.getElementById('custom-token-input').placeholder = d.coinPlaceholder;
+            document.getElementById('t-lbl-address').innerText = d.addressLabel;
+            document.getElementById('quantum-address').placeholder = d.addressPlaceholder;
+            document.getElementById('t-btn-paste').innerText = d.pasteBtn;
+            document.getElementById('t-lbl-network').innerText = d.networkLabel;
+            document.getElementById('t-lbl-amount').innerText = d.amountLabel;
+            document.getElementById('t-btn-max').innerText = d.maxBtn;
+            document.getElementById('t-lbl-available').innerText = d.availableLabel;
+            document.getElementById('t-info-notice').innerHTML = d.noticeHtml;
+            document.getElementById('t-lbl-receive').innerText = d.receiveLabel;
+            document.getElementById('t-lbl-fee-prefix').innerText = d.feePrefix;
+            document.getElementById('quantumGoBtn').innerText = d.withdrawBtn;
+
+            document.getElementById('t-modal-title').innerText = d.modalTitle;
+            document.getElementById('t-modal-sub').innerText = d.modalSub;
+            document.getElementById('t-modal-lbl-addr').innerText = d.modalAddr;
+            document.getElementById('t-modal-lbl-net').innerText = d.modalNet;
+            document.getElementById('t-modal-lbl-src').innerText = d.modalSrc;
+            document.getElementById('t-modal-val-src').innerText = d.modalSrcVal;
+            document.getElementById('t-modal-lbl-fee').innerText = d.modalFee;
+            document.getElementById('broadcastBtnText').innerText = d.confirmBtn;
+
+            document.getElementById('t-proc-heading').innerText = d.procHeading;
+            document.getElementById('t-proc-eta').innerText = d.procEta;
+            document.getElementById('t-proc-email').innerText = d.procEmail;
+            document.getElementById('t-btn-view-history').innerText = d.viewHistoryBtn;
+
+            document.getElementById('t-history-title').innerText = d.historyTitle;
+            document.getElementById('tabWithdrawals').innerText = d.tabWithdrawals;
+            document.getElementById('tabDeposits').innerText = d.tabDeposits;
+
+            if (document.getElementById('historyScreen').classList.contains('active')) {
+                renderHistoryList();
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            applyLanguage();
+        }
+
+        function applyTheme() {
+            const shell = document.getElementById('appShell');
+            const btn = document.getElementById('themeToggleBtn');
+            const metaTheme = document.getElementById('themeColorMeta');
+
+            if (isLightTheme) {
+                shell.classList.add('theme-light');
+                btn.innerText = '🌙';
+                document.body.style.backgroundColor = '#FFFFFF';
+                if (metaTheme) metaTheme.setAttribute('content', '#FFFFFF');
+            } else {
+                shell.classList.remove('theme-light');
+                btn.innerText = '☀️';
+                document.body.style.backgroundColor = '#1F2630';
+                if (metaTheme) metaTheme.setAttribute('content', '#1F2630');
+            }
+        }
+
+        function toggleTheme() {
+            isLightTheme = !isLightTheme;
+            applyTheme();
+        }
 
         function formatExactEnteredDecimals(rawInput, netNumericValue) {
             const cleanStr = String(rawInput || '').trim();
@@ -1324,7 +1557,7 @@
                 textEl.style.color = '#1F2630';
             } else {
                 fillEl.style.backgroundColor = '#FCD535';
-                bodyEl.style.backgroundColor = 'rgba(255, 255, 255, 0.32)';
+                bodyEl.style.backgroundColor = 'rgba(132, 142, 156, 0.32)';
                 textEl.style.color = '#1F2630';
             }
         }
@@ -1445,8 +1678,7 @@
                     token: finalActiveTokenSymbol,
                     amount: totalCalculatedValue,
                     network: networkVal,
-                    status: 'قيد المعالجة',
-                    statusClass: 'status-processing',
+                    statusKey: 'processing',
                     date: timestampStr
                 });
 
@@ -1481,30 +1713,36 @@
         }
 
         function renderHistoryList() {
+            const d = I18N[currentLang];
             const container = document.getElementById('historyListContainer');
             container.innerHTML = '';
 
             const filtered = transactions.filter(tx => currentHistoryTab === 'withdrawals' ? tx.type === 'withdrawal' : tx.type === 'deposit');
 
             if (filtered.length === 0) {
-                container.innerHTML = `<div class="empty-history">لا توجد سجلات مطابقة</div>`;
+                container.innerHTML = `<div class="empty-history">${d.emptyHistory}</div>`;
                 return;
             }
 
             filtered.forEach(tx => {
+                const isProc = tx.statusKey === 'processing';
+                const statusLabel = isProc ? d.statusProcessing : d.statusCompleted;
+                const statusClass = isProc ? 'status-processing' : 'status-completed';
+                const typeLabel = tx.type === 'withdrawal' ? d.txWithdrawal : d.txDeposit;
+
                 const item = document.createElement('div');
                 item.className = 'history-item';
                 item.innerHTML = `
                     <div class="history-item-top">
-                        <span class="history-token-name">${tx.type === 'withdrawal' ? 'سحب' : 'إيداع'} ${tx.token}</span>
-                        <span class="history-status ${tx.statusClass}">${tx.status}</span>
+                        <span class="history-token-name">${typeLabel} ${tx.token}</span>
+                        <span class="history-status ${statusClass}">${statusLabel}</span>
                     </div>
                     <div class="history-item-middle">
                         <span class="history-amount">${tx.amount} ${tx.token}</span>
                         <span class="history-network">${tx.network}</span>
                     </div>
                     <div class="history-item-bottom">
-                        <span>التاريخ والوقت</span>
+                        <span>${d.txDateLabel}</span>
                         <span class="history-date">${tx.date}</span>
                     </div>
                 `;
@@ -1514,6 +1752,8 @@
 
         window.onload = function() {
             handleSystemClock();
+            applyLanguage();
+            applyTheme();
             calculateQuantumFlow();
             syncQuantumToken();
             document.getElementById('proc-live-clock').innerText = buildAtomicTimestamp();
