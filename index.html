@@ -91,7 +91,7 @@
 
         html, body {
             width: 100%;
-            height: 100%;
+            height: 100dvh;
             font-size: 1rem;
             background-color: #1F2630;
             color: var(--text-primary);
@@ -111,6 +111,7 @@
             bottom: 0;
             left: 0;
             width: 100%;
+            height: 100dvh;
             padding-top: env(safe-area-inset-top, 0px);
             background-color: var(--bg-main);
             color: var(--text-primary);
@@ -445,7 +446,7 @@
 
         /* --- الشريط السفلي للسحب --- */
         .bottom-checkout-bar {
-            padding: 0.75rem 1.125rem max(1rem, calc(env(safe-area-inset-bottom, 1.25rem) - 0.625rem));
+            padding: 0.75rem 1.125rem max(0.75rem, env(safe-area-inset-bottom, 0px));
             background-color: var(--bg-main);
             border-top: 1px solid var(--border-line);
             display: flex;
@@ -510,23 +511,25 @@
             cursor: not-allowed;
         }
 
-        /* --- زر الذكاء الاصطناعي الأصفر العائم --- */
+        /* --- زر الذكاء الاصطناعي الأصفر العائم (حر الحركة وإخفاء نصفه عند الحواف) --- */
         .ai-floating-btn {
             position: absolute;
-            inset-inline-end: 0.75rem;
-            bottom: 8.25rem;
+            right: 0.75rem;
+            top: 72%;
             width: 3rem;
             height: 3rem;
             z-index: 650;
-            cursor: pointer;
+            cursor: grab;
             display: flex;
             align-items: center;
             justify-content: center;
             touch-action: none;
-            transition: transform 0.15s ease;
+            will-change: left, top;
+            transition: transform 0.12s ease;
         }
         .ai-floating-btn:active {
-            transform: scale(0.94);
+            cursor: grabbing;
+            transform: scale(0.95);
         }
 
         /* --- نافذة تأكيد الطلب (Modal) --- */
@@ -550,7 +553,7 @@
             width: 100%;
             background-color: var(--bg-modal);
             border-radius: 1.25rem 1.25rem 0 0;
-            padding: 1.25rem 1.125rem max(1.25rem, calc(env(safe-area-inset-bottom, 1.25rem) - 0.5rem));
+            padding: 1.25rem 1.125rem max(1rem, env(safe-area-inset-bottom, 0px));
             transform: translateY(100%);
             transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -649,6 +652,7 @@
             left: 0;
             right: 0;
             bottom: 0;
+            height: 100%;
             padding-top: env(safe-area-inset-top, 0px);
             background-color: var(--bg-main);
             z-index: 600;
@@ -684,12 +688,13 @@
         }
 
         .proc-body {
-            flex-grow: 1;
+            flex: 1 1 auto;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
             padding: 8.5vh 1.25rem 0;
+            min-height: 0;
         }
 
         .hourglass-container {
@@ -749,10 +754,10 @@
             line-height: 1.65;
         }
 
-        /* ضبط مكان الشريط/الزر الأصفر السفلي ليكون معتدلاً على الآيفون */
+        /* ضبط مكان الشريط/الزر الأصفر السفلي ليكون ثابتاً في أسفل الشاشة على الآيفون */
         .proc-footer {
             width: 100%;
-            padding: 0.65rem 1rem calc(env(safe-area-inset-bottom, 0px) + 0.65rem);
+            padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
             background-color: var(--bg-main);
             flex-shrink: 0;
         }
@@ -781,6 +786,7 @@
         .history-screen {
             position: absolute;
             inset: 0;
+            height: 100%;
             padding-top: env(safe-area-inset-top, 0px);
             background-color: var(--bg-main);
             z-index: 700;
@@ -1086,7 +1092,7 @@
             <button class="btn-primary-yellow" id="quantumGoBtn" onclick="triggerQuantumModal()">سحب</button>
         </div>
 
-        <!-- زر الذكاء الاصطناعي الأصفر العائم (قابل للسحب) -->
+        <!-- زر الذكاء الاصطناعي الأصفر العائم (حر الحركة في كل الاتجاهات مع إخفاء نصفه عند الحافة) -->
         <div class="ai-floating-btn" id="aiFloatingBtn" title="AI Assistant">
             <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
@@ -1294,55 +1300,119 @@
             } catch (e) {}
         })();
 
-        // إتاحة سحب وتحريك زر الذكاء الاصطناعي الأصفر العائم بسلاسة
+        // تحريك زر الذكاء الاصطناعي في أي اتجاه (X و Y) مع السماح بإخفاء نصفه عند الحافة اليمنى أو اليسرى
         (function initDraggableAIButton() {
             const btn = document.getElementById('aiFloatingBtn');
-            const shell = document.querySelector('.app-shell');
+            const shell = document.getElementById('appShell');
             if (!btn || !shell) return;
 
             let isDragging = false;
+            let startX = 0;
             let startY = 0;
+            let startLeft = 0;
             let startTop = 0;
 
-            const onStart = (clientY) => {
-                isDragging = true;
-                const rect = btn.getBoundingClientRect();
+            const ensureAbsoluteXY = () => {
+                const btnRect = btn.getBoundingClientRect();
                 const shellRect = shell.getBoundingClientRect();
-                startY = clientY;
-                startTop = rect.top - shellRect.top;
+                const left = btn.style.left ? parseFloat(btn.style.left) : (btnRect.left - shellRect.left);
+                const top = btn.style.top ? parseFloat(btn.style.top) : (btnRect.top - shellRect.top);
+                btn.style.right = 'auto';
                 btn.style.bottom = 'auto';
-                btn.style.top = `${startTop}px`;
+                btn.style.left = `${left}px`;
+                btn.style.top = `${top}px`;
+                return { left, top };
             };
 
-            const onMove = (clientY) => {
+            const clampPosition = (left, top) => {
+                const shellW = shell.clientWidth;
+                const shellH = shell.clientHeight;
+                const btnW = btn.offsetWidth || 48;
+                const btnH = btn.offsetHeight || 48;
+                const halfW = btnW / 2;
+
+                // يسمح بأن يخرج نصف الزر خارج الحافة اليمنى أو اليسرى
+                const minLeft = -halfW;
+                const maxLeft = shellW - halfW;
+                const minTop = 54;
+                const maxTop = shellH - btnH - 64;
+
+                return {
+                    left: Math.max(minLeft, Math.min(maxLeft, left)),
+                    top: Math.max(minTop, Math.min(maxTop, top))
+                };
+            };
+
+            const onStart = (clientX, clientY) => {
+                isDragging = true;
+                const pos = ensureAbsoluteXY();
+                startX = clientX;
+                startY = clientY;
+                startLeft = pos.left;
+                startTop = pos.top;
+            };
+
+            const onMove = (clientX, clientY) => {
                 if (!isDragging) return;
-                const shellHeight = shell.clientHeight;
-                const deltaY = clientY - startY;
-                const minTop = 70;
-                const maxTop = shellHeight - 110;
-                const nextTop = Math.max(minTop, Math.min(maxTop, startTop + deltaY));
-                btn.style.top = `${nextTop}px`;
+                const next = clampPosition(
+                    startLeft + (clientX - startX),
+                    startTop + (clientY - startY)
+                );
+                btn.style.left = `${next.left}px`;
+                btn.style.top = `${next.top}px`;
             };
 
             const onEnd = () => {
+                if (!isDragging) return;
                 isDragging = false;
+                const shellW = shell.clientWidth;
+                const btnW = btn.offsetWidth || 48;
+                const halfW = btnW / 2;
+                const currentLeft = parseFloat(btn.style.left) || 0;
+                const center = currentLeft + halfW;
+
+                // إذا اقترب من الحافة اليمنى أو اليسرى يثبت بحيث يظهر نصفه فقط عند الحافة
+                if (currentLeft >= shellW - btnW - 8) {
+                    btn.style.left = `${shellW - halfW}px`;
+                } else if (currentLeft <= 8) {
+                    btn.style.left = `${-halfW}px`;
+                } else if (center > shellW - halfW) {
+                    btn.style.left = `${shellW - halfW}px`;
+                }
             };
 
             btn.addEventListener('touchstart', (e) => {
-                onStart(e.touches[0].clientY);
+                if (e.touches.length > 0) {
+                    onStart(e.touches[0].clientX, e.touches[0].clientY);
+                }
             }, { passive: true });
+
             window.addEventListener('touchmove', (e) => {
-                if (isDragging) onMove(e.touches[0].clientY);
+                if (isDragging && e.touches.length > 0) {
+                    onMove(e.touches[0].clientX, e.touches[0].clientY);
+                }
             }, { passive: true });
+
             window.addEventListener('touchend', onEnd);
 
             btn.addEventListener('mousedown', (e) => {
-                onStart(e.clientY);
+                onStart(e.clientX, e.clientY);
             });
+
             window.addEventListener('mousemove', (e) => {
-                if (isDragging) onMove(e.clientY);
+                if (isDragging) {
+                    onMove(e.clientX, e.clientY);
+                }
             });
+
             window.addEventListener('mouseup', onEnd);
+            window.addEventListener('resize', () => {
+                if (btn.style.left || btn.style.top) {
+                    const pos = clampPosition(parseFloat(btn.style.left) || 0, parseFloat(btn.style.top) || 0);
+                    btn.style.left = `${pos.left}px`;
+                    btn.style.top = `${pos.top}px`;
+                }
+            });
         })();
 
         const TX_FEE = 1;
