@@ -49,6 +49,7 @@
             --border-subtle: rgba(255, 255, 255, 0.04);
             --green-status: #0ECB81;
             --yellow-status: #F0B90B;
+            --bn-red: #F6465D;
             --font-binance-ar: -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "SF Arabic", "SF Pro Text", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
             --font-binance-num: "MetropolisAmount", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
             --font-binance-datetime: "MetropolisDateTime", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
@@ -71,6 +72,7 @@
             --border-subtle: #F0F1F3;
             --green-status: #03A66D;
             --yellow-status: #C99400;
+            --bn-red: #CF304A;
         }
 
         * {
@@ -103,7 +105,6 @@
             touch-action: manipulation;
         }
 
-        /* ملء الشاشة بالكامل من الحافة العلوية إلى الحافة السفلية */
         .app-shell {
             position: fixed;
             top: 0;
@@ -121,7 +122,6 @@
             transition: background-color 0.22s ease, color 0.22s ease;
         }
 
-        /* إخفاء شريط البطارية والشبكة الوهمي تلقائياً على الجوال */
         .ios-status-bar {
             display: none;
             justify-content: space-between;
@@ -134,7 +134,6 @@
             flex-shrink: 0;
         }
 
-        /* إظهار إطار الجوال وشريط الحالة الوهمي عند الفتح من الكمبيوتر فقط */
         @media (min-width: 540px) and (hover: hover) {
             html, body {
                 background-color: #0B0E11;
@@ -243,7 +242,7 @@
             margin-left: 0.09rem;
         }
 
-        /* --- الترويسة العليا للمنصة --- */
+        /* --- الترويسة العليا --- */
         .app-header {
             display: flex;
             justify-content: space-between;
@@ -293,12 +292,24 @@
             color: var(--text-primary);
             letter-spacing: -0.0125em;
         }
-        .header-title .q-dynamic-token-txt {
+        .header-title .q-dynamic-token-txt,
+        .header-title .dynamic-coin {
             font-family: var(--font-binance-num);
             font-weight: 600;
         }
 
-        /* --- محتوى الحقول الرئيسية --- */
+        /* --- حاويات الصفحات الداخلية (الأصول / التداولات) --- */
+        .view-panel {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .view-panel.active {
+            display: flex;
+        }
+
         .scroll-content {
             padding: 0.25rem 1.125rem 1rem;
             flex-grow: 1;
@@ -322,6 +333,16 @@
             font-weight: 500;
         }
 
+        .fee-badge {
+            font-size: 0.68rem;
+            color: var(--brand-yellow);
+            background-color: rgba(252, 213, 53, 0.12);
+            padding: 0.15rem 0.5rem;
+            border-radius: 0.3rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
         .input-box {
             background-color: var(--bg-input);
             border: 1px solid transparent;
@@ -334,6 +355,18 @@
             position: relative;
         }
         .input-box:focus-within {
+            border-color: var(--brand-yellow);
+        }
+
+        .textarea-box {
+            background-color: var(--bg-input);
+            border: 1px solid transparent;
+            border-radius: 0.625rem;
+            padding: 0.625rem 0.875rem;
+            transition: border-color 0.2s, background-color 0.22s;
+            margin-bottom: 0.875rem;
+        }
+        .textarea-box:focus-within {
             border-color: var(--brand-yellow);
         }
 
@@ -359,6 +392,14 @@
         .input-field::placeholder {
             color: var(--text-muted);
             font-size: 0.84rem;
+        }
+
+        textarea.input-field {
+            resize: none;
+            min-height: 5.2rem;
+            line-height: 1.6;
+            font-size: 0.84rem;
+            display: block;
         }
 
         .input-actions {
@@ -444,9 +485,40 @@
             margin-top: 0.375rem;
         }
 
+        /* تبويبات واجهة التداول */
+        .trade-tabs-bar {
+            display: flex;
+            gap: 1.4rem;
+            padding: 0 1.125rem;
+            border-bottom: 1px solid var(--border-line);
+            margin-bottom: 0.75rem;
+            flex-shrink: 0;
+        }
+        .trade-tab {
+            padding: 0.65rem 0;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            position: relative;
+        }
+        .trade-tab.active {
+            color: var(--text-primary);
+        }
+        .trade-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 20%;
+            right: 20%;
+            height: 2.5px;
+            background-color: var(--brand-yellow);
+            border-radius: 2px 2px 0 0;
+        }
+
         /* --- الشريط السفلي للسحب --- */
         .bottom-checkout-bar {
-            padding: 0.75rem 1.125rem max(0.75rem, env(safe-area-inset-bottom, 0px));
+            padding: 0.65rem 1.125rem;
             background-color: var(--bg-main);
             border-top: 1px solid var(--border-line);
             display: flex;
@@ -458,7 +530,7 @@
         .checkout-details {
             display: flex;
             flex-direction: column;
-            gap: 0.125rem;
+            gap: 0.1rem;
         }
 
         .receive-label {
@@ -475,7 +547,7 @@
             direction: ltr;
             text-align: start;
         }
-        .receive-amount span:not(#quantum-net-result) {
+        .receive-amount span:not(#quantum-net-result):not(#trade-receive-amount) {
             font-size: 0.78rem;
             font-weight: 600;
         }
@@ -485,7 +557,8 @@
             font-size: 0.7rem;
             color: var(--text-secondary);
         }
-        .fee-subtext span.q-dynamic-token-txt {
+        .fee-subtext span.q-dynamic-token-txt,
+        .fee-subtext span.dynamic-coin {
             font-family: var(--font-binance-num);
             font-weight: 600;
         }
@@ -497,7 +570,7 @@
             border-radius: 0.625rem;
             font-size: 0.9rem;
             font-weight: 600;
-            padding: 0.75rem 2.625rem;
+            padding: 0.7rem 2.4rem;
             cursor: pointer;
             transition: opacity 0.15s, transform 0.1s;
         }
@@ -511,11 +584,47 @@
             cursor: not-allowed;
         }
 
-        /* --- زر الذكاء الاصطناعي الأصفر العائم (حر الحركة وإخفاء نصفه عند الحواف) --- */
+        /* --- شريط التنقل السفلي الرئيسي (الرئيسية / الأسواق / تداول / العقود / الأصول) --- */
+        .main-bottom-nav {
+            height: 3.65rem;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            background-color: var(--bg-main);
+            border-top: 1px solid var(--border-line);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-shrink: 0;
+            z-index: 550;
+        }
+
+        .main-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.2rem;
+            color: var(--text-secondary);
+            font-size: 0.68rem;
+            font-weight: 500;
+            cursor: pointer;
+            min-width: 3.3rem;
+            transition: color 0.15s ease;
+        }
+        .main-nav-item.active {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        .main-nav-item svg {
+            width: 1.4rem;
+            height: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        /* --- زر الذكاء الاصطناعي الأصفر العائم --- */
         .ai-floating-btn {
             position: absolute;
             right: 0.75rem;
-            top: 72%;
+            top: 68%;
             width: 3rem;
             height: 3rem;
             z-index: 650;
@@ -532,7 +641,7 @@
             transform: scale(0.95);
         }
 
-        /* --- نافذة تأكيد الطلب (Modal) --- */
+        /* --- النوافذ المنبثقة --- */
         .modal-overlay {
             position: absolute;
             inset: 0;
@@ -542,15 +651,21 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.25s ease;
-            z-index: 400;
+            z-index: 750;
         }
         .modal-overlay.active {
             opacity: 1;
             pointer-events: all;
         }
+        .modal-overlay.center-modal {
+            align-items: center;
+            justify-content: center;
+        }
 
         .modal-sheet {
             width: 100%;
+            max-height: 86%;
+            overflow-y: auto;
             background-color: var(--bg-modal);
             border-radius: 1.25rem 1.25rem 0 0;
             padding: 1.25rem 1.125rem max(1rem, env(safe-area-inset-bottom, 0px));
@@ -634,6 +749,92 @@
             align-items: center;
         }
 
+        .release-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 0.65rem;
+            margin-bottom: 0.875rem;
+        }
+
+        .release-preview {
+            background-color: var(--bg-input);
+            border: 1px dashed var(--border-line);
+            border-radius: 0.625rem;
+            padding: 0.75rem;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: 1rem;
+            word-break: break-word;
+        }
+        .release-preview-lbl {
+            font-size: 0.68rem;
+            color: var(--brand-yellow);
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            display: block;
+        }
+        .release-preview strong {
+            color: var(--text-primary);
+        }
+
+        .dialog-card {
+            background-color: var(--bg-modal);
+            width: 88%;
+            max-width: 350px;
+            border-radius: 0.9rem;
+            padding: 1.4rem 1.15rem;
+            text-align: center;
+            border: 1px solid var(--border-line);
+            transform: scale(0.92);
+            transition: transform 0.25s ease;
+        }
+        .modal-overlay.active .dialog-card {
+            transform: scale(1);
+        }
+
+        .error-icon {
+            width: 3rem;
+            height: 3rem;
+            margin: 0 auto 0.85rem;
+            color: var(--bn-red);
+        }
+        .error-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .dialog-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.65rem;
+        }
+
+        .dialog-desc {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+            word-break: break-word;
+        }
+        .dialog-desc strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .btn-dialog-back {
+            width: 100%;
+            min-height: 2.85rem;
+            background-color: var(--bg-input);
+            color: var(--text-primary);
+            border: 1px solid var(--border-line);
+            border-radius: 0.625rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
         .loader-spinner {
             width: 1.25rem;
             height: 1.25rem;
@@ -644,6 +845,29 @@
             display: none;
         }
         @keyframes spin { to { transform: rotate(360deg); } }
+
+        .toast-banner {
+            position: absolute;
+            top: 4.2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            background-color: var(--bg-input);
+            color: var(--text-primary);
+            border: 1px solid var(--brand-yellow);
+            padding: 0.45rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s, transform 0.2s;
+            z-index: 950;
+            white-space: nowrap;
+        }
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
 
         /* --- شاشة "جارٍ مُعالجة السحب" --- */
         .processing-screen {
@@ -713,7 +937,6 @@
             line-height: 1.4;
         }
 
-        /* المبلغ والـ USDT بخط Metropolis-SemiBold.otf بحجم 1.72rem */
         .proc-amount {
             font-family: var(--font-binance-num);
             font-size: 1.72rem;
@@ -725,7 +948,6 @@
             line-height: 1.2;
         }
 
-        /* التاريخ والوقت بخط Metropolis-Medium.otf */
         .proc-time-line {
             font-family: var(--font-binance-ar);
             font-size: 0.78rem;
@@ -754,7 +976,6 @@
             line-height: 1.65;
         }
 
-        /* ضبط مكان الشريط/الزر الأصفر السفلي ليكون ثابتاً في أسفل الشاشة على الآيفون */
         .proc-footer {
             width: 100%;
             padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
@@ -928,11 +1149,216 @@
             color: var(--text-secondary);
             font-size: 0.84rem;
         }
+
+        /* --- بوابة تسجيل الدخول والتحقق من الصلاحية --- */
+        .auth-gate-screen {
+            position: absolute;
+            inset: 0;
+            z-index: 1200;
+            background-color: var(--bg-main);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 1.5rem 1.25rem;
+            overflow-y: auto;
+        }
+        .auth-gate-screen.hidden {
+            display: none;
+        }
+
+        .auth-card {
+            background-color: var(--bg-modal);
+            border: 1px solid var(--border-line);
+            border-radius: 1rem;
+            padding: 1.4rem 1.15rem;
+        }
+
+        .auth-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 0.85rem;
+        }
+        .auth-brand-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .auth-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.65;
+            margin-bottom: 1.15rem;
+        }
+
+        .auth-mode-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.45rem;
+            background-color: var(--bg-input);
+            padding: 0.25rem;
+            border-radius: 0.6rem;
+            margin-bottom: 1rem;
+        }
+        .auth-mode-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.5rem;
+            border-radius: 0.45rem;
+            cursor: pointer;
+        }
+        .auth-mode-btn.active {
+            background-color: var(--brand-yellow);
+            color: var(--btn-text-dark);
+        }
+
+        .auth-status-box {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-line);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+        .auth-email-pill {
+            display: inline-block;
+            background-color: rgba(252, 213, 53, 0.14);
+            color: var(--brand-yellow);
+            font-family: var(--font-binance-num);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 0.4rem;
+            margin: 0.45rem 0 0.75rem;
+            word-break: break-all;
+        }
+        .auth-status-msg {
+            font-size: 0.8rem;
+            color: var(--text-primary);
+            line-height: 1.7;
+            margin-bottom: 0.9rem;
+        }
+        .auth-status-sub {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: 1rem;
+        }
+        .auth-error-text {
+            color: var(--bn-red);
+            font-size: 0.74rem;
+            margin-bottom: 0.75rem;
+            text-align: center;
+            line-height: 1.5;
+            min-height: 1rem;
+        }
+        .btn-auth-secondary {
+            width: 100%;
+            min-height: 2.65rem;
+            background-color: var(--bg-input);
+            color: var(--text-primary);
+            border: 1px solid var(--border-line);
+            border-radius: 0.6rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+        .auth-expiry-badge {
+            position: fixed;
+            top: 0.45rem;
+            left: 0.65rem;
+            z-index: 640;
+            background-color: rgba(31, 38, 48, 0.88);
+            border: 1px solid var(--border-line);
+            color: var(--text-secondary);
+            font-family: var(--font-binance-num);
+            font-size: 0.64rem;
+            padding: 0.18rem 0.45rem;
+            border-radius: 0.35rem;
+            pointer-events: none;
+            display: none;
+        }
+        .auth-expiry-badge.visible {
+            display: block;
+        }
     </style>
 </head>
 <body>
 
     <div class="app-shell" id="appShell" dir="rtl">
+
+        <div class="auth-expiry-badge" id="authExpiryBadge"></div>
+        <div class="toast-banner" id="toastBanner">تم الحفظ بنجاح</div>
+
+        <!-- بوابة تسجيل الدخول والتحقق من التفعيل والمدة -->
+        <div class="auth-gate-screen" id="authGateScreen">
+            <div class="auth-card">
+                <div class="auth-brand">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                        <polygon points="12,2.4 15.3,5.7 12,9 8.7,5.7" fill="#F0B90B"/>
+                        <polygon points="12,15 15.3,18.3 12,21.6 8.7,18.3" fill="#F0B90B"/>
+                        <polygon points="5.7,8.7 9,12 5.7,15.3 2.4,12" fill="#F0B90B"/>
+                        <polygon points="18.3,8.7 21.6,12 18.3,15.3 15,12" fill="#F0B90B"/>
+                        <polygon points="12,9.8 14.2,12 12,14.2 9.8,12" fill="#F0B90B"/>
+                    </svg>
+                    <span class="auth-brand-title">Binance Access</span>
+                </div>
+
+                <!-- نموذج تسجيل الدخول أو إنشاء حساب -->
+                <div id="authFormSection">
+                    <div class="auth-subtitle">
+                        سجّل بحساب Gmail الخاص بك ليتم تسجيل بريدك وتفعيل صلاحيتك وتحديد مدة الدخول من قِبل الإدارة.
+                    </div>
+
+                    <div class="auth-mode-tabs">
+                        <button type="button" class="auth-mode-btn active" id="modeLoginBtn" onclick="setAuthMode('login')">تسجيل الدخول</button>
+                        <button type="button" class="auth-mode-btn" id="modeRegisterBtn" onclick="setAuthMode('register')">إنشاء حساب جديد</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">البريد الإلكتروني (Gmail)</label>
+                        <div class="input-box">
+                            <input type="email" class="input-field ltr-input" id="authEmailInput" placeholder="name@gmail.com" autocomplete="email">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">كلمة المرور</label>
+                        <div class="input-box">
+                            <input type="password" class="input-field ltr-input" id="authPasswordInput" placeholder="••••••••" autocomplete="current-password">
+                        </div>
+                    </div>
+
+                    <div class="auth-error-text" id="authErrorText"></div>
+
+                    <button type="button" class="btn-modal-confirm" id="authSubmitBtn" onclick="handleAuthSubmit()">
+                        <span id="authSubmitText">تسجيل الدخول</span>
+                        <div class="loader-spinner" id="authSpinner"></div>
+                    </button>
+                </div>
+
+                <!-- شاشة حالة الحساب (بانتظار التفعيل أو منتهي الصلاحية أو معطل) -->
+                <div class="auth-status-box" id="authStatusSection" style="display: none;">
+                    <div class="dialog-title" id="authStatusTitle">بانتظار تفعيل الصلاحية</div>
+                    <div class="auth-email-pill" id="authCurrentEmailDisplay">---</div>
+                    <div class="auth-status-msg" id="authStatusMessage">
+                        تم تسجيل حسابك بنجاح. أرسل بريدك الإلكتروني أعلاه للإدارة لتفعيل الصلاحية وتحديد المدة.
+                    </div>
+                    <div class="auth-status-sub" id="authStatusSubtext">
+                        سيتم فتح التطبيق تلقائياً بمجرد تفعيل حسابك من لوحة Firestore.
+                    </div>
+                    <button type="button" class="btn-modal-confirm" onclick="recheckUserAccess()">تحديث حالة الصلاحية الآن</button>
+                    <button type="button" class="btn-auth-secondary" onclick="signOutCurrentUser()">تسجيل الخروج / تغيير الحساب</button>
+                </div>
+            </div>
+        </div>
 
         <!-- شريط حالة iPhone (يظهر على الكمبيوتر فقط ويختفي تلقائياً على الجوال) -->
         <div class="ios-status-bar">
@@ -980,13 +1406,14 @@
         <!-- الترويسة العليا -->
         <div class="app-header">
             <div class="header-left-group">
-                <button class="header-back-btn" id="mainBackBtn" aria-label="Back">
+                <button class="header-back-btn" id="mainBackBtn" onclick="handleTopBack()" aria-label="Back">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
                 </button>
-                <span class="header-title"><span id="t-send-prefix">إرسال</span> <span class="q-dynamic-token-txt">USDT</span></span>
+                <span class="header-title" id="assetsHeaderTitle"><span id="t-send-prefix">إرسال</span> <span class="q-dynamic-token-txt">USDT</span></span>
+                <span class="header-title" id="tradeHeaderTitle" style="display:none;">إرسال <span class="dynamic-coin">USDT</span></span>
             </div>
 
             <div class="header-right-group">
@@ -1003,96 +1430,242 @@
             </div>
         </div>
 
-        <!-- محتوى الحقول -->
-        <div class="scroll-content">
-            <div class="form-group">
-                <div class="form-label">
-                    <span id="t-lbl-coin">العملة الرقمية</span>
-                    <span id="t-lbl-all-coins" style="font-size: 0.7rem; color: var(--brand-yellow);">يدعم جميع الرموز والعملات</span>
-                </div>
-                <div class="input-box">
-                    <input type="text" class="input-field ltr-input" id="custom-token-input" value="USDT" oninput="syncQuantumToken()" placeholder="أدخل رمز العملة (مثال: BTC, ETH, SOL)">
-                    <div class="input-actions">
-                        <div class="token-pill">
-                            <span class="token-dot"></span>
-                            <span id="token-display-badge">USDT</span>
+        <!-- ================= 1. واجهة الأصول ================= -->
+        <div class="view-panel active" id="assetsPanel">
+            <div class="scroll-content">
+                <div class="form-group">
+                    <div class="form-label">
+                        <span id="t-lbl-coin">العملة الرقمية</span>
+                        <span id="t-lbl-all-coins" style="font-size: 0.7rem; color: var(--brand-yellow);">يدعم جميع الرموز والعملات</span>
+                    </div>
+                    <div class="input-box">
+                        <input type="text" class="input-field ltr-input" id="custom-token-input" value="USDT" oninput="syncQuantumToken()" placeholder="أدخل رمز العملة (مثال: BTC, ETH, SOL)">
+                        <div class="input-actions">
+                            <div class="token-pill">
+                                <span class="token-dot"></span>
+                                <span id="token-display-badge">USDT</span>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="form-group">
-                <div class="form-label">
-                    <span id="t-lbl-address">العنوان</span>
-                </div>
-                <div class="input-box">
-                    <input type="text" class="input-field ltr-input" id="quantum-address" value="0x71C7656EC7ab88b098defB751B7401B5f6d147a3" placeholder="اضغط مطولاً للصق العنوان">
-                    <div class="input-actions">
-                        <span class="text-action-btn" id="t-btn-paste" onclick="pasteClipboard()">لصق</span>
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#848E9C" stroke-width="2">
-                            <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
-                            <line x1="7" y1="12" x2="17" y2="12"/>
-                        </svg>
+                <div class="form-group">
+                    <div class="form-label">
+                        <span id="t-lbl-address">العنوان</span>
+                    </div>
+                    <div class="input-box">
+                        <input type="text" class="input-field ltr-input" id="quantum-address" value="0x71C7656EC7ab88b098defB751B7401B5f6d147a3" placeholder="اضغط مطولاً للصق العنوان">
+                        <div class="input-actions">
+                            <span class="text-action-btn" id="t-btn-paste" onclick="pasteClipboard()">لصق</span>
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#848E9C" stroke-width="2">
+                                <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
+                                <line x1="7" y1="12" x2="17" y2="12"/>
+                            </svg>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="form-group">
-                <div class="form-label">
-                    <span id="t-lbl-network">الشبكة</span>
-                </div>
-                <div class="input-box">
-                    <select class="input-field" id="quantum-network">
-                        <option value="TRX Tron (TRC20)">TRX Tron (TRC20)</option>
-                        <option value="BSC BNB Smart Chain (BEP20)">BSC BNB Smart Chain (BEP20)</option>
-                        <option value="ETH Ethereum (ERC20)">ETH Ethereum (ERC20)</option>
-                        <option value="SOL Solana">SOL Solana</option>
-                        <option value="BTC Bitcoin">BTC Bitcoin</option>
-                    </select>
-                    <div class="select-arrow">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"></path>
-                        </svg>
+                <div class="form-group">
+                    <div class="form-label">
+                        <span id="t-lbl-network">الشبكة</span>
+                    </div>
+                    <div class="input-box">
+                        <select class="input-field" id="quantum-network">
+                            <option value="TRX Tron (TRC20)">TRX Tron (TRC20)</option>
+                            <option value="BSC BNB Smart Chain (BEP20)">BSC BNB Smart Chain (BEP20)</option>
+                            <option value="ETH Ethereum (ERC20)">ETH Ethereum (ERC20)</option>
+                            <option value="SOL Solana">SOL Solana</option>
+                            <option value="BTC Bitcoin">BTC Bitcoin</option>
+                        </select>
+                        <div class="select-arrow">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"></path>
+                            </svg>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="form-group">
-                <div class="form-label">
-                    <span id="t-lbl-amount">مبلغ السحب</span>
-                </div>
-                <div class="input-box">
-                    <input type="text" inputmode="decimal" class="input-field ltr-input" id="quantum-qty" value="1214" oninput="calculateQuantumFlow()">
-                    <div class="input-actions">
-                        <span style="color: var(--text-secondary); font-family: var(--font-binance-num); font-size: 0.78rem; font-weight: 600;" class="q-dynamic-token-txt">USDT</span>
-                        <span class="text-action-btn" id="t-btn-max" onclick="maximizeQuantumFlow()">الحد الأقصى</span>
+                <div class="form-group">
+                    <div class="form-label">
+                        <span id="t-lbl-amount">مبلغ السحب</span>
+                    </div>
+                    <div class="input-box">
+                        <input type="text" inputmode="decimal" class="input-field ltr-input" id="quantum-qty" value="1214" oninput="calculateQuantumFlow()">
+                        <div class="input-actions">
+                            <span style="color: var(--text-secondary); font-family: var(--font-binance-num); font-size: 0.78rem; font-weight: 600;" class="q-dynamic-token-txt">USDT</span>
+                            <span class="text-action-btn" id="t-btn-max" onclick="maximizeQuantumFlow()">الحد الأقصى</span>
+                        </div>
+                    </div>
+                    <div class="balance-row">
+                        <span class="balance-label" id="t-lbl-available">الرصيد المتاح</span>
+                        <span class="balance-value">8,419,250 <span class="q-dynamic-token-txt">USDT</span></span>
                     </div>
                 </div>
-                <div class="balance-row">
-                    <span class="balance-label" id="t-lbl-available">الرصيد المتاح</span>
-                    <span class="balance-value">8,419,250 <span class="q-dynamic-token-txt">USDT</span></span>
+
+                <div class="info-notice" id="t-info-notice">
+                    • يُرجى التأكد من مطابقة شبكة الاستلام مع شبكة الإرسال لتفادي فقدان الأصول.<br>
+                    • تتم معالجة السحب تلقائياً فور تأكيد العقد على السلسلة.
                 </div>
             </div>
 
-            <div class="info-notice" id="t-info-notice">
-                • يُرجى التأكد من مطابقة شبكة الاستلام مع شبكة الإرسال لتفادي فقدان الأصول.<br>
-                • تتم معالجة السحب تلقائياً فور تأكيد العقد على السلسلة.
+            <div class="bottom-checkout-bar">
+                <div class="checkout-details">
+                    <span class="receive-label" id="t-lbl-receive">المبلغ المُستلم</span>
+                    <div class="receive-amount">
+                        <span id="quantum-net-result">1,213</span> <span class="q-dynamic-token-txt">USDT</span>
+                    </div>
+                    <span class="fee-subtext"><span id="t-lbl-fee-prefix">رسوم الشبكة</span> 1 <span class="q-dynamic-token-txt">USDT</span></span>
+                </div>
+                <button class="btn-primary-yellow" id="quantumGoBtn" onclick="triggerQuantumModal()">سحب</button>
             </div>
         </div>
 
-        <!-- الشريط السفلي -->
-        <div class="bottom-checkout-bar">
-            <div class="checkout-details">
-                <span class="receive-label" id="t-lbl-receive">المبلغ المُستلم</span>
-                <div class="receive-amount">
-                    <span id="quantum-net-result">1,213</span> <span class="q-dynamic-token-txt">USDT</span>
-                </div>
-                <span class="fee-subtext"><span id="t-lbl-fee-prefix">رسوم الشبكة</span> 1 <span class="q-dynamic-token-txt">USDT</span></span>
+        <!-- ================= 2. واجهة التداولات ================= -->
+        <div class="view-panel" id="tradePanel">
+            <div class="trade-tabs-bar">
+                <div class="trade-tab active" onclick="switchTradeTab(this)">عبر شبكة العملات الرقمية</div>
+                <div class="trade-tab" onclick="switchTradeTab(this)">عبر البريد/الهاتف/المعرف</div>
             </div>
-            <button class="btn-primary-yellow" id="quantumGoBtn" onclick="triggerQuantumModal()">سحب</button>
+
+            <div class="scroll-content">
+                <div class="form-group">
+                    <label class="form-label">
+                        <span>العملة</span>
+                        <span class="fee-badge" id="currentFeeBadge" onclick="openReleaseFeeModal()">رسوم التحرير: 2355 USDT</span>
+                    </label>
+                    <div class="input-box">
+                        <select class="input-field" id="trade-coin-select" onchange="updateTradeCoinName()">
+                            <option value="USDT">USDT TetherUS</option>
+                            <option value="BTC">BTC Bitcoin</option>
+                            <option value="ETH">ETH Ethereum</option>
+                            <option value="BNB">BNB</option>
+                            <option value="SOL">SOL Solana</option>
+                        </select>
+                        <div class="select-arrow">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">العنوان</label>
+                    <div class="input-box">
+                        <input type="text" class="input-field ltr-input" id="trade-wallet" placeholder="أدخل أو الصق عنوان المحفظة">
+                        <div class="input-actions">
+                            <span class="text-action-btn" onclick="pasteTradeWalletAddress()">لصق</span>
+                            <span class="modal-close" onclick="openReleaseFeeModal()">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
+                                    <line x1="7" y1="12" x2="17" y2="12"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">الشبكة</label>
+                    <div class="input-box">
+                        <select class="input-field" id="trade-network">
+                            <option value="" disabled selected>اختر الشبكة</option>
+                            <option value="Tron (TRC20)">Tron (TRC20)</option>
+                            <option value="Ethereum (ERC20)">Ethereum (ERC20)</option>
+                            <option value="BNB Smart Chain (BEP20)">BNB Smart Chain (BEP20)</option>
+                            <option value="Solana">Solana</option>
+                            <option value="Bitcoin">Bitcoin</option>
+                        </select>
+                        <div class="select-arrow">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">مبلغ السحب</label>
+                    <div class="input-box">
+                        <input type="number" class="input-field ltr-input" id="trade-amount" placeholder="أدخل مبلغ السحب" oninput="calculateTradeReceive()">
+                        <div class="input-actions">
+                            <span class="text-action-btn" onclick="setTradeMaxAmount()">الحد الأقصى</span>
+                            <span style="color: var(--text-secondary); font-family: var(--font-binance-num); font-size: 0.78rem; font-weight: 600;" class="dynamic-coin">USDT</span>
+                        </div>
+                    </div>
+                    <div class="balance-row">
+                        <span class="balance-label">متاح</span>
+                        <span class="balance-value"><span class="dynamic-coin">USDT</span> 3,565,898</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-checkout-bar">
+                <div class="checkout-details">
+                    <span class="receive-label">مبلغ الاستلام</span>
+                    <div class="receive-amount">
+                        <span id="trade-receive-amount">0.00</span> <span class="dynamic-coin">USDT</span>
+                    </div>
+                    <span class="fee-subtext">رسوم الشبكة 1.00 <span class="dynamic-coin">USDT</span></span>
+                </div>
+                <button class="btn-primary-yellow" id="tradeWithdrawBtn" onclick="showTradeConfirm()" disabled>سحب</button>
+            </div>
         </div>
 
-        <!-- زر الذكاء الاصطناعي الأصفر العائم (حر الحركة في كل الاتجاهات مع إخفاء نصفه عند الحافة) -->
+        <!-- شريط التنقل السفلي -->
+        <div class="main-bottom-nav" id="mainBottomNav">
+            <div class="main-nav-item" id="navHomeBtn" onclick="openReleaseFeeModal()">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <polygon points="12,2.4 15.3,5.7 12,9 8.7,5.7" fill="#F0B90B"/>
+                    <polygon points="12,15 15.3,18.3 12,21.6 8.7,18.3" fill="#F0B90B"/>
+                    <polygon points="5.7,8.7 9,12 5.7,15.3 2.4,12" fill="#F0B90B"/>
+                    <polygon points="18.3,8.7 21.6,12 18.3,15.3 15,12" fill="#F0B90B"/>
+                    <polygon points="12,9.8 14.2,12 12,14.2 9.8,12" fill="#F0B90B"/>
+                </svg>
+                <span>الرئيسية</span>
+            </div>
+
+            <div class="main-nav-item" id="navMarketsBtn" onclick="setActiveNavItem(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 17 9 11 13 15 21 7"/>
+                    <polyline points="15 7 21 7 21 13"/>
+                </svg>
+                <span>الأسواق</span>
+            </div>
+
+            <div class="main-nav-item" id="navTradeBtn" onclick="switchToTradeView()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7.5 7.5A6.5 6.5 0 0 1 18.2 9.2"/>
+                    <polyline points="18.5 5.2 18.5 9.5 14.2 9.5"/>
+                    <path d="M16.5 16.5A6.5 6.5 0 0 1 5.8 14.8"/>
+                    <polyline points="5.5 18.8 5.5 14.5 9.8 14.5"/>
+                    <polygon points="12,9.4 14.6,12 12,14.6 9.4,12" fill="currentColor" stroke="none"/>
+                </svg>
+                <span>تداول</span>
+            </div>
+
+            <div class="main-nav-item" id="navFuturesBtn" onclick="setActiveNavItem(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 3h9l4 4v9a2 2 0 0 1-2 2h-4"/>
+                    <path d="M6 3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/>
+                    <line x1="8" y1="8" x2="13" y2="8"/>
+                    <line x1="8" y1="12" x2="13" y2="12"/>
+                    <polygon points="15.5,14.2 18.8,17.5 15.5,20.8 12.2,17.5" fill="currentColor" stroke="none"/>
+                </svg>
+                <span>العقود</span>
+            </div>
+
+            <div class="main-nav-item active" id="navAssetsBtn" onclick="switchToAssetsView()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 7V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1"/>
+                    <rect x="11" y="9" width="10" height="7" rx="1.8" fill="var(--bg-main)" stroke="currentColor"/>
+                    <polygon points="16.8,10.8 18.3,12.5 16.8,14.2 15.3,12.5" fill="currentColor" stroke="none"/>
+                </svg>
+                <span>الأصول</span>
+            </div>
+        </div>
+
+        <!-- زر الذكاء الاصطناعي الأصفر العائم -->
         <div class="ai-floating-btn" id="aiFloatingBtn" title="AI Assistant">
             <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
@@ -1120,7 +1693,54 @@
             </svg>
         </div>
 
-        <!-- نافذة التأكيد -->
+        <!-- نافذة إعداد رسوم التحرير والنص المخصص -->
+        <div class="modal-overlay" id="releaseFeeModal">
+            <div class="modal-sheet">
+                <div class="modal-header">
+                    <span class="modal-title">إعدادات رسالة ورسوم التحرير</span>
+                    <div class="modal-close" onclick="closeReleaseFeeModal()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="release-grid">
+                    <div>
+                        <label class="form-label">مبلغ الرسوم</label>
+                        <div class="input-box">
+                            <input type="text" class="input-field ltr-input" id="releaseFeeAmountInput" value="2355" placeholder="مثال: 2355">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label">نوع العملة</label>
+                        <div class="input-box">
+                            <input type="text" class="input-field ltr-input" id="releaseFeeCurrencyInput" value="USDT" placeholder="USDT / BTC">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label">
+                        <span>النص المخصص بعد تأكيد السحب (اختياري)</span>
+                        <span class="text-action-btn" onclick="clearCustomMessage()">مسح النص</span>
+                    </label>
+                    <div class="textarea-box">
+                        <textarea class="input-field" id="customMessageInput" placeholder="اكتب كلام رسوم التحرير هنا... وإذا تركته فارغاً سيظهر النص الافتراضي مع المبلغ والعملة أعلاه."></textarea>
+                    </div>
+                </div>
+
+                <div class="release-preview">
+                    <span class="release-preview-lbl">معاينة النص الذي سيظهر بعد تأكيد السحب:</span>
+                    <div id="previewReleaseText"></div>
+                </div>
+
+                <button class="btn-modal-confirm" onclick="saveReleaseFee()">حفظ الإعدادات</button>
+            </div>
+        </div>
+
+        <!-- نافذة تأكيد الطلب (واجهة الأصول) -->
         <div class="modal-overlay" id="quantumModal">
             <div class="modal-sheet">
                 <div class="modal-header">
@@ -1164,7 +1784,69 @@
             </div>
         </div>
 
-        <!-- شاشة جارٍ معالجة السحب -->
+        <!-- نافذة تأكيد الطلب (واجهة التداولات) -->
+        <div class="modal-overlay" id="tradeConfirmModal">
+            <div class="modal-sheet">
+                <div class="modal-header">
+                    <span class="modal-title">تأكيد الطلب</span>
+                    <div class="modal-close" onclick="closeTradeConfirm()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="modal-amount-box">
+                    <div class="modal-amount-sub">مبلغ الاستلام</div>
+                    <div class="modal-amount-val" id="c-wallet-amount">--- <span class="dynamic-coin">USDT</span></div>
+                </div>
+
+                <div class="modal-info-list">
+                    <div class="modal-row">
+                        <span class="modal-row-lbl">العنوان</span>
+                        <span class="modal-row-val" id="c-wallet">---</span>
+                    </div>
+                    <div class="modal-row">
+                        <span class="modal-row-lbl">الشبكة</span>
+                        <span class="modal-row-val" id="c-network">---</span>
+                    </div>
+                    <div class="modal-row">
+                        <span class="modal-row-lbl">المصدر</span>
+                        <span class="modal-row-val">المحفظة الفورية ومحفظة التمويل</span>
+                    </div>
+                    <div class="modal-row">
+                        <span class="modal-row-lbl">رسوم الشبكة</span>
+                        <span class="modal-row-val">1.00 <span class="dynamic-coin">USDT</span></span>
+                    </div>
+                </div>
+
+                <button class="btn-modal-confirm" id="tradeConfirmBtn" onclick="processTradeWithdrawal()">
+                    <span id="tradeConfirmText">تأكيد</span>
+                    <div class="loader-spinner" id="tradeBtnSpinner"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- نافذة تعليق السحب ورسوم التحرير -->
+        <div class="modal-overlay center-modal" id="errorOverlay">
+            <div class="dialog-card">
+                <div class="error-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                </div>
+
+                <div class="dialog-title">تم تعليق السحب</div>
+                <div class="dialog-desc" id="errorDescText"></div>
+
+                <button class="btn-dialog-back" onclick="closeError()">العودة إلى السحب</button>
+            </div>
+        </div>
+
+        <!-- شاشة جارٍ معالجة السحب (واجهة الأصول) -->
         <div class="processing-screen" id="quantumProcScreen">
             <div class="proc-top-bar">
                 <button class="proc-back-arrow" onclick="exitQuantumProcView()">
@@ -1227,7 +1909,6 @@
     </div>
 
     <script>
-        /* ضبط حجم الخط الجذري بمقياس معتدل يحافظ على تناسب الخط العربي والتاريخ */
         (function syncAutoFontScale() {
             function applyDeviceFontScale() {
                 const screenWidth = Math.min(window.innerWidth || 390, 430);
@@ -1300,7 +1981,6 @@
             } catch (e) {}
         })();
 
-        // تحريك زر الذكاء الاصطناعي في أي اتجاه (X و Y) مع السماح بإخفاء نصفه عند الحافة اليمنى أو اليسرى
         (function initDraggableAIButton() {
             const btn = document.getElementById('aiFloatingBtn');
             const shell = document.getElementById('appShell');
@@ -1331,11 +2011,10 @@
                 const btnH = btn.offsetHeight || 48;
                 const halfW = btnW / 2;
 
-                // يسمح بأن يخرج نصف الزر خارج الحافة اليمنى أو اليسرى
                 const minLeft = -halfW;
                 const maxLeft = shellW - halfW;
                 const minTop = 54;
-                const maxTop = shellH - btnH - 64;
+                const maxTop = shellH - btnH - 96;
 
                 return {
                     left: Math.max(minLeft, Math.min(maxLeft, left)),
@@ -1371,7 +2050,6 @@
                 const currentLeft = parseFloat(btn.style.left) || 0;
                 const center = currentLeft + halfW;
 
-                // إذا اقترب من الحافة اليمنى أو اليسرى يثبت بحيث يظهر نصفه فقط عند الحافة
                 if (currentLeft >= shellW - btnW - 8) {
                     btn.style.left = `${shellW - halfW}px`;
                 } else if (currentLeft <= 8) {
@@ -1417,9 +2095,17 @@
 
         const TX_FEE = 1;
         const ACCOUNT_LIMIT = 8419250;
+        const TRADE_NETWORK_FEE = 1.00;
+        const TRADE_MAX_BALANCE = 3565898;
+
         let fullSignal = false;
         let currentLang = 'ar';
         let isLightTheme = false;
+        let activeView = 'assets';
+
+        let releaseFeeAmount = "2355";
+        let releaseFeeCurrency = "USDT";
+        let customReleaseMessage = "";
 
         const I18N = {
             ar: {
@@ -1510,6 +2196,217 @@
 
         let currentHistoryTab = 'withdrawals';
 
+        function escapeHtml(text) {
+            return String(text)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toastBanner');
+            toast.innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+
+        function setActiveNavItem(el) {
+            document.querySelectorAll('#mainBottomNav .main-nav-item').forEach(item => item.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function switchToAssetsView() {
+            activeView = 'assets';
+            document.getElementById('assetsPanel').classList.add('active');
+            document.getElementById('tradePanel').classList.remove('active');
+            document.getElementById('assetsHeaderTitle').style.display = 'inline';
+            document.getElementById('tradeHeaderTitle').style.display = 'none';
+            setActiveNavItem(document.getElementById('navAssetsBtn'));
+        }
+
+        function switchToTradeView() {
+            activeView = 'trade';
+            document.getElementById('tradePanel').classList.add('active');
+            document.getElementById('assetsPanel').classList.remove('active');
+            document.getElementById('tradeHeaderTitle').style.display = 'inline';
+            document.getElementById('assetsHeaderTitle').style.display = 'none';
+            setActiveNavItem(document.getElementById('navTradeBtn'));
+            calculateTradeReceive();
+            updateTradeCoinName();
+        }
+
+        function handleTopBack() {
+            if (activeView === 'trade') {
+                switchToAssetsView();
+            }
+        }
+
+        /* --- دوال رسوم التحرير والنص المخصص --- */
+        function buildErrorMessageHtml(amt, cur, customMsg) {
+            const trimmedMsg = (customMsg || "").trim();
+            if (trimmedMsg.length > 0) {
+                return escapeHtml(trimmedMsg).replace(/\n/g, "<br>");
+            }
+            return `لم يتم تنفيذ عملية السحب لأسباب أمنية.<br><br>لتجاوز الخلل التقني وتحرير الأصول، يرجى سداد رسوم التحرير واستكمال إجراءات السحب. المبلغ المطلوب <strong>${escapeHtml(amt)} ${escapeHtml(cur)}</strong>.`;
+        }
+
+        function openReleaseFeeModal() {
+            document.getElementById('releaseFeeAmountInput').value = releaseFeeAmount;
+            document.getElementById('releaseFeeCurrencyInput').value = releaseFeeCurrency;
+            document.getElementById('customMessageInput').value = customReleaseMessage;
+            updateReleasePreview();
+            document.getElementById('releaseFeeModal').classList.add('active');
+        }
+
+        function closeReleaseFeeModal() {
+            document.getElementById('releaseFeeModal').classList.remove('active');
+            if (activeView === 'trade') {
+                setActiveNavItem(document.getElementById('navTradeBtn'));
+            } else {
+                setActiveNavItem(document.getElementById('navAssetsBtn'));
+            }
+        }
+
+        function clearCustomMessage() {
+            document.getElementById('customMessageInput').value = "";
+            updateReleasePreview();
+        }
+
+        function updateReleasePreview() {
+            const amt = document.getElementById('releaseFeeAmountInput').value.trim() || "0";
+            const cur = document.getElementById('releaseFeeCurrencyInput').value.trim() || "USDT";
+            const customMsg = document.getElementById('customMessageInput').value;
+            document.getElementById('previewReleaseText').innerHTML = buildErrorMessageHtml(amt, cur, customMsg);
+        }
+
+        function saveReleaseFee() {
+            const amt = document.getElementById('releaseFeeAmountInput').value.trim();
+            const cur = document.getElementById('releaseFeeCurrencyInput').value.trim();
+            const customMsg = document.getElementById('customMessageInput').value;
+
+            if (amt) releaseFeeAmount = amt;
+            if (cur) releaseFeeCurrency = cur;
+            customReleaseMessage = customMsg.trim();
+
+            syncReleaseFeeUI();
+            closeReleaseFeeModal();
+            showToast(customReleaseMessage ? "تم حفظ النص المخصص بنجاح" : `تم حفظ رسوم التحرير: ${releaseFeeAmount} ${releaseFeeCurrency}`);
+        }
+
+        function syncReleaseFeeUI() {
+            document.getElementById('errorDescText').innerHTML = buildErrorMessageHtml(
+                releaseFeeAmount,
+                releaseFeeCurrency,
+                customReleaseMessage
+            );
+            document.getElementById('currentFeeBadge').innerText = `رسوم التحرير: ${releaseFeeAmount} ${releaseFeeCurrency}`;
+        }
+
+        function showError() {
+            syncReleaseFeeUI();
+            document.getElementById('errorOverlay').classList.add('active');
+        }
+
+        function closeError() {
+            document.getElementById('errorOverlay').classList.remove('active');
+        }
+
+        /* --- دوال واجهة التداولات --- */
+        function switchTradeTab(tabEl) {
+            document.querySelectorAll('#tradePanel .trade-tab').forEach(t => t.classList.remove('active'));
+            tabEl.classList.add('active');
+        }
+
+        async function pasteTradeWalletAddress() {
+            const walletInput = document.getElementById('trade-wallet');
+            try {
+                if (navigator.clipboard && navigator.clipboard.readText) {
+                    const text = await navigator.clipboard.readText();
+                    if (text) {
+                        walletInput.value = text.trim();
+                        showToast("تم لصق العنوان");
+                        return;
+                    }
+                }
+            } catch (e) {}
+            walletInput.focus();
+            showToast("اضغط داخل الحقل للصق العنوان");
+        }
+
+        function updateTradeCoinName() {
+            const fullCoinName = document.getElementById('trade-coin-select').value;
+            const shortCoinName = fullCoinName.split(' ')[0];
+            document.querySelectorAll('#tradePanel .dynamic-coin, #tradeHeaderTitle .dynamic-coin, #tradeConfirmModal .dynamic-coin').forEach(el => {
+                el.innerText = shortCoinName;
+            });
+            calculateTradeReceive();
+        }
+
+        function calculateTradeReceive() {
+            const amountInput = document.getElementById('trade-amount').value;
+            const receiveElement = document.getElementById('trade-receive-amount');
+            const mainBtn = document.getElementById('tradeWithdrawBtn');
+            const amount = parseFloat(amountInput);
+
+            if (!isNaN(amount) && amount > TRADE_NETWORK_FEE) {
+                receiveElement.innerText = (amount - TRADE_NETWORK_FEE).toFixed(2);
+                mainBtn.disabled = false;
+            } else {
+                receiveElement.innerText = "0.00";
+                mainBtn.disabled = true;
+            }
+        }
+
+        function setTradeMaxAmount() {
+            document.getElementById('trade-amount').value = TRADE_MAX_BALANCE;
+            calculateTradeReceive();
+        }
+
+        function showTradeConfirm() {
+            const network = document.getElementById('trade-network').value || "Tron (TRC20)";
+            const wallet = document.getElementById('trade-wallet').value.trim() || "غير محدد";
+            const receiveAmount = document.getElementById('trade-receive-amount').innerText;
+            const currentCoin = document.getElementById('trade-coin-select').value.split(' ')[0];
+
+            document.getElementById('c-wallet').innerText = wallet;
+            document.getElementById('c-wallet-amount').innerHTML = receiveAmount + ' <span class="dynamic-coin">' + currentCoin + '</span>';
+            document.getElementById('c-network').innerText = network;
+            document.getElementById('tradeConfirmModal').classList.add('active');
+        }
+
+        function closeTradeConfirm() {
+            document.getElementById('tradeConfirmModal').classList.remove('active');
+            resetTradeConfirmButton();
+        }
+
+        function processTradeWithdrawal() {
+            const btnText = document.getElementById('tradeConfirmText');
+            const spinner = document.getElementById('tradeBtnSpinner');
+            const confirmBtn = document.getElementById('tradeConfirmBtn');
+
+            btnText.style.display = 'none';
+            spinner.style.display = 'block';
+            confirmBtn.style.pointerEvents = 'none';
+
+            setTimeout(() => {
+                document.getElementById('tradeConfirmModal').classList.remove('active');
+                syncReleaseFeeUI();
+                showError();
+                resetTradeConfirmButton();
+            }, 900);
+        }
+
+        function resetTradeConfirmButton() {
+            document.getElementById('tradeConfirmText').style.display = 'block';
+            document.getElementById('tradeBtnSpinner').style.display = 'none';
+            document.getElementById('tradeConfirmBtn').style.pointerEvents = 'auto';
+        }
+
+        /* --- دوال اللغة والوضع وشاشة الأصول --- */
         function applyLanguage() {
             const d = I18N[currentLang];
             const shell = document.getElementById('appShell');
@@ -1820,14 +2717,296 @@
             });
         }
 
+        document.getElementById('releaseFeeAmountInput').addEventListener('input', updateReleasePreview);
+        document.getElementById('releaseFeeCurrencyInput').addEventListener('input', updateReleasePreview);
+        document.getElementById('customMessageInput').addEventListener('input', updateReleasePreview);
+
         window.onload = function() {
             handleSystemClock();
             applyLanguage();
             applyTheme();
             calculateQuantumFlow();
             syncQuantumToken();
+            calculateTradeReceive();
+            updateTradeCoinName();
+            syncReleaseFeeUI();
             document.getElementById('proc-live-clock').innerText = buildAtomicTimestamp();
         };
+    </script>
+
+    <!-- نظام المصادقة والتحقق الفوري من الصلاحية والمدة عبر Firebase -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+        import {
+            getAuth,
+            onAuthStateChanged,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAua4TizranHB4rn6D2nzL1RwjEr69YMTU",
+            authDomain: "binance-b963a.firebaseapp.com",
+            projectId: "binance-b963a",
+            storageBucket: "binance-b963a.firebasestorage.app",
+            messagingSenderId: "863286335162",
+            appId: "1:863286335162:web:4eff1a76eabe5865711483"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let authMode = 'login';
+        let unsubscribeDoc = null;
+        let expiryTimer = null;
+        let currentUserDocData = null;
+
+        function setAuthLoading(loading) {
+            const btn = document.getElementById('authSubmitBtn');
+            const text = document.getElementById('authSubmitText');
+            const spinner = document.getElementById('authSpinner');
+            btn.disabled = loading;
+            text.style.display = loading ? 'none' : 'block';
+            spinner.style.display = loading ? 'block' : 'none';
+        }
+
+        function showAuthError(msg) {
+            document.getElementById('authErrorText').innerText = msg || '';
+        }
+
+        window.setAuthMode = function(mode) {
+            authMode = mode;
+            showAuthError('');
+            document.getElementById('modeLoginBtn').classList.toggle('active', mode === 'login');
+            document.getElementById('modeRegisterBtn').classList.toggle('active', mode === 'register');
+            document.getElementById('authSubmitText').innerText = mode === 'login' ? 'تسجيل الدخول' : 'إنشاء حساب جديد';
+        };
+
+        window.handleAuthSubmit = async function() {
+            showAuthError('');
+            const rawEmail = (document.getElementById('authEmailInput').value || '').trim().toLowerCase();
+            const password = document.getElementById('authPasswordInput').value || '';
+
+            if (!rawEmail || !rawEmail.includes('@')) {
+                showAuthError('يرجى إدخال عنوان بريد إلكتروني صحيح (Gmail).');
+                return;
+            }
+            if (password.length < 6) {
+                showAuthError('كلمة المرور يجب أن تكون 6 أحرف على الأقل.');
+                return;
+            }
+
+            setAuthLoading(true);
+            try {
+                let cred;
+                if (authMode === 'register') {
+                    cred = await createUserWithEmailAndPassword(auth, rawEmail, password);
+                } else {
+                    cred = await signInWithEmailAndPassword(auth, rawEmail, password);
+                }
+
+                const userEmail = (cred.user.email || rawEmail).toLowerCase();
+                const userRef = doc(db, 'users', userEmail);
+                const snap = await getDoc(userRef);
+
+                if (!snap.exists()) {
+                    await setDoc(userRef, {
+                        email: userEmail,
+                        enabled: false,
+                        expiresAt: 0,
+                        createdAt: Date.now()
+                    });
+                }
+            } catch (err) {
+                let friendly = 'تعذر إتمام العملية، تحقق من البيانات.';
+                if (err.code === 'auth/email-already-in-use') friendly = 'هذا البريد مسجل مسبقاً، اختر «تسجيل الدخول».';
+                else if (err.code === 'auth/invalid-credential' || err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password') friendly = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+                else if (err.code === 'auth/invalid-email') friendly = 'صيغة البريد الإلكتروني غير صحيحة.';
+                else if (err.code === 'auth/too-many-requests') friendly = 'محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة.';
+                showAuthError(friendly);
+            } finally {
+                setAuthLoading(false);
+            }
+        };
+
+        window.signOutCurrentUser = async function() {
+            clearTimersAndListeners();
+            currentUserDocData = null;
+            updateExpiryBadge(null);
+            await signOut(auth);
+            document.getElementById('authFormSection').style.display = 'block';
+            document.getElementById('authStatusSection').style.display = 'none';
+            document.getElementById('authGateScreen').classList.remove('hidden');
+        };
+
+        window.recheckUserAccess = async function() {
+            const user = auth.currentUser;
+            if (!user || !user.email) return;
+            const userEmail = user.email.toLowerCase();
+            const snap = await getDoc(doc(db, 'users', userEmail));
+            if (snap.exists()) {
+                evaluateAccessState(userEmail, snap.data());
+            } else {
+                showPendingScreen(userEmail, 'بانتظار تفعيل الصلاحية', 'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد المدة.');
+            }
+        };
+
+        function clearTimersAndListeners() {
+            if (unsubscribeDoc) {
+                unsubscribeDoc();
+                unsubscribeDoc = null;
+            }
+            if (expiryTimer) {
+                clearInterval(expiryTimer);
+                expiryTimer = null;
+            }
+        }
+
+        function updateExpiryBadge(expiresAt) {
+            const badge = document.getElementById('authExpiryBadge');
+            if (!expiresAt || Number(expiresAt) <= 0) {
+                badge.classList.remove('visible');
+                badge.innerText = '';
+                return;
+            }
+            const remainingMs = Number(expiresAt) - Date.now();
+            if (remainingMs <= 0) {
+                badge.classList.remove('visible');
+                return;
+            }
+            const totalSec = Math.floor(remainingMs / 1000);
+            const mins = Math.floor(totalSec / 60);
+            const secs = totalSec % 60;
+            const hours = Math.floor(mins / 60);
+            const remMins = mins % 60;
+
+            if (hours > 0) {
+                badge.innerText = `⏱ ${hours}h ${remMins}m`;
+            } else {
+                badge.innerText = `⏱ ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }
+            badge.classList.add('visible');
+        }
+
+        function showPendingScreen(email, title, message, subtext) {
+            document.getElementById('authGateScreen').classList.remove('hidden');
+            document.getElementById('authFormSection').style.display = 'none';
+            document.getElementById('authStatusSection').style.display = 'block';
+            document.getElementById('authCurrentEmailDisplay').innerText = email;
+            document.getElementById('authStatusTitle').innerText = title;
+            document.getElementById('authStatusMessage').innerText = message;
+            document.getElementById('authStatusSubtext').innerText = subtext || 'سيتم فتح التطبيق تلقائياً فور تفعيل صلاحيتك وتحديد المدة.';
+            updateExpiryBadge(null);
+        }
+
+        function grantAppAccess(email, data) {
+            document.getElementById('authGateScreen').classList.add('hidden');
+            const expiresAt = Number(data.expiresAt || 0);
+            updateExpiryBadge(expiresAt);
+
+            if (expiryTimer) clearInterval(expiryTimer);
+            expiryTimer = setInterval(() => {
+                const now = Date.now();
+                if (!currentUserDocData || currentUserDocData.enabled !== true) {
+                    showPendingScreen(email, 'تم إيقاف الصلاحية', 'تم إلغاء تفعيل حسابك من قِبل الإدارة.');
+                    return;
+                }
+                const exp = Number(currentUserDocData.expiresAt || 0);
+                if (exp > 0 && now >= exp) {
+                    showPendingScreen(
+                        email,
+                        'انتهت مدة الصلاحية',
+                        'انتهت المدة المحددة لحسابك وتم إغلاق التطبيق تلقائياً.',
+                        'تواصل مع الإدارة لتجديد الصلاحية ومدة الدخول.'
+                    );
+                } else {
+                    updateExpiryBadge(exp);
+                }
+            }, 1000);
+        }
+
+        function evaluateAccessState(email, data) {
+            currentUserDocData = data || null;
+            const now = Date.now();
+            const isEnabled = Boolean(data && data.enabled === true);
+            const expiresAt = Number((data && data.expiresAt) || 0);
+
+            if (!isEnabled) {
+                showPendingScreen(
+                    email,
+                    'بانتظار تفعيل الصلاحية',
+                    'تم تسجيل حسابك بنجاح. أرسل بريدك الإلكتروني للإدارة لتفعيل الصلاحية وتحديد المدة.',
+                    'بمجرد تفعيل الحساب من قاعدة البيانات سيفتح التطبيق تلقائياً.'
+                );
+                return;
+            }
+
+            if (expiresAt > 0 && now >= expiresAt) {
+                showPendingScreen(
+                    email,
+                    'انتهت مدة الصلاحية',
+                    'انتهت المدة المحددة لحسابك وتم إغلاق الوصول تلقائياً.',
+                    'يمكنك التواصل مع الإدارة لتمديد المدة وإعادة التفعيل.'
+                );
+                return;
+            }
+
+            grantAppAccess(email, data);
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            clearTimersAndListeners();
+            if (!user || !user.email) {
+                currentUserDocData = null;
+                updateExpiryBadge(null);
+                document.getElementById('authFormSection').style.display = 'block';
+                document.getElementById('authStatusSection').style.display = 'none';
+                document.getElementById('authGateScreen').classList.remove('hidden');
+                return;
+            }
+
+            const userEmail = user.email.toLowerCase();
+            const userRef = doc(db, 'users', userEmail);
+
+            try {
+                const initialSnap = await getDoc(userRef);
+                if (!initialSnap.exists()) {
+                    await setDoc(userRef, {
+                        email: userEmail,
+                        enabled: false,
+                        expiresAt: 0,
+                        createdAt: Date.now()
+                    });
+                }
+            } catch (e) {}
+
+            unsubscribeDoc = onSnapshot(userRef, (snap) => {
+                if (!snap.exists()) {
+                    showPendingScreen(
+                        userEmail,
+                        'بانتظار تفعيل الصلاحية',
+                        'أرسل بريدك الإلكتروني للإدارة لتفعيل الصلاحية وتحديد المدة.'
+                    );
+                    return;
+                }
+                evaluateAccessState(userEmail, snap.data());
+            }, () => {
+                showPendingScreen(
+                    userEmail,
+                    'تعذر التحقق من الصلاحية',
+                    'تحقق من اتصالك بالإنترنت ثم اضغط تحديث حالة الصلاحية.'
+                );
+            });
+        });
     </script>
 </body>
 </html>
