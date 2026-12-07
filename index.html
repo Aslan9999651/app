@@ -298,7 +298,7 @@
             font-weight: 600;
         }
 
-        /* --- حاويات الصفحات الداخلية (الأصول / التداولات) --- */
+        /* --- حاويات الصفحات الداخلية --- */
         .view-panel {
             flex: 1 1 auto;
             min-height: 0;
@@ -318,6 +318,109 @@
             scrollbar-width: none;
         }
         .scroll-content::-webkit-scrollbar { display: none; }
+
+        /* بطاقة الأصول بنمط بينانس */
+        .wallet-overview-card {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-line);
+            border-radius: 0.85rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .wallet-overview-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.3rem;
+        }
+        .wallet-overview-balance {
+            font-family: var(--font-binance-num);
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            direction: ltr;
+            text-align: start;
+            margin-bottom: 0.9rem;
+        }
+        .wallet-overview-balance span {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        .wallet-action-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.65rem;
+        }
+        .btn-wallet-deposit {
+            background-color: var(--brand-yellow);
+            color: var(--btn-text-dark);
+            border: none;
+            border-radius: 0.625rem;
+            padding: 0.7rem 1rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+        .btn-wallet-withdraw {
+            background-color: var(--bg-pill);
+            color: var(--text-primary);
+            border: 1px solid var(--border-line);
+            border-radius: 0.625rem;
+            padding: 0.7rem 1rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+
+        .assets-sub-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-line);
+        }
+        .assets-sub-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .btn-switch-back-link {
+            background: none;
+            border: none;
+            color: var(--brand-yellow);
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .deposit-address-box {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-line);
+            border-radius: 0.625rem;
+            padding: 0.75rem 0.875rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .deposit-address-text {
+            font-family: var(--font-binance-num);
+            font-size: 0.76rem;
+            color: var(--text-primary);
+            direction: ltr;
+            text-align: left;
+            word-break: break-all;
+        }
 
         .form-group {
             margin-bottom: 1rem;
@@ -1297,7 +1400,7 @@
         <div class="auth-expiry-badge" id="authExpiryBadge"></div>
         <div class="toast-banner" id="toastBanner">تم الحفظ بنجاح</div>
 
-        <!-- بوابة تسجيل الدخول والتحقق من التفعيل والمدة وقفل الجهاز -->
+        <!-- بوابة تسجيل الدخول والتحقق من التفعيل وتاريخ الانتهاء وقفل الجهاز -->
         <div class="auth-gate-screen" id="authGateScreen">
             <div class="auth-card">
                 <div class="auth-brand">
@@ -1311,10 +1414,9 @@
                     <span class="auth-brand-title">Binance Access</span>
                 </div>
 
-                <!-- نموذج تسجيل الدخول أو إنشاء حساب -->
                 <div id="authFormSection">
                     <div class="auth-subtitle">
-                        سجّل بحساب Gmail الخاص بك ليتم ربط حسابك بهذا الجوال وتفعيل صلاحيتك من قِبل الإدارة.
+                        أنشئ حسابك أو سجّل دخولك بالبريد الإلكتروني وكلمة المرور لربط الحساب بهذا الجوال فقط.
                     </div>
 
                     <div class="auth-mode-tabs">
@@ -1323,7 +1425,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">البريد الإلكتروني (Gmail)</label>
+                        <label class="form-label">البريد الإلكتروني</label>
                         <div class="input-box">
                             <input type="email" class="input-field ltr-input" id="authEmailInput" placeholder="name@gmail.com" autocomplete="email">
                         </div>
@@ -1344,12 +1446,11 @@
                     </button>
                 </div>
 
-                <!-- شاشة حالة الحساب (بانتظار التفعيل / منتهي / جوال مختلف) -->
                 <div class="auth-status-box" id="authStatusSection" style="display: none;">
                     <div class="dialog-title" id="authStatusTitle">بانتظار تفعيل الصلاحية</div>
                     <div class="auth-email-pill" id="authCurrentEmailDisplay">---</div>
                     <div class="auth-status-msg" id="authStatusMessage">
-                        تم تسجيل حسابك وربطه بهذا الجوال. أرسل بريدك الإلكتروني أعلاه للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.
+                        تم تسجيل حسابك وربطه بهذا الجوال. أرسل بريدك الإلكتروني للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.
                     </div>
                     <div class="auth-status-sub" id="authStatusSubtext">
                         سيتم فتح التطبيق تلقائياً على هذا الجوال بمجرد تفعيل حسابك.
@@ -1412,7 +1513,7 @@
                         <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
                 </button>
-                <span class="header-title" id="assetsHeaderTitle"><span id="t-send-prefix">إرسال</span> <span class="q-dynamic-token-txt">USDT</span></span>
+                <span class="header-title" id="assetsHeaderTitle"><span id="t-send-prefix">الأصول</span></span>
                 <span class="header-title" id="tradeHeaderTitle" style="display:none;">إرسال <span class="dynamic-coin">USDT</span></span>
             </div>
 
@@ -1433,82 +1534,177 @@
         <!-- ================= 1. واجهة الأصول ================= -->
         <div class="view-panel active" id="assetsPanel">
             <div class="scroll-content">
-                <div class="form-group">
-                    <div class="form-label">
-                        <span id="t-lbl-coin">العملة الرقمية</span>
-                        <span id="t-lbl-all-coins" style="font-size: 0.7rem; color: var(--brand-yellow);">يدعم جميع الرموز والعملات</span>
+                <!-- بطاقة الأصول الرئيسية بنمط بينانس -->
+                <div class="wallet-overview-card">
+                    <div class="wallet-overview-label">إجمالي الأصول التقديري</div>
+                    <div class="wallet-overview-balance" id="walletTotalDisplay">8,419,250.00 <span>USDT</span></div>
+                    <div class="wallet-action-pair">
+                        <button type="button" class="btn-wallet-deposit" onclick="openDepositSubView()">إيداع</button>
+                        <button type="button" class="btn-wallet-withdraw" onclick="openWithdrawSubView()">سحب</button>
                     </div>
-                    <div class="input-box">
-                        <input type="text" class="input-field ltr-input" id="custom-token-input" value="USDT" oninput="syncQuantumToken()" placeholder="أدخل رمز العملة (مثال: BTC, ETH, SOL)">
-                        <div class="input-actions">
-                            <div class="token-pill">
-                                <span class="token-dot"></span>
-                                <span id="token-display-badge">USDT</span>
+                </div>
+
+                <!-- قسم الإيداع (يظهر عند الضغط على زر إيداع) -->
+                <div id="walletDepositSection" style="display: none;">
+                    <div class="assets-sub-header">
+                        <span class="assets-sub-title">إيداع عملات رقمية</span>
+                        <button type="button" class="btn-switch-back-link" onclick="hideWalletSubSections()">إخفاء النموذج</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">اختر العملة (عملات Binance)</label>
+                        <div class="input-box">
+                            <select class="input-field" id="deposit-coin-select" onchange="syncDepositCoin()">
+                                <option value="USDT">USDT - TetherUS</option>
+                                <option value="BTC">BTC - Bitcoin</option>
+                                <option value="ETH">ETH - Ethereum</option>
+                                <option value="BNB">BNB - BNB</option>
+                                <option value="SOL">SOL - Solana</option>
+                                <option value="XRP">XRP - Ripple</option>
+                                <option value="ADA">ADA - Cardano</option>
+                                <option value="DOGE">DOGE - Dogecoin</option>
+                                <option value="TRX">TRX - TRON</option>
+                                <option value="TON">TON - Toncoin</option>
+                                <option value="LTC">LTC - Litecoin</option>
+                                <option value="AVAX">AVAX - Avalanche</option>
+                                <option value="DOT">DOT - Polkadot</option>
+                                <option value="LINK">LINK - Chainlink</option>
+                                <option value="BCH">BCH - Bitcoin Cash</option>
+                                <option value="MATIC">MATIC - Polygon</option>
+                                <option value="SHIB">SHIB - Shiba Inu</option>
+                                <option value="UNI">UNI - Uniswap</option>
+                            </select>
+                            <div class="select-arrow">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                    <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"></path>
+                                </svg>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="form-group">
-                    <div class="form-label">
-                        <span id="t-lbl-address">العنوان</span>
-                    </div>
-                    <div class="input-box">
-                        <input type="text" class="input-field ltr-input" id="quantum-address" value="0x71C7656EC7ab88b098defB751B7401B5f6d147a3" placeholder="اضغط مطولاً للصق العنوان">
-                        <div class="input-actions">
-                            <span class="text-action-btn" id="t-btn-paste" onclick="pasteClipboard()">لصق</span>
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#848E9C" stroke-width="2">
-                                <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
-                                <line x1="7" y1="12" x2="17" y2="12"/>
-                            </svg>
+                    <div class="form-group">
+                        <label class="form-label">الشبكة</label>
+                        <div class="input-box">
+                            <select class="input-field" id="deposit-network-select">
+                                <option value="TRX Tron (TRC20)">TRX Tron (TRC20)</option>
+                                <option value="BSC BNB Smart Chain (BEP20)">BSC BNB Smart Chain (BEP20)</option>
+                                <option value="ETH Ethereum (ERC20)">ETH Ethereum (ERC20)</option>
+                                <option value="SOL Solana">SOL Solana</option>
+                                <option value="BTC Bitcoin">BTC Bitcoin</option>
+                            </select>
+                            <div class="select-arrow">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                    <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"></path>
+                                </svg>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="form-group">
-                    <div class="form-label">
-                        <span id="t-lbl-network">الشبكة</span>
-                    </div>
-                    <div class="input-box">
-                        <select class="input-field" id="quantum-network">
-                            <option value="TRX Tron (TRC20)">TRX Tron (TRC20)</option>
-                            <option value="BSC BNB Smart Chain (BEP20)">BSC BNB Smart Chain (BEP20)</option>
-                            <option value="ETH Ethereum (ERC20)">ETH Ethereum (ERC20)</option>
-                            <option value="SOL Solana">SOL Solana</option>
-                            <option value="BTC Bitcoin">BTC Bitcoin</option>
-                        </select>
-                        <div class="select-arrow">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"></path>
-                            </svg>
+                    <div class="form-group">
+                        <label class="form-label">عنوان الإيداع</label>
+                        <div class="deposit-address-box">
+                            <span class="deposit-address-text" id="depositAddressValue">TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE</span>
+                            <span class="text-action-btn" onclick="copyDepositAddress()">نسخ</span>
                         </div>
                     </div>
-                </div>
 
-                <div class="form-group">
-                    <div class="form-label">
-                        <span id="t-lbl-amount">مبلغ السحب</span>
-                    </div>
-                    <div class="input-box">
-                        <input type="text" inputmode="decimal" class="input-field ltr-input" id="quantum-qty" value="1214" oninput="calculateQuantumFlow()">
-                        <div class="input-actions">
-                            <span style="color: var(--text-secondary); font-family: var(--font-binance-num); font-size: 0.78rem; font-weight: 600;" class="q-dynamic-token-txt">USDT</span>
-                            <span class="text-action-btn" id="t-btn-max" onclick="maximizeQuantumFlow()">الحد الأقصى</span>
+                    <div class="form-group">
+                        <label class="form-label">مبلغ الإيداع</label>
+                        <div class="input-box">
+                            <input type="number" step="any" class="input-field ltr-input" id="deposit-amount-input" placeholder="أدخل مبلغ الإيداع">
+                            <div class="input-actions">
+                                <span style="color: var(--text-secondary); font-family: var(--font-binance-num); font-size: 0.78rem; font-weight: 600;" id="depositCoinBadge">USDT</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="balance-row">
-                        <span class="balance-label" id="t-lbl-available">الرصيد المتاح</span>
-                        <span class="balance-value">8,419,250 <span class="q-dynamic-token-txt">USDT</span></span>
-                    </div>
+
+                    <button type="button" class="btn-modal-confirm" onclick="submitDepositTransaction()">إيداع</button>
                 </div>
 
-                <div class="info-notice" id="t-info-notice">
-                    • يُرجى التأكد من مطابقة شبكة الاستلام مع شبكة الإرسال لتفادي فقدان الأصول.<br>
-                    • تتم معالجة السحب تلقائياً فور تأكيد العقد على السلسلة.
+                <!-- قسم السحب الموجود سابقاً كما هو في السكربت -->
+                <div id="walletWithdrawSection">
+                    <div class="assets-sub-header">
+                        <span class="assets-sub-title"><span id="t-send-prefix">إرسال</span> <span class="q-dynamic-token-txt">USDT</span></span>
+                        <button type="button" class="btn-switch-back-link" onclick="openDepositSubView()">التبديل إلى الإيداع</button>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-label">
+                            <span id="t-lbl-coin">العملة الرقمية</span>
+                            <span id="t-lbl-all-coins" style="font-size: 0.7rem; color: var(--brand-yellow);">يدعم جميع الرموز والعملات</span>
+                        </div>
+                        <div class="input-box">
+                            <input type="text" class="input-field ltr-input" id="custom-token-input" value="USDT" oninput="syncQuantumToken()" placeholder="أدخل رمز العملة (مثال: BTC, ETH, SOL)">
+                            <div class="input-actions">
+                                <div class="token-pill">
+                                    <span class="token-dot"></span>
+                                    <span id="token-display-badge">USDT</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-label">
+                            <span id="t-lbl-address">العنوان</span>
+                        </div>
+                        <div class="input-box">
+                            <input type="text" class="input-field ltr-input" id="quantum-address" value="0x71C7656EC7ab88b098defB751B7401B5f6d147a3" placeholder="اضغط مطولاً للصق العنوان">
+                            <div class="input-actions">
+                                <span class="text-action-btn" id="t-btn-paste" onclick="pasteClipboard()">لصق</span>
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#848E9C" stroke-width="2">
+                                    <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
+                                    <line x1="7" y1="12" x2="17" y2="12"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-label">
+                            <span id="t-lbl-network">الشبكة</span>
+                        </div>
+                        <div class="input-box">
+                            <select class="input-field" id="quantum-network">
+                                <option value="TRX Tron (TRC20)">TRX Tron (TRC20)</option>
+                                <option value="BSC BNB Smart Chain (BEP20)">BSC BNB Smart Chain (BEP20)</option>
+                                <option value="ETH Ethereum (ERC20)">ETH Ethereum (ERC20)</option>
+                                <option value="SOL Solana">SOL Solana</option>
+                                <option value="BTC Bitcoin">BTC Bitcoin</option>
+                            </select>
+                            <div class="select-arrow">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                    <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-label">
+                            <span id="t-lbl-amount">مبلغ السحب</span>
+                        </div>
+                        <div class="input-box">
+                            <input type="text" inputmode="decimal" class="input-field ltr-input" id="quantum-qty" value="1214" oninput="calculateQuantumFlow()">
+                            <div class="input-actions">
+                                <span style="color: var(--text-secondary); font-family: var(--font-binance-num); font-size: 0.78rem; font-weight: 600;" class="q-dynamic-token-txt">USDT</span>
+                                <span class="text-action-btn" id="t-btn-max" onclick="maximizeQuantumFlow()">الحد الأقصى</span>
+                            </div>
+                        </div>
+                        <div class="balance-row">
+                            <span class="balance-label" id="t-lbl-available">الرصيد المتاح</span>
+                            <span class="balance-value">8,419,250 <span class="q-dynamic-token-txt">USDT</span></span>
+                        </div>
+                    </div>
+
+                    <div class="info-notice" id="t-info-notice">
+                        • يُرجى التأكد من مطابقة شبكة الاستلام مع شبكة الإرسال لتفادي فقدان الأصول.<br>
+                        • تتم معالجة السحب تلقائياً فور تأكيد العقد على السلسلة.
+                    </div>
                 </div>
             </div>
 
-            <div class="bottom-checkout-bar">
+            <div class="bottom-checkout-bar" id="assetsCheckoutBar">
                 <div class="checkout-details">
                     <span class="receive-label" id="t-lbl-receive">المبلغ المُستلم</span>
                     <div class="receive-amount">
@@ -2097,11 +2293,14 @@
         const ACCOUNT_LIMIT = 8419250;
         const TRADE_NETWORK_FEE = 1.00;
         const TRADE_MAX_BALANCE = 3565898;
+        const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+        const TX_STORAGE_KEY = 'bn_saved_transactions_30d_v1';
 
         let fullSignal = false;
         let currentLang = 'ar';
         let isLightTheme = false;
         let activeView = 'assets';
+        let walletBalanceUsdt = 8419250;
 
         let releaseFeeAmount = "2355";
         let releaseFeeCurrency = "USDT";
@@ -2139,7 +2338,7 @@
                 historyTitle: 'سجل المعاملات',
                 tabWithdrawals: 'السحوبات',
                 tabDeposits: 'الإيداعات',
-                emptyHistory: 'لا توجد سجلات مطابقة',
+                emptyHistory: 'لا توجد سجلات مطابقة خلال آخر 30 يوماً',
                 txWithdrawal: 'سحب',
                 txDeposit: 'إيداع',
                 statusProcessing: 'قيد المعالجة',
@@ -2178,7 +2377,7 @@
                 historyTitle: 'Transaction History',
                 tabWithdrawals: 'Withdrawals',
                 tabDeposits: 'Deposits',
-                emptyHistory: 'No matching records',
+                emptyHistory: 'No records within the last 30 days',
                 txWithdrawal: 'Withdraw',
                 txDeposit: 'Deposit',
                 statusProcessing: 'Processing',
@@ -2188,12 +2387,60 @@
             }
         };
 
-        let transactions = [
-            { type: 'withdrawal', token: 'USDT', amount: '1,213', network: 'TRX Tron (TRC20)', statusKey: 'processing', date: '19:03:56 29-06-2026' },
-            { type: 'withdrawal', token: 'USDT', amount: '1,500', network: 'BSC BNB Smart Chain', statusKey: 'completed', date: '14:32:10 12-10-2026' },
-            { type: 'deposit', token: 'USDT', amount: '50,000', network: 'TRX Tron (TRC20)', statusKey: 'completed', date: '09:15:44 10-10-2026' }
-        ];
+        function formatDisplayDate(ms) {
+            const dObj = new Date(ms);
+            const h = String(dObj.getHours()).padStart(2, '0');
+            const m = String(dObj.getMinutes()).padStart(2, '0');
+            const s = String(dObj.getSeconds()).padStart(2, '0');
+            const day = String(dObj.getDate()).padStart(2, '0');
+            const mo = String(dObj.getMonth() + 1).padStart(2, '0');
+            const yr = dObj.getFullYear();
+            return `${h}:${m}:${s} ${day}-${mo}-${yr}`;
+        }
 
+        function loadAndPruneTransactions() {
+            const now = Date.now();
+            const defaultSeed = [
+                { type: 'withdrawal', token: 'USDT', amount: '1,213', network: 'TRX Tron (TRC20)', statusKey: 'processing', date: formatDisplayDate(now - 3600000), createdAtMs: now - 3600000 },
+                { type: 'withdrawal', token: 'USDT', amount: '1,500', network: 'BSC BNB Smart Chain', statusKey: 'completed', date: formatDisplayDate(now - 86400000 * 2), createdAtMs: now - 86400000 * 2 },
+                { type: 'deposit', token: 'USDT', amount: '50,000', network: 'TRX Tron (TRC20)', statusKey: 'completed', date: formatDisplayDate(now - 86400000 * 5), createdAtMs: now - 86400000 * 5 }
+            ];
+
+            let list = [];
+            try {
+                const raw = localStorage.getItem(TX_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        list = parsed;
+                    }
+                } else {
+                    list = defaultSeed;
+                }
+            } catch (e) {
+                list = defaultSeed;
+            }
+
+            // الاحتفاظ فقط بالمعاملات التي لم يتجاوز عمرها 30 يوماً (شهر واحد)
+            const validList = list.filter(tx => {
+                const ts = typeof tx.createdAtMs === 'number' ? tx.createdAtMs : 0;
+                return ts > 0 && (now - ts) <= THIRTY_DAYS_MS;
+            });
+
+            try {
+                localStorage.setItem(TX_STORAGE_KEY, JSON.stringify(validList));
+            } catch (e) {}
+
+            return validList;
+        }
+
+        function saveTransactionsStorage(list) {
+            try {
+                localStorage.setItem(TX_STORAGE_KEY, JSON.stringify(list));
+            } catch (e) {}
+        }
+
+        let transactions = loadAndPruneTransactions();
         let currentHistoryTab = 'withdrawals';
 
         function escapeHtml(text) {
@@ -2212,6 +2459,93 @@
             setTimeout(() => {
                 toast.classList.remove('show');
             }, 2000);
+        }
+
+        function updateWalletBalanceDisplay() {
+            const el = document.getElementById('walletTotalDisplay');
+            if (el) {
+                el.innerHTML = `${Number(walletBalanceUsdt).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span>USDT</span>`;
+            }
+        }
+
+        function openDepositSubView() {
+            document.getElementById('walletDepositSection').style.display = 'block';
+            document.getElementById('walletWithdrawSection').style.display = 'none';
+            document.getElementById('assetsCheckoutBar').style.display = 'none';
+            syncDepositCoin();
+        }
+
+        function openWithdrawSubView() {
+            document.getElementById('walletWithdrawSection').style.display = 'block';
+            document.getElementById('walletDepositSection').style.display = 'none';
+            document.getElementById('assetsCheckoutBar').style.display = 'flex';
+        }
+
+        function hideWalletSubSections() {
+            document.getElementById('walletDepositSection').style.display = 'none';
+            document.getElementById('walletWithdrawSection').style.display = 'block';
+            document.getElementById('assetsCheckoutBar').style.display = 'flex';
+        }
+
+        function syncDepositCoin() {
+            const coin = document.getElementById('deposit-coin-select').value || 'USDT';
+            document.getElementById('depositCoinBadge').innerText = coin;
+            const addrMap = {
+                BTC: 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh',
+                ETH: '0x71C7656EC7ab88b098defB751B7401B5f6d147a3',
+                BNB: '0x71C7656EC7ab88b098defB751B7401B5f6d147a3',
+                SOL: '7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU',
+                TRX: 'TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE',
+                USDT: 'TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE'
+            };
+            document.getElementById('depositAddressValue').innerText = addrMap[coin] || '0x71C7656EC7ab88b098defB751B7401B5f6d147a3';
+        }
+
+        async function copyDepositAddress() {
+            const addr = document.getElementById('depositAddressValue').innerText;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(addr);
+                }
+            } catch (e) {}
+            showToast("تم نسخ عنوان الإيداع");
+        }
+
+        function submitDepositTransaction() {
+            const coin = document.getElementById('deposit-coin-select').value || 'USDT';
+            const network = document.getElementById('deposit-network-select').value || 'TRX Tron (TRC20)';
+            const amtRaw = document.getElementById('deposit-amount-input').value;
+            const num = parseFloat(amtRaw);
+
+            if (isNaN(num) || num <= 0) {
+                showToast("يرجى إدخال مبلغ إيداع صحيح");
+                return;
+            }
+
+            const now = Date.now();
+            const formattedAmt = num.toLocaleString('en-US', { maximumFractionDigits: 6 });
+
+            transactions = loadAndPruneTransactions();
+            transactions.unshift({
+                type: 'deposit',
+                token: coin,
+                amount: formattedAmt,
+                network: network,
+                statusKey: 'completed',
+                date: formatDisplayDate(now),
+                createdAtMs: now
+            });
+            saveTransactionsStorage(transactions);
+
+            if (coin === 'USDT') {
+                walletBalanceUsdt += num;
+                updateWalletBalanceDisplay();
+            }
+
+            document.getElementById('deposit-amount-input').value = '';
+            showToast(`تم تسجيل إيداع ${formattedAmt} ${coin} في السجل`);
+            currentHistoryTab = 'deposits';
+            openHistoryScreen();
         }
 
         function setActiveNavItem(el) {
@@ -2242,6 +2576,8 @@
         function handleTopBack() {
             if (activeView === 'trade') {
                 switchToAssetsView();
+            } else if (activeView === 'assets') {
+                hideWalletSubSections();
             }
         }
 
@@ -2415,7 +2751,7 @@
             document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
 
             document.getElementById('langToggleBtn').innerText = d.langBtnText;
-            document.getElementById('t-send-prefix').innerText = d.sendPrefix;
+            document.querySelectorAll('#t-send-prefix').forEach(el => { el.innerText = d.sendPrefix; });
             document.getElementById('t-lbl-coin').innerText = d.coinLabel;
             document.getElementById('t-lbl-all-coins').innerText = d.allCoins;
             document.getElementById('custom-token-input').placeholder = d.coinPlaceholder;
@@ -2635,19 +2971,23 @@
                 const totalCalculatedValue = document.getElementById('quantum-net-result').innerText;
                 const finalActiveTokenSymbol = document.getElementById('custom-token-input').value.trim().toUpperCase() || "USDT";
                 const networkVal = document.getElementById('quantum-network').value;
-                const timestampStr = buildAtomicTimestamp();
+                const nowMs = Date.now();
+                const timestampStr = formatDisplayDate(nowMs);
 
                 document.getElementById('proc-display-final-amount').innerText = totalCalculatedValue + " " + finalActiveTokenSymbol;
-                document.getElementById('proc-live-clock').innerText = timestampStr;
+                document.getElementById('proc-live-clock').innerText = buildAtomicTimestamp();
 
+                transactions = loadAndPruneTransactions();
                 transactions.unshift({
                     type: 'withdrawal',
                     token: finalActiveTokenSymbol,
                     amount: totalCalculatedValue,
                     network: networkVal,
                     statusKey: 'processing',
-                    date: timestampStr
+                    date: timestampStr,
+                    createdAtMs: nowMs
                 });
+                saveTransactionsStorage(transactions);
 
                 document.getElementById('quantumProcScreen').classList.add('active');
             }, 900);
@@ -2664,6 +3004,7 @@
         }
 
         function openHistoryScreen() {
+            transactions = loadAndPruneTransactions();
             renderHistoryList();
             document.getElementById('historyScreen').classList.add('active');
         }
@@ -2680,6 +3021,7 @@
         }
 
         function renderHistoryList() {
+            transactions = loadAndPruneTransactions();
             const d = I18N[currentLang];
             const container = document.getElementById('historyListContainer');
             container.innerHTML = '';
@@ -2701,16 +3043,16 @@
                 item.className = 'history-item';
                 item.innerHTML = `
                     <div class="history-item-top">
-                        <span class="history-token-name">${typeLabel} ${tx.token}</span>
+                        <span class="history-token-name">${typeLabel} ${escapeHtml(tx.token)}</span>
                         <span class="history-status ${statusClass}">${statusLabel}</span>
                     </div>
                     <div class="history-item-middle">
-                        <span class="history-amount">${tx.amount} ${tx.token}</span>
-                        <span class="history-network">${tx.network}</span>
+                        <span class="history-amount">${escapeHtml(tx.amount)} ${escapeHtml(tx.token)}</span>
+                        <span class="history-network">${escapeHtml(tx.network)}</span>
                     </div>
                     <div class="history-item-bottom">
                         <span>${d.txDateLabel}</span>
-                        <span class="history-date">${tx.date}</span>
+                        <span class="history-date">${escapeHtml(tx.date)}</span>
                     </div>
                 `;
                 container.appendChild(item);
@@ -2722,11 +3064,14 @@
         document.getElementById('customMessageInput').addEventListener('input', updateReleasePreview);
 
         window.onload = function() {
+            transactions = loadAndPruneTransactions();
+            updateWalletBalanceDisplay();
             handleSystemClock();
             applyLanguage();
             applyTheme();
             calculateQuantumFlow();
             syncQuantumToken();
+            syncDepositCoin();
             calculateTradeReceive();
             updateTradeCoinName();
             syncReleaseFeeUI();
@@ -2734,7 +3079,7 @@
         };
     </script>
 
-    <!-- نظام المصادقة وقفل الجهاز الواحد وقراءة تاريخ الانتهاء بالتاريخ مباشرة -->
+    <!-- نظام المصادقة وقفل الجهاز الواحد وقراءة تاريخ الانتهاء بالتاريخ مباشرة من Firestore -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
         import {
@@ -2806,10 +3151,9 @@
                     const num = Number(trimmed);
                     return num < 100000000000 ? num * 1000 : num;
                 }
-                const normalized = trimmed.includes(' ') && !trimmed.includes('T')
-                    ? trimmed.replace(' ', 'T')
-                    : trimmed;
-                const parsed = Date.parse(normalized);
+                const dateOnlyMatch = trimmed.match(/^(\d{4}-\d{2}-\d{2})$/);
+                const candidate = dateOnlyMatch ? `${dateOnlyMatch[1]}T23:59:59` : trimmed.replace(' ', 'T');
+                const parsed = Date.parse(candidate);
                 return isNaN(parsed) ? 0 : parsed;
             }
             return 0;
@@ -2847,7 +3191,7 @@
             const password = document.getElementById('authPasswordInput').value || '';
 
             if (!rawEmail || !rawEmail.includes('@')) {
-                showAuthError('يرجى إدخال عنوان بريد إلكتروني صحيح (Gmail).');
+                showAuthError('يرجى إدخال عنوان بريد إلكتروني صحيح.');
                 return;
             }
             if (password.length < 6) {
@@ -2969,11 +3313,11 @@
                     showPendingScreen(email, 'تم إيقاف الصلاحية', 'تم إلغاء تفعيل حسابك من قِبل الإدارة.');
                     return;
                 }
-                if (!boundId || boundId !== CURRENT_DEVICE_ID) {
+                if (boundId && boundId !== CURRENT_DEVICE_ID) {
                     showPendingScreen(
                         email,
                         'جهاز غير مصرح به',
-                        'هذا الحساب مرتبط بجوال آخر ولا يمكن استخدامه على هذا الجهاز.',
+                        'هذا الحساب مرتبط بجوال آخر ولا يمكن استخدامه من هذا الجوال.',
                         'يجب استخدام الجوال الأصلي أو حذف قيمة deviceId من Firestore أولاً.'
                     );
                     return;
@@ -2994,14 +3338,15 @@
 
         async function evaluateAccessState(email, data, userRef) {
             const safeData = data || {};
-            currentUserDocData = safeData;
+            let workingData = { ...safeData };
 
             const now = Date.now();
-            const isEnabled = Boolean(safeData.enabled === true);
-            const expiresAtMs = parseExpiryMillis(safeData.expiresAt);
-            const existingDeviceId = typeof safeData.deviceId === 'string' ? safeData.deviceId.trim() : '';
+            const isEnabled = Boolean(workingData.enabled === true);
+            const expiresAtMs = parseExpiryMillis(workingData.expiresAt);
+            const existingDeviceId = typeof workingData.deviceId === 'string' ? workingData.deviceId.trim() : '';
 
             if (existingDeviceId && existingDeviceId !== CURRENT_DEVICE_ID) {
+                currentUserDocData = workingData;
                 showPendingScreen(
                     email,
                     'جهاز غير مصرح به',
@@ -3012,11 +3357,13 @@
             }
 
             if (!existingDeviceId && userRef) {
+                workingData = { ...workingData, deviceId: CURRENT_DEVICE_ID };
                 try {
                     await updateDoc(userRef, { deviceId: CURRENT_DEVICE_ID });
-                    currentUserDocData = { ...safeData, deviceId: CURRENT_DEVICE_ID };
                 } catch (e) {}
             }
+
+            currentUserDocData = workingData;
 
             if (!isEnabled) {
                 showPendingScreen(
@@ -3061,9 +3408,9 @@
                     await setDoc(userRef, {
                         email: userEmail,
                         enabled: false,
-                        expiresAt: 0,
+                        expiresAt: "",
                         deviceId: CURRENT_DEVICE_ID,
-                        createdAt: Date.now()
+                        createdAt: new Date().toISOString()
                     });
                 }
             } catch (e) {}
