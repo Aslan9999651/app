@@ -584,7 +584,7 @@
             cursor: not-allowed;
         }
 
-        /* --- شريط التنقل السفلي الرئيسي (الرئيسية / الأسواق / تداول / العقود / الأصول) --- */
+        /* --- شريط التنقل السفلي الرئيسي --- */
         .main-bottom-nav {
             height: 3.65rem;
             padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -1297,7 +1297,7 @@
         <div class="auth-expiry-badge" id="authExpiryBadge"></div>
         <div class="toast-banner" id="toastBanner">تم الحفظ بنجاح</div>
 
-        <!-- بوابة تسجيل الدخول والتحقق من التفعيل والمدة -->
+        <!-- بوابة تسجيل الدخول والتحقق من التفعيل والمدة وقفل الجهاز -->
         <div class="auth-gate-screen" id="authGateScreen">
             <div class="auth-card">
                 <div class="auth-brand">
@@ -1314,7 +1314,7 @@
                 <!-- نموذج تسجيل الدخول أو إنشاء حساب -->
                 <div id="authFormSection">
                     <div class="auth-subtitle">
-                        سجّل بحساب Gmail الخاص بك ليتم تسجيل بريدك وتفعيل صلاحيتك وتحديد مدة الدخول من قِبل الإدارة.
+                        سجّل بحساب Gmail الخاص بك ليتم ربط حسابك بهذا الجوال وتفعيل صلاحيتك من قِبل الإدارة.
                     </div>
 
                     <div class="auth-mode-tabs">
@@ -1344,15 +1344,15 @@
                     </button>
                 </div>
 
-                <!-- شاشة حالة الحساب (بانتظار التفعيل أو منتهي الصلاحية أو معطل) -->
+                <!-- شاشة حالة الحساب (بانتظار التفعيل / منتهي / جوال مختلف) -->
                 <div class="auth-status-box" id="authStatusSection" style="display: none;">
                     <div class="dialog-title" id="authStatusTitle">بانتظار تفعيل الصلاحية</div>
                     <div class="auth-email-pill" id="authCurrentEmailDisplay">---</div>
                     <div class="auth-status-msg" id="authStatusMessage">
-                        تم تسجيل حسابك بنجاح. أرسل بريدك الإلكتروني أعلاه للإدارة لتفعيل الصلاحية وتحديد المدة.
+                        تم تسجيل حسابك وربطه بهذا الجوال. أرسل بريدك الإلكتروني أعلاه للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.
                     </div>
                     <div class="auth-status-sub" id="authStatusSubtext">
-                        سيتم فتح التطبيق تلقائياً بمجرد تفعيل حسابك من لوحة Firestore.
+                        سيتم فتح التطبيق تلقائياً على هذا الجوال بمجرد تفعيل حسابك.
                     </div>
                     <button type="button" class="btn-modal-confirm" onclick="recheckUserAccess()">تحديث حالة الصلاحية الآن</button>
                     <button type="button" class="btn-auth-secondary" onclick="signOutCurrentUser()">تسجيل الخروج / تغيير الحساب</button>
@@ -1360,7 +1360,7 @@
             </div>
         </div>
 
-        <!-- شريط حالة iPhone (يظهر على الكمبيوتر فقط ويختفي تلقائياً على الجوال) -->
+        <!-- شريط حالة iPhone -->
         <div class="ios-status-bar">
             <div class="status-left">
                 <span class="ios-time" id="v-phone-time">--:--</span>
@@ -2734,7 +2734,7 @@
         };
     </script>
 
-    <!-- نظام المصادقة والتحقق الفوري من الصلاحية والمدة عبر Firebase -->
+    <!-- نظام المصادقة وقفل الجهاز الواحد وقراءة تاريخ الانتهاء بالتاريخ مباشرة -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
         import {
@@ -2749,6 +2749,7 @@
             doc,
             getDoc,
             setDoc,
+            updateDoc,
             onSnapshot
         } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -2764,6 +2765,64 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
+
+        // معرّف فريد للجوال الحالي يُحفظ محلياً لمنع فتح الحساب من أي جوال ثانٍ
+        function getOrCreateDeviceId() {
+            const storageKey = "bn_bound_device_id_v1";
+            let id = null;
+            try {
+                id = localStorage.getItem(storageKey);
+            } catch (e) {}
+
+            if (!id) {
+                const rand = (window.crypto && crypto.randomUUID)
+                    ? crypto.randomUUID()
+                    : `${Date.now()}-${Math.random().toString(36).slice(2, 12)}-${Math.random().toString(36).slice(2, 12)}`;
+                id = `DEV-${rand}`;
+                try {
+                    localStorage.setItem(storageKey, id);
+                } catch (e) {}
+            }
+            return id;
+        }
+
+        const CURRENT_DEVICE_ID = getOrCreateDeviceId();
+
+        // تحويل حقل expiresAt سواء كان Timestamp أو نص تاريخ أو رقم بالملي ثانية
+        function parseExpiryMillis(rawValue) {
+            if (!rawValue) return 0;
+
+            // كائن Firestore Timestamp
+            if (typeof rawValue === 'object' && typeof rawValue.toMillis === 'function') {
+                return rawValue.toMillis();
+            }
+            if (typeof rawValue === 'object' && typeof rawValue.seconds === 'number') {
+                return rawValue.seconds * 1000;
+            }
+
+            // رقم بالملي ثانية أو بالثواني
+            if (typeof rawValue === 'number') {
+                if (rawValue <= 0) return 0;
+                return rawValue < 100000000000 ? rawValue * 1000 : rawValue;
+            }
+
+            // نص تاريخ مثل "2026-12-15 23:59" أو "2026-12-15" أو رقم نصي
+            if (typeof rawValue === 'string') {
+                const trimmed = rawValue.trim();
+                if (!trimmed || trimmed === '0') return 0;
+                if (/^\d+$/.test(trimmed)) {
+                    const num = Number(trimmed);
+                    return num < 100000000000 ? num * 1000 : num;
+                }
+                const normalized = trimmed.includes(' ') && !trimmed.includes('T')
+                    ? trimmed.replace(' ', 'T')
+                    : trimmed;
+                const parsed = Date.parse(normalized);
+                return isNaN(parsed) ? 0 : parsed;
+            }
+
+            return 0;
+        }
 
         let authMode = 'login';
         let unsubscribeDoc = null;
@@ -2823,8 +2882,21 @@
                         email: userEmail,
                         enabled: false,
                         expiresAt: 0,
+                        deviceId: CURRENT_DEVICE_ID,
                         createdAt: Date.now()
                     });
+                } else {
+                    const existing = snap.data() || {};
+                    // إذا كان الحساب مربوطاً بجوال آخر مختلف نرفض الدخول فوراً ونُسجّل الخروج
+                    if (existing.deviceId && existing.deviceId !== CURRENT_DEVICE_ID) {
+                        await signOut(auth);
+                        showAuthError('هذا الحساب مرتبط بجوال آخر ولا يمكن تسجيل الدخول به من هذا الجوال.');
+                        return;
+                    }
+                    // إذا كان الحقل فارغاً (تم تصفيره من الإدارة لنقل الجهاز) نربطه بالجوال الحالي
+                    if (!existing.deviceId) {
+                        await updateDoc(userRef, { deviceId: CURRENT_DEVICE_ID });
+                    }
                 }
             } catch (err) {
                 let friendly = 'تعذر إتمام العملية، تحقق من البيانات.';
@@ -2841,7 +2913,7 @@
         window.signOutCurrentUser = async function() {
             clearTimersAndListeners();
             currentUserDocData = null;
-            updateExpiryBadge(null);
+            updateExpiryBadge(0);
             await signOut(auth);
             document.getElementById('authFormSection').style.display = 'block';
             document.getElementById('authStatusSection').style.display = 'none';
@@ -2856,7 +2928,7 @@
             if (snap.exists()) {
                 evaluateAccessState(userEmail, snap.data());
             } else {
-                showPendingScreen(userEmail, 'بانتظار تفعيل الصلاحية', 'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد المدة.');
+                showPendingScreen(userEmail, 'بانتظار تفعيل الصلاحية', 'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.');
             }
         };
 
@@ -2871,14 +2943,14 @@
             }
         }
 
-        function updateExpiryBadge(expiresAt) {
+        function updateExpiryBadge(expiresAtMs) {
             const badge = document.getElementById('authExpiryBadge');
-            if (!expiresAt || Number(expiresAt) <= 0) {
+            if (!expiresAtMs || expiresAtMs <= 0) {
                 badge.classList.remove('visible');
                 badge.innerText = '';
                 return;
             }
-            const remainingMs = Number(expiresAt) - Date.now();
+            const remainingMs = expiresAtMs - Date.now();
             if (remainingMs <= 0) {
                 badge.classList.remove('visible');
                 return;
@@ -2887,9 +2959,13 @@
             const mins = Math.floor(totalSec / 60);
             const secs = totalSec % 60;
             const hours = Math.floor(mins / 60);
+            const days = Math.floor(hours / 24);
+            const remHours = hours % 24;
             const remMins = mins % 60;
 
-            if (hours > 0) {
+            if (days > 0) {
+                badge.innerText = `⏱ ${days}d ${remHours}h`;
+            } else if (hours > 0) {
                 badge.innerText = `⏱ ${hours}h ${remMins}m`;
             } else {
                 badge.innerText = `⏱ ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
@@ -2904,14 +2980,14 @@
             document.getElementById('authCurrentEmailDisplay').innerText = email;
             document.getElementById('authStatusTitle').innerText = title;
             document.getElementById('authStatusMessage').innerText = message;
-            document.getElementById('authStatusSubtext').innerText = subtext || 'سيتم فتح التطبيق تلقائياً فور تفعيل صلاحيتك وتحديد المدة.';
-            updateExpiryBadge(null);
+            document.getElementById('authStatusSubtext').innerText = subtext || 'سيتم فتح التطبيق تلقائياً على هذا الجوال بمجرد تفعيل صلاحيتك.';
+            updateExpiryBadge(0);
         }
 
         function grantAppAccess(email, data) {
             document.getElementById('authGateScreen').classList.add('hidden');
-            const expiresAt = Number(data.expiresAt || 0);
-            updateExpiryBadge(expiresAt);
+            const expiresAtMs = parseExpiryMillis(data.expiresAt);
+            updateExpiryBadge(expiresAtMs);
 
             if (expiryTimer) clearInterval(expiryTimer);
             expiryTimer = setInterval(() => {
@@ -2920,16 +2996,25 @@
                     showPendingScreen(email, 'تم إيقاف الصلاحية', 'تم إلغاء تفعيل حسابك من قِبل الإدارة.');
                     return;
                 }
-                const exp = Number(currentUserDocData.expiresAt || 0);
-                if (exp > 0 && now >= exp) {
+                if (currentUserDocData.deviceId && currentUserDocData.deviceId !== CURRENT_DEVICE_ID) {
+                    showPendingScreen(
+                        email,
+                        'جهاز غير مصرح به',
+                        'هذا الحساب مرتبط بجوال آخر ولا يمكن استخدامه على هذا الجهاز.',
+                        'يجب استخدام الجوال الأصلي الذي تم تفعيل الحساب عليه.'
+                    );
+                    return;
+                }
+                const expMs = parseExpiryMillis(currentUserDocData.expiresAt);
+                if (expMs > 0 && now >= expMs) {
                     showPendingScreen(
                         email,
                         'انتهت مدة الصلاحية',
-                        'انتهت المدة المحددة لحسابك وتم إغلاق التطبيق تلقائياً.',
-                        'تواصل مع الإدارة لتجديد الصلاحية ومدة الدخول.'
+                        'انتهى التاريخ المحدد لصلاحية حسابك وتم إغلاق التطبيق تلقائياً.',
+                        'تواصل مع الإدارة لتمديد تاريخ الانتهاء.'
                     );
                 } else {
-                    updateExpiryBadge(exp);
+                    updateExpiryBadge(expMs);
                 }
             }, 1000);
         }
@@ -2938,24 +3023,35 @@
             currentUserDocData = data || null;
             const now = Date.now();
             const isEnabled = Boolean(data && data.enabled === true);
-            const expiresAt = Number((data && data.expiresAt) || 0);
+            const expiresAtMs = parseExpiryMillis(data && data.expiresAt);
+
+            // التحقق من تطابق الجوال
+            if (data && data.deviceId && data.deviceId !== CURRENT_DEVICE_ID) {
+                showPendingScreen(
+                    email,
+                    'جهاز غير مصرح به',
+                    'هذا الحساب مرتبط بجوال آخر ولا يمكن تسجيل الدخول به في جوال ثانٍ.',
+                    'لفتح الحساب على هذا الجوال يجب حذف قيمة deviceId من لوحة الإدارة أولاً.'
+                );
+                return;
+            }
 
             if (!isEnabled) {
                 showPendingScreen(
                     email,
                     'بانتظار تفعيل الصلاحية',
-                    'تم تسجيل حسابك بنجاح. أرسل بريدك الإلكتروني للإدارة لتفعيل الصلاحية وتحديد المدة.',
+                    'تم تسجيل حسابك وربطه بهذا الجوال. أرسل بريدك الإلكتروني للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.',
                     'بمجرد تفعيل الحساب من قاعدة البيانات سيفتح التطبيق تلقائياً.'
                 );
                 return;
             }
 
-            if (expiresAt > 0 && now >= expiresAt) {
+            if (expiresAtMs > 0 && now >= expiresAtMs) {
                 showPendingScreen(
                     email,
                     'انتهت مدة الصلاحية',
-                    'انتهت المدة المحددة لحسابك وتم إغلاق الوصول تلقائياً.',
-                    'يمكنك التواصل مع الإدارة لتمديد المدة وإعادة التفعيل.'
+                    'انتهى التاريخ المحدد لحسابك وتم إغلاق الوصول تلقائياً.',
+                    'يمكنك التواصل مع الإدارة لتجديد تاريخ الانتهاء.'
                 );
                 return;
             }
@@ -2967,7 +3063,7 @@
             clearTimersAndListeners();
             if (!user || !user.email) {
                 currentUserDocData = null;
-                updateExpiryBadge(null);
+                updateExpiryBadge(0);
                 document.getElementById('authFormSection').style.display = 'block';
                 document.getElementById('authStatusSection').style.display = 'none';
                 document.getElementById('authGateScreen').classList.remove('hidden');
@@ -2984,8 +3080,19 @@
                         email: userEmail,
                         enabled: false,
                         expiresAt: 0,
+                        deviceId: CURRENT_DEVICE_ID,
                         createdAt: Date.now()
                     });
+                } else {
+                    const existing = initialSnap.data() || {};
+                    if (existing.deviceId && existing.deviceId !== CURRENT_DEVICE_ID) {
+                        await signOut(auth);
+                        showAuthError('هذا الحساب مرتبط بجوال آخر ولا يمكن فتحه من هذا الجوال.');
+                        return;
+                    }
+                    if (!existing.deviceId) {
+                        await updateDoc(userRef, { deviceId: CURRENT_DEVICE_ID });
+                    }
                 }
             } catch (e) {}
 
@@ -2994,7 +3101,7 @@
                     showPendingScreen(
                         userEmail,
                         'بانتظار تفعيل الصلاحية',
-                        'أرسل بريدك الإلكتروني للإدارة لتفعيل الصلاحية وتحديد المدة.'
+                        'أرسل بريدك الإلكتروني للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
                     );
                     return;
                 }
