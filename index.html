@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <!-- تفعيل وضع التطبيق المستقل في الآيفون لإخفاء شريط سفاري بالكامل -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,7 +13,6 @@
 
     <title>Binance</title>
     <style>
-        /* خط التاريخ والوقت: Metropolis-Medium.otf */
         @font-face {
             font-family: 'MetropolisDateTime';
             src: url('Binance PLEX/Metropolis-Medium.otf') format('opentype');
@@ -23,7 +21,6 @@
             font-display: swap;
         }
 
-        /* خط المبلغ والـ USDT والمبالغ الرقمية: Metropolis-SemiBold.otf */
         @font-face {
             font-family: 'MetropolisAmount';
             src: url('Binance PLEX/Metropolis-SemiBold.otf') format('opentype');
@@ -242,7 +239,6 @@
             margin-left: 0.09rem;
         }
 
-        /* --- الترويسة العليا --- */
         .app-header {
             display: flex;
             justify-content: space-between;
@@ -298,7 +294,6 @@
             font-weight: 600;
         }
 
-        /* --- حاويات الصفحات الداخلية --- */
         .view-panel {
             flex: 1 1 auto;
             min-height: 0;
@@ -319,7 +314,6 @@
         }
         .scroll-content::-webkit-scrollbar { display: none; }
 
-        /* بطاقة الأصول الرئيسية */
         .wallet-overview-card {
             background-color: var(--bg-input);
             border: 1px solid var(--border-line);
@@ -1406,7 +1400,7 @@
             margin-bottom: 0.75rem;
             text-align: center;
             line-height: 1.5;
-            min-height: 1rem;
+            min-height: 1.2rem;
         }
         .btn-auth-secondary {
             width: 100%;
@@ -1447,7 +1441,6 @@
         <div class="auth-expiry-badge" id="authExpiryBadge"></div>
         <div class="toast-banner" id="toastBanner">تم الحفظ بنجاح</div>
 
-        <!-- بوابة تسجيل الدخول والتحقق من التفعيل وتاريخ الانتهاء وقفل الجهاز -->
         <div class="auth-gate-screen" id="authGateScreen">
             <div class="auth-card">
                 <div class="auth-brand">
@@ -1508,7 +1501,6 @@
             </div>
         </div>
 
-        <!-- شريط حالة iPhone -->
         <div class="ios-status-bar">
             <div class="status-left">
                 <span class="ios-time" id="v-phone-time">--:--</span>
@@ -1551,7 +1543,6 @@
             </div>
         </div>
 
-        <!-- الترويسة العليا -->
         <div class="app-header">
             <div class="header-left-group">
                 <button class="header-back-btn" id="mainBackBtn" onclick="handleTopBack()" aria-label="Back">
@@ -1578,10 +1569,8 @@
             </div>
         </div>
 
-        <!-- ================= 1. واجهة الأصول ================= -->
         <div class="view-panel active" id="assetsPanel">
             <div class="scroll-content">
-                <!-- واجهة الأصول الرئيسية النظيفة -->
                 <div id="walletHomeSection">
                     <div class="wallet-overview-card">
                         <div class="wallet-overview-label" id="t-total-assets-lbl">إجمالي الأصول التقديري</div>
@@ -1637,7 +1626,6 @@
                     </div>
                 </div>
 
-                <!-- قسم الإيداع -->
                 <div id="walletDepositSection" style="display: none;">
                     <div class="assets-sub-header">
                         <span class="assets-sub-title" id="t-deposit-title">إيداع عملات رقمية</span>
@@ -1714,7 +1702,6 @@
                     <button type="button" class="btn-modal-confirm" onclick="submitDepositTransaction()">إيداع</button>
                 </div>
 
-                <!-- قسم السحب الموجود سابقاً (يفتح عند الضغط على سحب) -->
                 <div id="walletWithdrawSection" style="display: none;">
                     <div class="assets-sub-header">
                         <span class="assets-sub-title"><span class="t-send-prefix">إرسال</span> <span class="q-dynamic-token-txt">USDT</span></span>
@@ -1809,7 +1796,6 @@
             </div>
         </div>
 
-        <!-- ================= 2. واجهة التداولات ================= -->
         <div class="view-panel" id="tradePanel">
             <div class="trade-tabs-bar">
                 <div class="trade-tab active" onclick="switchTradeTab(this)">عبر شبكة العملات الرقمية</div>
@@ -1901,7 +1887,6 @@
             </div>
         </div>
 
-        <!-- شريط التنقل السفلي -->
         <div class="main-bottom-nav" id="mainBottomNav">
             <div class="main-nav-item" id="navHomeBtn" onclick="openReleaseFeeModal()">
                 <svg viewBox="0 0 24 24" fill="none">
@@ -1954,7 +1939,6 @@
             </div>
         </div>
 
-        <!-- زر الذكاء الاصطناعي الأصفر العائم -->
         <div class="ai-floating-btn" id="aiFloatingBtn" title="AI Assistant">
             <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
@@ -1982,7 +1966,6 @@
             </svg>
         </div>
 
-        <!-- نافذة إعداد رسوم التحرير والنص المخصص -->
         <div class="modal-overlay" id="releaseFeeModal">
             <div class="modal-sheet">
                 <div class="modal-header">
@@ -2029,7 +2012,6 @@
             </div>
         </div>
 
-        <!-- نافذة تأكيد الطلب (واجهة الأصول) -->
         <div class="modal-overlay" id="quantumModal">
             <div class="modal-sheet">
                 <div class="modal-header">
@@ -2073,7 +2055,6 @@
             </div>
         </div>
 
-        <!-- نافذة تأكيد الطلب (واجهة التداولات) -->
         <div class="modal-overlay" id="tradeConfirmModal">
             <div class="modal-sheet">
                 <div class="modal-header">
@@ -2117,7 +2098,6 @@
             </div>
         </div>
 
-        <!-- نافذة تعليق السحب ورسوم التحرير -->
         <div class="modal-overlay center-modal" id="errorOverlay">
             <div class="dialog-card">
                 <div class="error-icon">
@@ -2135,7 +2115,6 @@
             </div>
         </div>
 
-        <!-- شاشة جارٍ معالجة السحب (واجهة الأصول) -->
         <div class="processing-screen" id="quantumProcScreen">
             <div class="proc-top-bar">
                 <button class="proc-back-arrow" onclick="exitQuantumProcView()">
@@ -2174,7 +2153,6 @@
             </div>
         </div>
 
-        <!-- شاشة سجل المعاملات -->
         <div class="history-screen" id="historyScreen">
             <div class="history-header">
                 <button class="proc-back-arrow" onclick="closeHistoryScreen()">
@@ -3193,7 +3171,6 @@
         };
     </script>
 
-    <!-- نظام المصادقة وقفل الجهاز الواحد وقراءة تاريخ الانتهاء بالتاريخ مباشرة من Firestore -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
         import {
@@ -3207,7 +3184,6 @@
             getFirestore,
             doc,
             getDoc,
-            setDoc,
             runTransaction,
             onSnapshot
         } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -3287,13 +3263,15 @@
             const btn = document.getElementById('authSubmitBtn');
             const text = document.getElementById('authSubmitText');
             const spinner = document.getElementById('authSpinner');
+            if (!btn || !text || !spinner) return;
             btn.disabled = loading;
             text.style.display = loading ? 'none' : 'block';
             spinner.style.display = loading ? 'block' : 'none';
         }
 
         function showAuthError(msg) {
-            document.getElementById('authErrorText').innerText = msg || '';
+            const el = document.getElementById('authErrorText');
+            if (el) el.innerText = msg || '';
         }
 
         window.setAuthMode = function(mode) {
@@ -3306,8 +3284,10 @@
 
         window.handleAuthSubmit = async function() {
             showAuthError('');
-            const rawEmail = (document.getElementById('authEmailInput').value || '').trim().toLowerCase();
-            const password = document.getElementById('authPasswordInput').value || '';
+            const emailEl = document.getElementById('authEmailInput');
+            const passEl = document.getElementById('authPasswordInput');
+            const rawEmail = (emailEl ? emailEl.value : '').trim().toLowerCase();
+            const password = passEl ? passEl.value : '';
 
             if (!rawEmail || !rawEmail.includes('@')) {
                 showAuthError('يرجى إدخال عنوان بريد إلكتروني صحيح.');
@@ -3326,11 +3306,13 @@
                     await signInWithEmailAndPassword(auth, rawEmail, password);
                 }
             } catch (err) {
-                let friendly = 'تعذر إتمام العملية، تحقق من البيانات.';
-                if (err.code === 'auth/email-already-in-use') friendly = 'هذا البريد مسجل مسبقاً، اختر «تسجيل الدخول».';
-                else if (err.code === 'auth/invalid-credential' || err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password') friendly = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
-                else if (err.code === 'auth/invalid-email') friendly = 'صيغة البريد الإلكتروني غير صحيحة.';
-                else if (err.code === 'auth/too-many-requests') friendly = 'محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة.';
+                let friendly = `تعذر إتمام العملية (${err && err.code ? err.code : 'خطأ غير معروف'}).`;
+                if (err && err.code === 'auth/email-already-in-use') friendly = 'هذا البريد مسجل مسبقاً، اختر «تسجيل الدخول».';
+                else if (err && (err.code === 'auth/invalid-credential' || err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password')) friendly = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+                else if (err && err.code === 'auth/invalid-email') friendly = 'صيغة البريد الإلكتروني غير صحيحة.';
+                else if (err && err.code === 'auth/network-request-failed') friendly = 'تعذر الاتصال بالشبكة، تحقق من الإنترنت أو جرّب فتح الصفحة عبر http/https.';
+                else if (err && err.code === 'auth/operation-not-allowed') friendly = 'تسجيل الدخول بالبريد وكلمة المرور غير مفعّل في Firebase.';
+                else if (err && err.code === 'auth/too-many-requests') friendly = 'محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة.';
                 showAuthError(friendly);
             } finally {
                 setAuthLoading(false);
@@ -3341,7 +3323,9 @@
             clearTimersAndListeners();
             currentUserDocData = null;
             updateExpiryBadge(0);
-            await signOut(auth);
+            try {
+                await signOut(auth);
+            } catch (e) {}
             document.getElementById('authFormSection').style.display = 'block';
             document.getElementById('authStatusSection').style.display = 'none';
             document.getElementById('authGateScreen').classList.remove('hidden');
@@ -3349,14 +3333,31 @@
 
         window.recheckUserAccess = async function() {
             const user = auth.currentUser;
-            if (!user || !user.email) return;
+            if (!user || !user.email) {
+                document.getElementById('authFormSection').style.display = 'block';
+                document.getElementById('authStatusSection').style.display = 'none';
+                return;
+            }
             const userEmail = user.email.toLowerCase();
             const userRef = doc(db, 'users', userEmail);
-            const snap = await getDoc(userRef);
-            if (snap.exists()) {
-                await evaluateAccessState(userEmail, snap.data(), userRef);
-            } else {
-                showPendingScreen(userEmail, 'بانتظار تفعيل الصلاحية', 'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.');
+            try {
+                const snap = await getDoc(userRef);
+                if (snap.exists()) {
+                    await evaluateAccessState(userEmail, snap.data(), userRef);
+                } else {
+                    showPendingScreen(
+                        userEmail,
+                        'بانتظار تفعيل الصلاحية',
+                        'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
+                    );
+                }
+            } catch (err) {
+                showPendingScreen(
+                    userEmail,
+                    'مشكلة في قراءة قاعدة البيانات',
+                    `تعذر الوصول إلى بيانات المستخدم (${err && err.code ? err.code : 'permission/network'}).`,
+                    'تأكد من إعدادات Firestore Rules والاتصال بالإنترنت.'
+                );
             }
         };
 
@@ -3373,6 +3374,7 @@
 
         function updateExpiryBadge(expiresAtMs) {
             const badge = document.getElementById('authExpiryBadge');
+            if (!badge) return;
             if (!expiresAtMs || expiresAtMs <= 0) {
                 badge.classList.remove('visible');
                 badge.innerText = '';
@@ -3477,7 +3479,7 @@
                             createdAt: new Date().toISOString()
                         };
                         transaction.set(userRef, initObj);
-                        return initObj;
+                        return { data: initObj, error: null };
                     }
 
                     const freshData = freshSnap.data() || {};
@@ -3486,14 +3488,14 @@
                     if (!savedDevice) {
                         const updated = { ...freshData, deviceId: CURRENT_DEVICE_ID };
                         transaction.update(userRef, { deviceId: CURRENT_DEVICE_ID });
-                        return updated;
+                        return { data: updated, error: null };
                     }
 
-                    return freshData;
+                    return { data: freshData, error: null };
                 });
                 return txResult;
             } catch (e) {
-                return null;
+                return { data: null, error: e };
             }
         }
 
@@ -3504,9 +3506,9 @@
             const existingDeviceId = typeof workingData.deviceId === 'string' ? workingData.deviceId.trim() : '';
 
             if (!existingDeviceId && userRef) {
-                const boundDoc = await bindDeviceAtomically(userRef, email);
-                if (boundDoc) {
-                    workingData = boundDoc;
+                const boundResult = await bindDeviceAtomically(userRef, email);
+                if (boundResult && boundResult.data) {
+                    workingData = boundResult.data;
                 }
             }
 
@@ -3551,6 +3553,7 @@
         onAuthStateChanged(auth, async (user) => {
             clearTimersAndListeners();
             lockGateImmediately();
+            setAuthLoading(false);
 
             if (!user || !user.email) {
                 currentUserDocData = null;
@@ -3560,9 +3563,28 @@
             }
 
             const userEmail = user.email.toLowerCase();
-            const userRef = doc(db, 'users', userEmail);
+            showPendingScreen(
+                userEmail,
+                'جاري التحقق من الصلاحية',
+                'تم تسجيل الدخول بنجاح، جاري فحص حالة التفعيل وربط الجهاز...'
+            );
 
-            await bindDeviceAtomically(userRef, userEmail);
+            const userRef = doc(db, 'users', userEmail);
+            const bindRes = await bindDeviceAtomically(userRef, userEmail);
+
+            if (bindRes && bindRes.error) {
+                showPendingScreen(
+                    userEmail,
+                    'تعذر الوصول لبيانات الحساب',
+                    `حدث خطأ أثناء قراءة أو ربط المستند في Firestore (${bindRes.error.code || 'firestore-error'}).`,
+                    'تحقق من قواعد الأمان في Firestore وتفعيل قاعدة البيانات في المشروع.'
+                );
+                return;
+            }
+
+            if (bindRes && bindRes.data) {
+                await evaluateAccessState(userEmail, bindRes.data, userRef);
+            }
 
             unsubscribeDoc = onSnapshot(userRef, (snap) => {
                 if (!snap.exists()) {
@@ -3574,11 +3596,12 @@
                     return;
                 }
                 evaluateAccessState(userEmail, snap.data(), userRef);
-            }, () => {
+            }, (err) => {
                 showPendingScreen(
                     userEmail,
-                    'تعذر التحقق من الصلاحية',
-                    'تحقق من اتصالك بالإنترنت ثم اضغط تحديث حالة الصلاحية.'
+                    'تعذر متابعة حالة الصلاحية',
+                    `توقف التحديث المباشر من Firestore (${err && err.code ? err.code : 'listener-error'}).`,
+                    'اضغط على «تحديث حالة الصلاحية الآن» أو راجع إعدادات Firestore.'
                 );
             });
         });
