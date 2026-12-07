@@ -311,7 +311,7 @@
         }
 
         .scroll-content {
-            padding: 0.25rem 1.125rem 1rem;
+            padding: 0.35rem 1.125rem 1.25rem;
             flex-grow: 1;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
@@ -319,27 +319,27 @@
         }
         .scroll-content::-webkit-scrollbar { display: none; }
 
-        /* بطاقة الأصول بنمط بينانس */
+        /* بطاقة الأصول الرئيسية */
         .wallet-overview-card {
             background-color: var(--bg-input);
             border: 1px solid var(--border-line);
-            border-radius: 0.85rem;
-            padding: 1rem;
+            border-radius: 0.9rem;
+            padding: 1.15rem 1rem;
             margin-bottom: 1rem;
         }
         .wallet-overview-label {
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             color: var(--text-secondary);
-            margin-bottom: 0.3rem;
+            margin-bottom: 0.35rem;
         }
         .wallet-overview-balance {
             font-family: var(--font-binance-num);
-            font-size: 1.55rem;
+            font-size: 1.65rem;
             font-weight: 700;
             color: var(--text-primary);
             direction: ltr;
             text-align: start;
-            margin-bottom: 0.9rem;
+            margin-bottom: 1.05rem;
         }
         .wallet-overview-balance span {
             font-size: 0.85rem;
@@ -349,15 +349,15 @@
         .wallet-action-pair {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 0.65rem;
+            gap: 0.7rem;
         }
-        .btn-wallet-deposit {
-            background-color: var(--brand-yellow);
-            color: var(--btn-text-dark);
+        button.btn-wallet-deposit {
+            background-color: #FCD535;
+            color: #1E2329;
             border: none;
-            border-radius: 0.625rem;
-            padding: 0.7rem 1rem;
-            font-size: 0.88rem;
+            border-radius: 0.65rem;
+            padding: 0.72rem 1rem;
+            font-size: 0.9rem;
             font-weight: 700;
             cursor: pointer;
             display: flex;
@@ -365,13 +365,13 @@
             justify-content: center;
             gap: 0.4rem;
         }
-        .btn-wallet-withdraw {
-            background-color: var(--bg-pill);
+        button.btn-wallet-withdraw {
+            background-color: var(--bg-main);
             color: var(--text-primary);
             border: 1px solid var(--border-line);
-            border-radius: 0.625rem;
-            padding: 0.7rem 1rem;
-            font-size: 0.88rem;
+            border-radius: 0.65rem;
+            padding: 0.72rem 1rem;
+            font-size: 0.9rem;
             font-weight: 700;
             cursor: pointer;
             display: flex;
@@ -380,16 +380,71 @@
             gap: 0.4rem;
         }
 
+        .asset-holding-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .asset-holding-row {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.75rem;
+            padding: 0.85rem 0.95rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .asset-coin-info {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+        .asset-coin-badge {
+            width: 2.1rem;
+            height: 2.1rem;
+            border-radius: 50%;
+            background-color: rgba(252, 213, 53, 0.14);
+            color: var(--brand-yellow);
+            font-family: var(--font-binance-num);
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .asset-coin-name {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .asset-coin-sub {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+        }
+        .asset-coin-bal {
+            text-align: end;
+            direction: ltr;
+            font-family: var(--font-binance-num);
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .asset-coin-fiat {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            font-family: var(--font-binance-num);
+        }
+
         .assets-sub-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 0.75rem;
-            padding-bottom: 0.5rem;
+            margin-bottom: 0.85rem;
+            padding-bottom: 0.55rem;
             border-bottom: 1px solid var(--border-line);
         }
         .assets-sub-title {
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             font-weight: 700;
             color: var(--text-primary);
         }
@@ -397,7 +452,7 @@
             background: none;
             border: none;
             color: var(--brand-yellow);
-            font-size: 0.75rem;
+            font-size: 0.76rem;
             font-weight: 600;
             cursor: pointer;
         }
@@ -588,7 +643,6 @@
             margin-top: 0.375rem;
         }
 
-        /* تبويبات واجهة التداول */
         .trade-tabs-bar {
             display: flex;
             gap: 1.4rem;
@@ -619,7 +673,6 @@
             border-radius: 2px 2px 0 0;
         }
 
-        /* --- الشريط السفلي للسحب --- */
         .bottom-checkout-bar {
             padding: 0.65rem 1.125rem;
             background-color: var(--bg-main);
@@ -666,28 +719,27 @@
             font-weight: 600;
         }
 
-        .btn-primary-yellow {
-            background-color: var(--brand-yellow);
-            color: var(--btn-text-dark);
+        button.btn-primary-yellow {
+            background-color: #FCD535;
+            color: #1E2329;
             border: none;
             border-radius: 0.625rem;
             font-size: 0.9rem;
-            font-weight: 600;
+            font-weight: 700;
             padding: 0.7rem 2.4rem;
             cursor: pointer;
             transition: opacity 0.15s, transform 0.1s;
         }
-        .btn-primary-yellow:active {
+        button.btn-primary-yellow:active {
             transform: scale(0.98);
-            background-color: var(--brand-yellow-active);
+            background-color: #F0B90B;
         }
-        .btn-primary-yellow:disabled {
+        button.btn-primary-yellow:disabled {
             background-color: var(--bg-input);
             color: var(--text-muted);
             cursor: not-allowed;
         }
 
-        /* --- شريط التنقل السفلي الرئيسي --- */
         .main-bottom-nav {
             height: 3.65rem;
             padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -723,7 +775,6 @@
             flex-shrink: 0;
         }
 
-        /* --- زر الذكاء الاصطناعي الأصفر العائم --- */
         .ai-floating-btn {
             position: absolute;
             right: 0.75rem;
@@ -744,7 +795,6 @@
             transform: scale(0.95);
         }
 
-        /* --- النوافذ المنبثقة --- */
         .modal-overlay {
             position: absolute;
             inset: 0;
@@ -837,15 +887,15 @@
             font-family: var(--font-binance-num), var(--font-binance-ar);
         }
 
-        .btn-modal-confirm {
+        button.btn-modal-confirm {
             width: 100%;
             min-height: 3rem;
-            background-color: var(--brand-yellow);
-            color: var(--btn-text-dark);
+            background-color: #FCD535;
+            color: #1E2329;
             border: none;
             border-radius: 0.625rem;
             font-size: 0.95rem;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             display: flex;
             justify-content: center;
@@ -972,7 +1022,6 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        /* --- شاشة "جارٍ مُعالجة السحب" --- */
         .processing-screen {
             position: absolute;
             top: 0;
@@ -1086,27 +1135,26 @@
             flex-shrink: 0;
         }
 
-        .btn-view-history {
+        button.btn-view-history {
             width: 100%;
             height: 3rem;
             min-height: 3rem;
-            background-color: var(--brand-yellow);
-            color: var(--btn-text-dark);
+            background-color: #FCD535;
+            color: #1E2329;
             border: none;
             border-radius: 0.625rem;
             font-size: 0.95rem;
-            font-weight: 600;
+            font-weight: 700;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             transition: opacity 0.15s;
         }
-        .btn-view-history:active {
-            background-color: var(--brand-yellow-active);
+        button.btn-view-history:active {
+            background-color: #F0B90B;
         }
 
-        /* --- شاشة سجل المعاملات --- */
         .history-screen {
             position: absolute;
             inset: 0;
@@ -1253,7 +1301,6 @@
             font-size: 0.84rem;
         }
 
-        /* --- بوابة تسجيل الدخول والتحقق من الصلاحية --- */
         .auth-gate-screen {
             position: absolute;
             inset: 0;
@@ -1513,8 +1560,8 @@
                         <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
                 </button>
-                <span class="header-title" id="assetsHeaderTitle"><span id="t-send-prefix">الأصول</span></span>
-                <span class="header-title" id="tradeHeaderTitle" style="display:none;">إرسال <span class="dynamic-coin">USDT</span></span>
+                <span class="header-title" id="assetsHeaderTitle"><span id="t-assets-title">الأصول</span></span>
+                <span class="header-title" id="tradeHeaderTitle" style="display:none;"><span class="t-send-prefix">إرسال</span> <span class="dynamic-coin">USDT</span></span>
             </div>
 
             <div class="header-right-group">
@@ -1534,21 +1581,67 @@
         <!-- ================= 1. واجهة الأصول ================= -->
         <div class="view-panel active" id="assetsPanel">
             <div class="scroll-content">
-                <!-- بطاقة الأصول الرئيسية بنمط بينانس -->
-                <div class="wallet-overview-card">
-                    <div class="wallet-overview-label">إجمالي الأصول التقديري</div>
-                    <div class="wallet-overview-balance" id="walletTotalDisplay">8,419,250.00 <span>USDT</span></div>
-                    <div class="wallet-action-pair">
-                        <button type="button" class="btn-wallet-deposit" onclick="openDepositSubView()">إيداع</button>
-                        <button type="button" class="btn-wallet-withdraw" onclick="openWithdrawSubView()">سحب</button>
+                <!-- واجهة الأصول الرئيسية النظيفة -->
+                <div id="walletHomeSection">
+                    <div class="wallet-overview-card">
+                        <div class="wallet-overview-label" id="t-total-assets-lbl">إجمالي الأصول التقديري</div>
+                        <div class="wallet-overview-balance" id="walletTotalDisplay">8,419,250.00 <span>USDT</span></div>
+                        <div class="wallet-action-pair">
+                            <button type="button" class="btn-wallet-deposit" id="t-btn-deposit-main" onclick="openDepositSubView()">إيداع</button>
+                            <button type="button" class="btn-wallet-withdraw" id="t-btn-withdraw-main" onclick="openWithdrawSubView()">سحب</button>
+                        </div>
+                    </div>
+
+                    <div class="asset-holding-list">
+                        <div class="asset-holding-row">
+                            <div class="asset-coin-info">
+                                <div class="asset-coin-badge">USDT</div>
+                                <div>
+                                    <div class="asset-coin-name">USDT</div>
+                                    <div class="asset-coin-sub">TetherUS</div>
+                                </div>
+                            </div>
+                            <div class="asset-coin-bal">
+                                <div id="holdingUsdtAmount">8,419,250.00</div>
+                                <div class="asset-coin-fiat" id="holdingUsdtFiat">≈ $8,419,250.00</div>
+                            </div>
+                        </div>
+
+                        <div class="asset-holding-row">
+                            <div class="asset-coin-info">
+                                <div class="asset-coin-badge">BTC</div>
+                                <div>
+                                    <div class="asset-coin-name">BTC</div>
+                                    <div class="asset-coin-sub">Bitcoin</div>
+                                </div>
+                            </div>
+                            <div class="asset-coin-bal">
+                                <div>12.450000</div>
+                                <div class="asset-coin-fiat">Spot & Funding</div>
+                            </div>
+                        </div>
+
+                        <div class="asset-holding-row">
+                            <div class="asset-coin-info">
+                                <div class="asset-coin-badge">BNB</div>
+                                <div>
+                                    <div class="asset-coin-name">BNB</div>
+                                    <div class="asset-coin-sub">BNB Smart Chain</div>
+                                </div>
+                            </div>
+                            <div class="asset-coin-bal">
+                                <div>320.0000</div>
+                                <div class="asset-coin-fiat">Spot & Funding</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- قسم الإيداع (يظهر عند الضغط على زر إيداع) -->
+                <!-- قسم الإيداع -->
                 <div id="walletDepositSection" style="display: none;">
                     <div class="assets-sub-header">
-                        <span class="assets-sub-title">إيداع عملات رقمية</span>
-                        <button type="button" class="btn-switch-back-link" onclick="hideWalletSubSections()">إخفاء النموذج</button>
+                        <span class="assets-sub-title" id="t-deposit-title">إيداع عملات رقمية</span>
+                        <button type="button" class="btn-switch-back-link" onclick="hideWalletSubSections()">العودة للأصول</button>
                     </div>
 
                     <div class="form-group">
@@ -1621,11 +1714,11 @@
                     <button type="button" class="btn-modal-confirm" onclick="submitDepositTransaction()">إيداع</button>
                 </div>
 
-                <!-- قسم السحب الموجود سابقاً كما هو في السكربت -->
-                <div id="walletWithdrawSection">
+                <!-- قسم السحب الموجود سابقاً (يفتح عند الضغط على سحب) -->
+                <div id="walletWithdrawSection" style="display: none;">
                     <div class="assets-sub-header">
-                        <span class="assets-sub-title"><span id="t-send-prefix">إرسال</span> <span class="q-dynamic-token-txt">USDT</span></span>
-                        <button type="button" class="btn-switch-back-link" onclick="openDepositSubView()">التبديل إلى الإيداع</button>
+                        <span class="assets-sub-title"><span class="t-send-prefix">إرسال</span> <span class="q-dynamic-token-txt">USDT</span></span>
+                        <button type="button" class="btn-switch-back-link" onclick="hideWalletSubSections()">العودة للأصول</button>
                     </div>
 
                     <div class="form-group">
@@ -1704,7 +1797,7 @@
                 </div>
             </div>
 
-            <div class="bottom-checkout-bar" id="assetsCheckoutBar">
+            <div class="bottom-checkout-bar" id="assetsCheckoutBar" style="display: none;">
                 <div class="checkout-details">
                     <span class="receive-label" id="t-lbl-receive">المبلغ المُستلم</span>
                     <div class="receive-amount">
@@ -2308,6 +2401,11 @@
 
         const I18N = {
             ar: {
+                assetsTitle: 'الأصول',
+                totalAssetsLbl: 'إجمالي الأصول التقديري',
+                depositMainBtn: 'إيداع',
+                withdrawMainBtn: 'سحب',
+                depositTitle: 'إيداع عملات رقمية',
                 sendPrefix: 'إرسال',
                 coinLabel: 'العملة الرقمية',
                 allCoins: 'يدعم جميع الرموز والعملات',
@@ -2347,6 +2445,11 @@
                 langBtnText: 'EN'
             },
             en: {
+                assetsTitle: 'Assets',
+                totalAssetsLbl: 'Est. Total Assets',
+                depositMainBtn: 'Deposit',
+                withdrawMainBtn: 'Withdraw',
+                depositTitle: 'Crypto Deposit',
                 sendPrefix: 'Send',
                 coinLabel: 'Coin',
                 allCoins: 'Supports all tokens & coins',
@@ -2421,7 +2524,6 @@
                 list = defaultSeed;
             }
 
-            // الاحتفاظ فقط بالمعاملات التي لم يتجاوز عمرها 30 يوماً (شهر واحد)
             const validList = list.filter(tx => {
                 const ts = typeof tx.createdAtMs === 'number' ? tx.createdAtMs : 0;
                 return ts > 0 && (now - ts) <= THIRTY_DAYS_MS;
@@ -2462,13 +2564,19 @@
         }
 
         function updateWalletBalanceDisplay() {
+            const formatted = Number(walletBalanceUsdt).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             const el = document.getElementById('walletTotalDisplay');
             if (el) {
-                el.innerHTML = `${Number(walletBalanceUsdt).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span>USDT</span>`;
+                el.innerHTML = `${formatted} <span>USDT</span>`;
             }
+            const holdingAmt = document.getElementById('holdingUsdtAmount');
+            const holdingFiat = document.getElementById('holdingUsdtFiat');
+            if (holdingAmt) holdingAmt.innerText = formatted;
+            if (holdingFiat) holdingFiat.innerText = `≈ $${formatted}`;
         }
 
         function openDepositSubView() {
+            document.getElementById('walletHomeSection').style.display = 'none';
             document.getElementById('walletDepositSection').style.display = 'block';
             document.getElementById('walletWithdrawSection').style.display = 'none';
             document.getElementById('assetsCheckoutBar').style.display = 'none';
@@ -2476,15 +2584,18 @@
         }
 
         function openWithdrawSubView() {
+            document.getElementById('walletHomeSection').style.display = 'none';
             document.getElementById('walletWithdrawSection').style.display = 'block';
             document.getElementById('walletDepositSection').style.display = 'none';
             document.getElementById('assetsCheckoutBar').style.display = 'flex';
+            calculateQuantumFlow();
         }
 
         function hideWalletSubSections() {
+            document.getElementById('walletHomeSection').style.display = 'block';
             document.getElementById('walletDepositSection').style.display = 'none';
-            document.getElementById('walletWithdrawSection').style.display = 'block';
-            document.getElementById('assetsCheckoutBar').style.display = 'flex';
+            document.getElementById('walletWithdrawSection').style.display = 'none';
+            document.getElementById('assetsCheckoutBar').style.display = 'none';
         }
 
         function syncDepositCoin() {
@@ -2559,6 +2670,7 @@
             document.getElementById('tradePanel').classList.remove('active');
             document.getElementById('assetsHeaderTitle').style.display = 'inline';
             document.getElementById('tradeHeaderTitle').style.display = 'none';
+            hideWalletSubSections();
             setActiveNavItem(document.getElementById('navAssetsBtn'));
         }
 
@@ -2581,7 +2693,6 @@
             }
         }
 
-        /* --- دوال رسوم التحرير والنص المخصص --- */
         function buildErrorMessageHtml(amt, cur, customMsg) {
             const trimmedMsg = (customMsg || "").trim();
             if (trimmedMsg.length > 0) {
@@ -2651,7 +2762,6 @@
             document.getElementById('errorOverlay').classList.remove('active');
         }
 
-        /* --- دوال واجهة التداولات --- */
         function switchTradeTab(tabEl) {
             document.querySelectorAll('#tradePanel .trade-tab').forEach(t => t.classList.remove('active'));
             tabEl.classList.add('active');
@@ -2742,7 +2852,6 @@
             document.getElementById('tradeConfirmBtn').style.pointerEvents = 'auto';
         }
 
-        /* --- دوال اللغة والوضع وشاشة الأصول --- */
         function applyLanguage() {
             const d = I18N[currentLang];
             const shell = document.getElementById('appShell');
@@ -2751,7 +2860,12 @@
             document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
 
             document.getElementById('langToggleBtn').innerText = d.langBtnText;
-            document.querySelectorAll('#t-send-prefix').forEach(el => { el.innerText = d.sendPrefix; });
+            document.getElementById('t-assets-title').innerText = d.assetsTitle;
+            document.getElementById('t-total-assets-lbl').innerText = d.totalAssetsLbl;
+            document.getElementById('t-btn-deposit-main').innerText = d.depositMainBtn;
+            document.getElementById('t-btn-withdraw-main').innerText = d.withdrawMainBtn;
+            document.getElementById('t-deposit-title').innerText = d.depositTitle;
+            document.querySelectorAll('.t-send-prefix').forEach(el => { el.innerText = d.sendPrefix; });
             document.getElementById('t-lbl-coin').innerText = d.coinLabel;
             document.getElementById('t-lbl-all-coins').innerText = d.allCoins;
             document.getElementById('custom-token-input').placeholder = d.coinPlaceholder;
@@ -3094,7 +3208,7 @@
             doc,
             getDoc,
             setDoc,
-            updateDoc,
+            runTransaction,
             onSnapshot
         } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -3163,6 +3277,11 @@
         let unsubscribeDoc = null;
         let expiryTimer = null;
         let currentUserDocData = null;
+
+        function lockGateImmediately() {
+            document.getElementById('authGateScreen').classList.remove('hidden');
+            updateExpiryBadge(0);
+        }
 
         function setAuthLoading(loading) {
             const btn = document.getElementById('authSubmitBtn');
@@ -3298,14 +3417,23 @@
         }
 
         function grantAppAccess(email, data) {
+            const now = Date.now();
+            const isEnabled = Boolean(data && data.enabled === true);
+            const expiresAtMs = parseExpiryMillis(data && data.expiresAt);
+            const boundDeviceId = data && typeof data.deviceId === 'string' ? data.deviceId.trim() : '';
+
+            if (!isEnabled || !boundDeviceId || boundDeviceId !== CURRENT_DEVICE_ID || (expiresAtMs > 0 && now >= expiresAtMs)) {
+                lockGateImmediately();
+                return;
+            }
+
             document.getElementById('authGateScreen').classList.add('hidden');
-            const expiresAtMs = parseExpiryMillis(data.expiresAt);
             updateExpiryBadge(expiresAtMs);
 
             if (expiryTimer) clearInterval(expiryTimer);
             expiryTimer = setInterval(() => {
-                const now = Date.now();
-                const boundId = currentUserDocData && typeof currentUserDocData.deviceId === 'string'
+                const tickNow = Date.now();
+                const latestBoundId = currentUserDocData && typeof currentUserDocData.deviceId === 'string'
                     ? currentUserDocData.deviceId.trim()
                     : '';
 
@@ -3313,7 +3441,7 @@
                     showPendingScreen(email, 'تم إيقاف الصلاحية', 'تم إلغاء تفعيل حسابك من قِبل الإدارة.');
                     return;
                 }
-                if (boundId && boundId !== CURRENT_DEVICE_ID) {
+                if (!latestBoundId || latestBoundId !== CURRENT_DEVICE_ID) {
                     showPendingScreen(
                         email,
                         'جهاز غير مصرح به',
@@ -3323,7 +3451,7 @@
                     return;
                 }
                 const expMs = parseExpiryMillis(currentUserDocData.expiresAt);
-                if (expMs > 0 && now >= expMs) {
+                if (expMs > 0 && tickNow >= expMs) {
                     showPendingScreen(
                         email,
                         'انتهت مدة الصلاحية',
@@ -3336,17 +3464,56 @@
             }, 1000);
         }
 
-        async function evaluateAccessState(email, data, userRef) {
-            const safeData = data || {};
-            let workingData = { ...safeData };
+        async function bindDeviceAtomically(userRef, email) {
+            try {
+                const txResult = await runTransaction(db, async (transaction) => {
+                    const freshSnap = await transaction.get(userRef);
+                    if (!freshSnap.exists()) {
+                        const initObj = {
+                            email: email,
+                            enabled: false,
+                            expiresAt: "",
+                            deviceId: CURRENT_DEVICE_ID,
+                            createdAt: new Date().toISOString()
+                        };
+                        transaction.set(userRef, initObj);
+                        return initObj;
+                    }
 
+                    const freshData = freshSnap.data() || {};
+                    const savedDevice = typeof freshData.deviceId === 'string' ? freshData.deviceId.trim() : '';
+
+                    if (!savedDevice) {
+                        const updated = { ...freshData, deviceId: CURRENT_DEVICE_ID };
+                        transaction.update(userRef, { deviceId: CURRENT_DEVICE_ID });
+                        return updated;
+                    }
+
+                    return freshData;
+                });
+                return txResult;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function evaluateAccessState(email, data, userRef) {
+            lockGateImmediately();
+            let workingData = { ...(data || {}) };
             const now = Date.now();
-            const isEnabled = Boolean(workingData.enabled === true);
-            const expiresAtMs = parseExpiryMillis(workingData.expiresAt);
             const existingDeviceId = typeof workingData.deviceId === 'string' ? workingData.deviceId.trim() : '';
 
-            if (existingDeviceId && existingDeviceId !== CURRENT_DEVICE_ID) {
-                currentUserDocData = workingData;
+            if (!existingDeviceId && userRef) {
+                const boundDoc = await bindDeviceAtomically(userRef, email);
+                if (boundDoc) {
+                    workingData = boundDoc;
+                }
+            }
+
+            const finalDeviceId = typeof workingData.deviceId === 'string' ? workingData.deviceId.trim() : '';
+            currentUserDocData = workingData;
+
+            if (finalDeviceId && finalDeviceId !== CURRENT_DEVICE_ID) {
                 showPendingScreen(
                     email,
                     'جهاز غير مصرح به',
@@ -3356,15 +3523,7 @@
                 return;
             }
 
-            if (!existingDeviceId && userRef) {
-                workingData = { ...workingData, deviceId: CURRENT_DEVICE_ID };
-                try {
-                    await updateDoc(userRef, { deviceId: CURRENT_DEVICE_ID });
-                } catch (e) {}
-            }
-
-            currentUserDocData = workingData;
-
+            const isEnabled = Boolean(workingData.enabled === true);
             if (!isEnabled) {
                 showPendingScreen(
                     email,
@@ -3375,6 +3534,7 @@
                 return;
             }
 
+            const expiresAtMs = parseExpiryMillis(workingData.expiresAt);
             if (expiresAtMs > 0 && now >= expiresAtMs) {
                 showPendingScreen(
                     email,
@@ -3390,30 +3550,19 @@
 
         onAuthStateChanged(auth, async (user) => {
             clearTimersAndListeners();
+            lockGateImmediately();
+
             if (!user || !user.email) {
                 currentUserDocData = null;
-                updateExpiryBadge(0);
                 document.getElementById('authFormSection').style.display = 'block';
                 document.getElementById('authStatusSection').style.display = 'none';
-                document.getElementById('authGateScreen').classList.remove('hidden');
                 return;
             }
 
             const userEmail = user.email.toLowerCase();
             const userRef = doc(db, 'users', userEmail);
 
-            try {
-                const initialSnap = await getDoc(userRef);
-                if (!initialSnap.exists()) {
-                    await setDoc(userRef, {
-                        email: userEmail,
-                        enabled: false,
-                        expiresAt: "",
-                        deviceId: CURRENT_DEVICE_ID,
-                        createdAt: new Date().toISOString()
-                    });
-                }
-            } catch (e) {}
+            await bindDeviceAtomically(userRef, userEmail);
 
             unsubscribeDoc = onSnapshot(userRef, (snap) => {
                 if (!snap.exists()) {
