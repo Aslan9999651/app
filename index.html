@@ -2939,6 +2939,10 @@
         }
 
         function showPendingScreen(email, title, message, subtext) {
+            if (expiryTimer) {
+                clearInterval(expiryTimer);
+                expiryTimer = null;
+            }
             document.getElementById('authGateScreen').classList.remove('hidden');
             document.getElementById('authFormSection').style.display = 'none';
             document.getElementById('authStatusSection').style.display = 'block';
@@ -2957,16 +2961,20 @@
             if (expiryTimer) clearInterval(expiryTimer);
             expiryTimer = setInterval(() => {
                 const now = Date.now();
+                const boundId = currentUserDocData && typeof currentUserDocData.deviceId === 'string'
+                    ? currentUserDocData.deviceId.trim()
+                    : '';
+
                 if (!currentUserDocData || currentUserDocData.enabled !== true) {
                     showPendingScreen(email, 'تم إيقاف الصلاحية', 'تم إلغاء تفعيل حسابك من قِبل الإدارة.');
                     return;
                 }
-                if (currentUserDocData.deviceId && currentUserDocData.deviceId !== CURRENT_DEVICE_ID) {
+                if (!boundId || boundId !== CURRENT_DEVICE_ID) {
                     showPendingScreen(
                         email,
                         'جهاز غير مصرح به',
                         'هذا الحساب مرتبط بجوال آخر ولا يمكن استخدامه على هذا الجهاز.',
-                        'يجب استخدام الجوال الأصلي الذي تم تفعيل الحساب عليه.'
+                        'يجب استخدام الجوال الأصلي أو حذف قيمة deviceId من Firestore أولاً.'
                     );
                     return;
                 }
@@ -2985,28 +2993,29 @@
         }
 
         async function evaluateAccessState(email, data, userRef) {
-            currentUserDocData = data || null;
+            const safeData = data || {};
+            currentUserDocData = safeData;
+
             const now = Date.now();
-            const isEnabled = Boolean(data && data.enabled === true);
-            const expiresAtMs = parseExpiryMillis(data && data.expiresAt);
+            const isEnabled = Boolean(safeData.enabled === true);
+            const expiresAtMs = parseExpiryMillis(safeData.expiresAt);
+            const existingDeviceId = typeof safeData.deviceId === 'string' ? safeData.deviceId.trim() : '';
 
-            // ربط الجوال تلقائياً إذا لم يكن مربوطاً بأي جهاز بعد
-            if (userRef && (!data || !data.deviceId)) {
-                try {
-                    await updateDoc(userRef, { deviceId: CURRENT_DEVICE_ID });
-                    currentUserDocData = { ...(data || {}), deviceId: CURRENT_DEVICE_ID };
-                } catch (e) {}
-            }
-
-            const boundId = currentUserDocData && currentUserDocData.deviceId;
-            if (boundId && boundId !== CURRENT_DEVICE_ID) {
+            if (existingDeviceId && existingDeviceId !== CURRENT_DEVICE_ID) {
                 showPendingScreen(
                     email,
                     'جهاز غير مصرح به',
                     'هذا الحساب مرتبط بجوال آخر ولا يمكن تسجيل الدخول به في جوال ثانٍ.',
-                    'لفتح الحساب على هذا الجوال يجب حذف قيمة deviceId من لوحة الإدارة أولاً.'
+                    'لفتح الحساب على هذا الجوال يجب حذف قيمة deviceId من Firestore أولاً.'
                 );
                 return;
+            }
+
+            if (!existingDeviceId && userRef) {
+                try {
+                    await updateDoc(userRef, { deviceId: CURRENT_DEVICE_ID });
+                    currentUserDocData = { ...safeData, deviceId: CURRENT_DEVICE_ID };
+                } catch (e) {}
             }
 
             if (!isEnabled) {
@@ -3056,11 +3065,6 @@
                         deviceId: CURRENT_DEVICE_ID,
                         createdAt: Date.now()
                     });
-                } else {
-                    const existing = initialSnap.data() || {};
-                    if (!existing.deviceId) {
-                        await updateDoc(userRef, { deviceId: CURRENT_DEVICE_ID });
-                    }
                 }
             } catch (e) {}
 
