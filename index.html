@@ -86,11 +86,12 @@
             font-size: 16px;
             -webkit-text-size-adjust: 100%;
             text-size-adjust: 100%;
+            height: 100%;
         }
 
         html, body {
             width: 100%;
-            height: 100dvh;
+            height: 100%;
             font-size: 1rem;
             background-color: #1F2630;
             color: var(--text-primary);
@@ -104,17 +105,15 @@
 
         .app-shell {
             position: fixed;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
-            height: 100dvh;
+            height: 100%;
             padding-top: env(safe-area-inset-top, 0px);
             background-color: var(--bg-main);
             color: var(--text-primary);
             display: flex;
             flex-direction: column;
+            justify-content: space-between;
             overflow: hidden;
             transition: background-color 0.22s ease, color 0.22s ease;
         }
@@ -149,7 +148,8 @@
             .ios-status-bar {
                 display: flex;
             }
-            .processing-screen {
+            .processing-screen,
+            .tx-detail-screen {
                 top: 40px !important;
                 padding-top: 0 !important;
             }
@@ -306,8 +306,9 @@
         }
 
         .scroll-content {
-            padding: 0.35rem 1.125rem 1.25rem;
-            flex-grow: 1;
+            padding: 0.35rem 1.125rem 1rem;
+            flex: 1 1 auto;
+            min-height: 0;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
@@ -734,15 +735,18 @@
             cursor: not-allowed;
         }
 
+        /* إصلاح تموضع الشريط السفلي ليكون تحت الخط الفاصل مباشرة في مكانه الصحيح */
         .main-bottom-nav {
-            height: 3.65rem;
-            padding-bottom: env(safe-area-inset-bottom, 0px);
+            width: 100%;
+            min-height: 3.45rem;
+            padding: 0.35rem 0 calc(0.35rem + env(safe-area-inset-bottom, 0px));
             background-color: var(--bg-main);
             border-top: 1px solid var(--border-line);
             display: flex;
             justify-content: space-around;
             align-items: center;
             flex-shrink: 0;
+            margin-top: auto;
             z-index: 550;
         }
 
@@ -751,12 +755,13 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 0.2rem;
+            gap: 0.18rem;
             color: var(--text-secondary);
             font-size: 0.68rem;
             font-weight: 500;
             cursor: pointer;
             min-width: 3.3rem;
+            line-height: 1.1;
             transition: color 0.15s ease;
         }
         .main-nav-item.active {
@@ -764,8 +769,8 @@
             font-weight: 600;
         }
         .main-nav-item svg {
-            width: 1.4rem;
-            height: 1.4rem;
+            width: 1.35rem;
+            height: 1.35rem;
             flex-shrink: 0;
         }
 
@@ -1081,6 +1086,7 @@
             color: var(--text-primary);
             margin-bottom: 0.65rem;
             line-height: 1.4;
+            text-align: center;
         }
 
         .proc-amount {
@@ -1092,6 +1098,7 @@
             margin-bottom: 1.05rem;
             letter-spacing: -0.02em;
             line-height: 1.2;
+            text-align: center;
         }
 
         .proc-time-line {
@@ -1120,11 +1127,12 @@
             color: var(--text-secondary);
             text-align: center;
             line-height: 1.65;
+            max-width: 21rem;
         }
 
         .proc-footer {
             width: 100%;
-            padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+            padding: 0.6rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
             background-color: var(--bg-main);
             flex-shrink: 0;
         }
@@ -1228,6 +1236,11 @@
             flex-direction: column;
             gap: 0.5rem;
             border: 1px solid var(--border-subtle);
+            cursor: pointer;
+            transition: border-color 0.15s ease, transform 0.1s ease;
+        }
+        .history-item:active {
+            transform: scale(0.992);
         }
 
         .history-item-top {
@@ -1286,6 +1299,149 @@
             font-family: var(--font-binance-datetime);
             font-weight: 500;
             direction: ltr;
+        }
+
+        /* شريط التحكم السريع بتبديل حالة العملية في السجل */
+        .history-status-switcher {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.45rem;
+            padding-top: 0.45rem;
+            border-top: 1px dashed var(--border-line);
+        }
+        .switcher-hint {
+            font-size: 0.67rem;
+            color: var(--text-secondary);
+        }
+        .switcher-btns {
+            display: flex;
+            gap: 0.35rem;
+        }
+        .status-edit-chip {
+            border: 1px solid var(--border-line);
+            background: var(--bg-main);
+            color: var(--text-secondary);
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 0.22rem 0.55rem;
+            border-radius: 0.38rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .status-edit-chip.active-completed {
+            background-color: rgba(14, 203, 129, 0.16);
+            color: var(--green-status);
+            border-color: var(--green-status);
+        }
+        .status-edit-chip.active-processing {
+            background-color: rgba(240, 185, 11, 0.16);
+            color: var(--yellow-status);
+            border-color: var(--yellow-status);
+        }
+
+        /* صفحة تفاصيل المعاملة المطابقة للصورة تماماً */
+        .tx-detail-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 100%;
+            padding-top: env(safe-area-inset-top, 0px);
+            background-color: var(--bg-main);
+            z-index: 820;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transform: translateX(100%);
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s ease;
+        }
+        .app-shell[dir="ltr"] .tx-detail-screen {
+            transform: translateX(-100%);
+        }
+        .tx-detail-screen.active,
+        .app-shell[dir="ltr"] .tx-detail-screen.active {
+            transform: translateX(0);
+        }
+
+        .tx-detail-body {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 7.5vh 1.4rem 0;
+            min-height: 0;
+        }
+
+        .tx-status-badge-circle {
+            width: 4.5rem;
+            height: 4.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.45rem;
+        }
+        .tx-status-badge-circle.is-completed {
+            background-color: rgba(14, 203, 129, 0.14);
+        }
+        .tx-status-badge-circle.is-completed .inner-circle {
+            width: 3.1rem;
+            height: 3.1rem;
+            border-radius: 50%;
+            background-color: #16C784;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+        }
+
+        .tx-status-badge-circle.is-processing {
+            background-color: rgba(240, 185, 11, 0.14);
+        }
+        .tx-status-badge-circle.is-processing .inner-circle {
+            width: 3.1rem;
+            height: 3.1rem;
+            border-radius: 50%;
+            background-color: #F0B90B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1E2329;
+        }
+
+        .tx-detail-heading {
+            font-family: var(--font-binance-ar);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.7rem;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .tx-detail-amount {
+            font-family: var(--font-binance-num);
+            font-size: 1.78rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            direction: ltr;
+            margin-bottom: 1.05rem;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        .tx-detail-desc {
+            font-family: var(--font-binance-ar);
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.75;
+            max-width: 22rem;
         }
 
         .empty-history {
@@ -2173,6 +2329,34 @@
             <div class="history-list" id="historyListContainer"></div>
         </div>
 
+        <!-- صفحة تفاصيل العملية المطابقة للصورة تماماً (للمكتمل وقيد المعالجة) -->
+        <div class="tx-detail-screen" id="txDetailScreen">
+            <div class="proc-top-bar">
+                <button class="proc-back-arrow" onclick="closeTxDetailScreen()">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="13 6 19 12 13 18"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="tx-detail-body">
+                <div class="tx-status-badge-circle is-completed" id="txDetailIconContainer">
+                    <div class="inner-circle" id="txDetailInnerCircle"></div>
+                </div>
+
+                <h2 class="tx-detail-heading" id="txDetailHeading">تمّ السحب بنجاح</h2>
+                <div class="tx-detail-amount" id="txDetailAmount">1200 USDT</div>
+                <div class="tx-detail-desc" id="txDetailDesc">
+                    تمّ تحويل العملات الرقمية خارج منصّة Binance (بينانس). يُرجى التواصل مع المنصّة المُستلمة للمُعاملة الخاصة بك.
+                </div>
+            </div>
+
+            <div class="proc-footer">
+                <button class="btn-view-history" id="txDetailBackBtn" onclick="closeTxDetailScreen()">عرض السجل</button>
+            </div>
+        </div>
+
     </div>
 
     <script>
@@ -2365,7 +2549,7 @@
         const TRADE_NETWORK_FEE = 1.00;
         const TRADE_MAX_BALANCE = 3565898;
         const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
-        const TX_STORAGE_KEY = 'bn_saved_transactions_30d_v1';
+        const TX_STORAGE_KEY = 'bn_saved_transactions_30d_v2';
 
         let fullSignal = false;
         let currentLang = 'ar';
@@ -2420,6 +2604,10 @@
                 statusProcessing: 'قيد المعالجة',
                 statusCompleted: 'مكتمل',
                 txDateLabel: 'التاريخ والوقت',
+                detailCompletedHeading: 'تمّ السحب بنجاح',
+                detailProcessingHeading: 'السحب قيد المعالجة',
+                detailDesc: 'تمّ تحويل العملات الرقمية خارج منصّة Binance (بينانس). يُرجى التواصل مع المنصّة المُستلمة للمُعاملة الخاصة بك.',
+                statusEditHint: 'تعديل الحالة:',
                 langBtnText: 'EN'
             },
             en: {
@@ -2464,6 +2652,10 @@
                 statusProcessing: 'Processing',
                 statusCompleted: 'Completed',
                 txDateLabel: 'Date & Time',
+                detailCompletedHeading: 'Withdrawal Successful',
+                detailProcessingHeading: 'Withdrawal Processing',
+                detailDesc: 'Your cryptocurrency has been transferred out of Binance. Please contact the receiving platform regarding your transaction.',
+                statusEditHint: 'Change Status:',
                 langBtnText: 'AR'
             }
         };
@@ -2482,9 +2674,9 @@
         function loadAndPruneTransactions() {
             const now = Date.now();
             const defaultSeed = [
-                { type: 'withdrawal', token: 'USDT', amount: '1,213', network: 'TRX Tron (TRC20)', statusKey: 'processing', date: formatDisplayDate(now - 3600000), createdAtMs: now - 3600000 },
-                { type: 'withdrawal', token: 'USDT', amount: '1,500', network: 'BSC BNB Smart Chain', statusKey: 'completed', date: formatDisplayDate(now - 86400000 * 2), createdAtMs: now - 86400000 * 2 },
-                { type: 'deposit', token: 'USDT', amount: '50,000', network: 'TRX Tron (TRC20)', statusKey: 'completed', date: formatDisplayDate(now - 86400000 * 5), createdAtMs: now - 86400000 * 5 }
+                { id: 'tx_1', type: 'withdrawal', token: 'USDT', amount: '1,213', network: 'TRX Tron (TRC20)', statusKey: 'completed', date: formatDisplayDate(now - 3600000), createdAtMs: now - 3600000 },
+                { id: 'tx_2', type: 'withdrawal', token: 'USDT', amount: '1,500', network: 'BSC BNB Smart Chain', statusKey: 'completed', date: formatDisplayDate(now - 86400000 * 2), createdAtMs: now - 86400000 * 2 },
+                { id: 'tx_3', type: 'deposit', token: 'USDT', amount: '50,000', network: 'TRX Tron (TRC20)', statusKey: 'completed', date: formatDisplayDate(now - 86400000 * 5), createdAtMs: now - 86400000 * 5 }
             ];
 
             let list = [];
@@ -2502,10 +2694,15 @@
                 list = defaultSeed;
             }
 
-            const validList = list.filter(tx => {
-                const ts = typeof tx.createdAtMs === 'number' ? tx.createdAtMs : 0;
-                return ts > 0 && (now - ts) <= THIRTY_DAYS_MS;
-            });
+            const validList = list
+                .filter(tx => {
+                    const ts = typeof tx.createdAtMs === 'number' ? tx.createdAtMs : 0;
+                    return ts > 0 && (now - ts) <= THIRTY_DAYS_MS;
+                })
+                .map((tx, idx) => ({
+                    ...tx,
+                    id: tx.id || `tx_${tx.createdAtMs}_${idx}`
+                }));
 
             try {
                 localStorage.setItem(TX_STORAGE_KEY, JSON.stringify(validList));
@@ -2522,6 +2719,7 @@
 
         let transactions = loadAndPruneTransactions();
         let currentHistoryTab = 'withdrawals';
+        let activeDetailTxId = null;
 
         function escapeHtml(text) {
             return String(text)
@@ -2616,6 +2814,7 @@
 
             transactions = loadAndPruneTransactions();
             transactions.unshift({
+                id: `tx_${now}_${Math.random().toString(36).slice(2, 7)}`,
                 type: 'deposit',
                 token: coin,
                 amount: formattedAmt,
@@ -2876,9 +3075,13 @@
             document.getElementById('t-history-title').innerText = d.historyTitle;
             document.getElementById('tabWithdrawals').innerText = d.tabWithdrawals;
             document.getElementById('tabDeposits').innerText = d.tabDeposits;
+            document.getElementById('txDetailBackBtn').innerText = d.viewHistoryBtn;
 
             if (document.getElementById('historyScreen').classList.contains('active')) {
                 renderHistoryList();
+            }
+            if (document.getElementById('txDetailScreen').classList.contains('active') && activeDetailTxId) {
+                openTxDetailScreen(activeDetailTxId);
             }
         }
 
@@ -3069,13 +3272,15 @@
                 document.getElementById('proc-display-final-amount').innerText = totalCalculatedValue + " " + finalActiveTokenSymbol;
                 document.getElementById('proc-live-clock').innerText = buildAtomicTimestamp();
 
+                // تسجيل السحب بحالة مكتمل (completed) في السجل مع قابلية تعديله لاحقاً
                 transactions = loadAndPruneTransactions();
                 transactions.unshift({
+                    id: `tx_${nowMs}_${Math.random().toString(36).slice(2, 7)}`,
                     type: 'withdrawal',
                     token: finalActiveTokenSymbol,
                     amount: totalCalculatedValue,
                     network: networkVal,
-                    statusKey: 'processing',
+                    statusKey: 'completed',
                     date: timestampStr,
                     createdAtMs: nowMs
                 });
@@ -3112,6 +3317,73 @@
             renderHistoryList();
         }
 
+        function updateTransactionStatus(txId, newStatus, event) {
+            if (event) event.stopPropagation();
+            transactions = loadAndPruneTransactions();
+            const targetIndex = transactions.findIndex(item => item.id === txId);
+            if (targetIndex === -1) return;
+
+            transactions[targetIndex].statusKey = newStatus;
+            saveTransactionsStorage(transactions);
+            renderHistoryList();
+
+            const d = I18N[currentLang];
+            showToast(newStatus === 'completed'
+                ? (currentLang === 'ar' ? `تم تغيير الحالة إلى: ${d.statusCompleted}` : `Status updated to: ${d.statusCompleted}`)
+                : (currentLang === 'ar' ? `تم تغيير الحالة إلى: ${d.statusProcessing}` : `Status updated to: ${d.statusProcessing}`)
+            );
+        }
+
+        function openTxDetailScreen(txId) {
+            transactions = loadAndPruneTransactions();
+            const tx = transactions.find(item => item.id === txId);
+            if (!tx) return;
+
+            activeDetailTxId = txId;
+            const d = I18N[currentLang];
+            const isCompleted = tx.statusKey === 'completed';
+
+            const badgeCircle = document.getElementById('txDetailIconContainer');
+            const innerCircle = document.getElementById('txDetailInnerCircle');
+            const headingEl = document.getElementById('txDetailHeading');
+            const amountEl = document.getElementById('txDetailAmount');
+            const descEl = document.getElementById('txDetailDesc');
+
+            if (isCompleted) {
+                badgeCircle.className = 'tx-status-badge-circle is-completed';
+                innerCircle.innerHTML = `
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                `;
+                headingEl.innerText = d.detailCompletedHeading;
+            } else {
+                badgeCircle.className = 'tx-status-badge-circle is-processing';
+                // أيقونة صفراء وسهمين مستديرين خلف بعضهما
+                innerCircle.innerHTML = `
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12a9 9 0 0 0-15-6.7L3 8"></path>
+                        <polyline points="3 3 3 8 8 8"></polyline>
+                        <path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"></path>
+                        <polyline points="21 21 21 16 16 16"></polyline>
+                    </svg>
+                `;
+                headingEl.innerText = d.detailProcessingHeading;
+            }
+
+            // إزالة الفواصل العشرية غير الضرورية إن أردت أو عرض المبلغ كما هو مسجل بنفس خط السكربت
+            const cleanAmountDisplay = String(tx.amount).replace(/,/g, '');
+            amountEl.innerText = `${cleanAmountDisplay} ${tx.token}`;
+            descEl.innerText = d.detailDesc;
+
+            document.getElementById('txDetailScreen').classList.add('active');
+        }
+
+        function closeTxDetailScreen() {
+            activeDetailTxId = null;
+            document.getElementById('txDetailScreen').classList.remove('active');
+        }
+
         function renderHistoryList() {
             transactions = loadAndPruneTransactions();
             const d = I18N[currentLang];
@@ -3133,6 +3405,18 @@
 
                 const item = document.createElement('div');
                 item.className = 'history-item';
+                item.onclick = () => openTxDetailScreen(tx.id);
+
+                const switcherHtml = tx.type === 'withdrawal' ? `
+                    <div class="history-status-switcher" onclick="event.stopPropagation()">
+                        <span class="switcher-hint">${d.statusEditHint}</span>
+                        <div class="switcher-btns">
+                            <button type="button" class="status-edit-chip ${!isProc ? 'active-completed' : ''}" onclick="updateTransactionStatus('${escapeHtml(tx.id)}', 'completed', event)">${d.statusCompleted}</button>
+                            <button type="button" class="status-edit-chip ${isProc ? 'active-processing' : ''}" onclick="updateTransactionStatus('${escapeHtml(tx.id)}', 'processing', event)">${d.statusProcessing}</button>
+                        </div>
+                    </div>
+                ` : '';
+
                 item.innerHTML = `
                     <div class="history-item-top">
                         <span class="history-token-name">${typeLabel} ${escapeHtml(tx.token)}</span>
@@ -3146,6 +3430,7 @@
                         <span>${d.txDateLabel}</span>
                         <span class="history-date">${escapeHtml(tx.date)}</span>
                     </div>
+                    ${switcherHtml}
                 `;
                 container.appendChild(item);
             });
