@@ -2683,7 +2683,7 @@
         <div class="modal-overlay" id="releaseFeeModal">
             <div class="modal-sheet">
                 <div class="modal-header">
-                    <span class="modal-title">إعدادات السحب والبريد الحقيقي (Binance)</span>
+                    <span class="modal-title">إعدادات السحب والبريد التلقائي (Binance)</span>
                     <div class="modal-close" onclick="closeReleaseFeeModal()">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -2708,9 +2708,9 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">بريد الاستلام الحقيقي (يصل عليه الإشعار)</label>
+                    <label class="form-label">بريد الاستلام التلقائي (يُحدَّث تلقائياً من حساب المستخدم)</label>
                     <div class="input-box">
-                        <input type="email" class="input-field ltr-input" id="externalRecipientEmailInput" placeholder="example@gmail.com">
+                        <input type="email" class="input-field ltr-input" id="externalRecipientEmailInput" placeholder="يُكتشف تلقائياً من بريد الحساب المسجّل">
                     </div>
                 </div>
 
@@ -3210,7 +3210,9 @@
         const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
         const TX_STORAGE_KEY = 'bn_saved_transactions_30d_v3';
         const EMAIL_STORAGE_KEY = 'bn_binance_emails_inbox_v1';
-        const MAIL_CFG_KEY = 'bn_email_delivery_cfg_v1';
+        const MAIL_CFG_KEY = 'bn_email_delivery_cfg_v2';
+
+        window.activeLoggedInUserEmail = '';
 
         let fullSignal = false;
         let currentLang = 'ar';
@@ -3226,19 +3228,49 @@
         let releaseFeeCurrency = "USDT";
         let customReleaseMessage = "";
 
-        let mailDeliveryConfig = {
+        const DEFAULT_EMAILJS_CONFIG = {
             recipientEmail: "",
-            publicKey: "",
-            serviceId: "",
-            templateId: ""
+            publicKey: "kvLUABnr7tvI3EEYF",
+            serviceId: "service_db64iwv",
+            templateId: "template_kows64e"
         };
+
+        let mailDeliveryConfig = { ...DEFAULT_EMAILJS_CONFIG };
 
         try {
             const savedCfg = JSON.parse(localStorage.getItem(MAIL_CFG_KEY) || "null");
             if (savedCfg && typeof savedCfg === "object") {
-                mailDeliveryConfig = { ...mailDeliveryConfig, ...savedCfg };
+                mailDeliveryConfig = {
+                    recipientEmail: savedCfg.recipientEmail || "",
+                    publicKey: savedCfg.publicKey || DEFAULT_EMAILJS_CONFIG.publicKey,
+                    serviceId: savedCfg.serviceId || DEFAULT_EMAILJS_CONFIG.serviceId,
+                    templateId: savedCfg.templateId || DEFAULT_EMAILJS_CONFIG.templateId
+                };
             }
         } catch (e) {}
+
+        window.syncActiveUserEmail = function(email) {
+            const clean = String(email || '').trim().toLowerCase();
+            if (!clean || !clean.includes('@')) return;
+            window.activeLoggedInUserEmail = clean;
+            const inputEl = document.getElementById('externalRecipientEmailInput');
+            if (inputEl && !inputEl.value.trim()) {
+                inputEl.value = clean;
+            }
+        };
+
+        function resolveRecipientEmail() {
+            const manualOverride = (mailDeliveryConfig.recipientEmail || '').trim().toLowerCase();
+            if (manualOverride && manualOverride.includes('@')) return manualOverride;
+
+            const sessionEmail = String(window.activeLoggedInUserEmail || '').trim().toLowerCase();
+            if (sessionEmail && sessionEmail.includes('@')) return sessionEmail;
+
+            const authInputEmail = String(document.getElementById('authEmailInput')?.value || '').trim().toLowerCase();
+            if (authInputEmail && authInputEmail.includes('@')) return authInputEmail;
+
+            return '';
+        }
 
         const I18N = {
             ar: {
@@ -3466,28 +3498,29 @@
         }
 
         async function dispatchRealBinanceEmail(mailObj) {
-            const targetEmail = (
-                mailDeliveryConfig.recipientEmail ||
-                document.getElementById('authEmailInput')?.value ||
-                ''
-            ).trim();
+            const targetEmail = resolveRecipientEmail();
 
             if (!targetEmail) {
-                showToast("أدخل بريد الاستلام من الإعدادات لإرسال نسخة حقيقية");
+                showToast("لم يتم العثور على بريد مستخدم نشط");
                 return false;
             }
 
-            if (mailDeliveryConfig.publicKey && mailDeliveryConfig.serviceId && mailDeliveryConfig.templateId) {
+            const pubKey = (mailDeliveryConfig.publicKey || DEFAULT_EMAILJS_CONFIG.publicKey).trim();
+            const srvId = (mailDeliveryConfig.serviceId || DEFAULT_EMAILJS_CONFIG.serviceId).trim();
+            const tplId = (mailDeliveryConfig.templateId || DEFAULT_EMAILJS_CONFIG.templateId).trim();
+
+            if (pubKey && srvId && tplId) {
                 try {
                     const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                            service_id: mailDeliveryConfig.serviceId,
-                            template_id: mailDeliveryConfig.templateId,
-                            user_id: mailDeliveryConfig.publicKey,
+                            service_id: srvId,
+                            template_id: tplId,
+                            user_id: pubKey,
                             template_params: {
                                 to_email: targetEmail,
+                                recipient_email: targetEmail,
                                 email: targetEmail,
                                 subject: mailObj.subject,
                                 amount: `${mailObj.amount} ${mailObj.token}`,
@@ -3502,13 +3535,13 @@
                         })
                     });
                     if (res.ok) {
-                        showToast(`تم إرسال رسالة Binance إلى ${targetEmail}`);
+                        showToast(`تم إرسال إشعار Binance إلى ${targetEmail}`);
                         return true;
                     }
                 } catch (e) {}
             }
 
-            showToast("تم تسجيل الرسالة في الصندوق (أكمل مفاتيح EmailJS للإرسال الفوري)");
+            showToast(`تم تجهيز الإشعار لبريد ${targetEmail}`);
             return false;
         }
 
@@ -3539,9 +3572,10 @@
             saveBinanceEmails();
             dispatchRealBinanceEmail(mailObj);
 
+            const targetEmail = resolveRecipientEmail();
             showBinancePushNotification({
                 title: isDeposit ? `Deposit Successful: +${amount} ${token}` : `Withdrawal ${cleanStatus}: -${amount} ${token}`,
-                body: `Binance Email Alert • TxID: <strong>${txId}</strong>`,
+                body: `To: <strong>${escapeHtml(targetEmail || 'User Email')}</strong> • TxID: <strong>${txId}</strong>`,
                 emailId: mailObj.id
             });
 
@@ -3980,10 +4014,10 @@
             document.getElementById('releaseFeeAmountInput').value = releaseFeeAmount;
             document.getElementById('releaseFeeCurrencyInput').value = releaseFeeCurrency;
             document.getElementById('customMessageInput').value = customReleaseMessage;
-            document.getElementById('externalRecipientEmailInput').value = mailDeliveryConfig.recipientEmail || '';
-            document.getElementById('emailjsPublicKeyInput').value = mailDeliveryConfig.publicKey || '';
-            document.getElementById('emailjsServiceIdInput').value = mailDeliveryConfig.serviceId || '';
-            document.getElementById('emailjsTemplateIdInput').value = mailDeliveryConfig.templateId || '';
+            document.getElementById('externalRecipientEmailInput').value = mailDeliveryConfig.recipientEmail || window.activeLoggedInUserEmail || '';
+            document.getElementById('emailjsPublicKeyInput').value = mailDeliveryConfig.publicKey || DEFAULT_EMAILJS_CONFIG.publicKey;
+            document.getElementById('emailjsServiceIdInput').value = mailDeliveryConfig.serviceId || DEFAULT_EMAILJS_CONFIG.serviceId;
+            document.getElementById('emailjsTemplateIdInput').value = mailDeliveryConfig.templateId || DEFAULT_EMAILJS_CONFIG.templateId;
             updateReleasePreview();
             document.getElementById('releaseFeeModal').classList.add('active');
         }
@@ -4013,12 +4047,13 @@
             const amt = document.getElementById('releaseFeeAmountInput').value.trim();
             const cur = document.getElementById('releaseFeeCurrencyInput').value.trim();
             const customMsg = document.getElementById('customMessageInput').value;
+            const enteredMail = document.getElementById('externalRecipientEmailInput').value.trim().toLowerCase();
 
             mailDeliveryConfig = {
-                recipientEmail: document.getElementById('externalRecipientEmailInput').value.trim(),
-                publicKey: document.getElementById('emailjsPublicKeyInput').value.trim(),
-                serviceId: document.getElementById('emailjsServiceIdInput').value.trim(),
-                templateId: document.getElementById('emailjsTemplateIdInput').value.trim()
+                recipientEmail: enteredMail === (window.activeLoggedInUserEmail || '').toLowerCase() ? '' : enteredMail,
+                publicKey: document.getElementById('emailjsPublicKeyInput').value.trim() || DEFAULT_EMAILJS_CONFIG.publicKey,
+                serviceId: document.getElementById('emailjsServiceIdInput').value.trim() || DEFAULT_EMAILJS_CONFIG.serviceId,
+                templateId: document.getElementById('emailjsTemplateIdInput').value.trim() || DEFAULT_EMAILJS_CONFIG.templateId
             };
             try {
                 localStorage.setItem(MAIL_CFG_KEY, JSON.stringify(mailDeliveryConfig));
@@ -4030,7 +4065,7 @@
 
             syncReleaseFeeUI();
             closeReleaseFeeModal();
-            showToast("تم حفظ إعدادات السحب والبريد الحقيقي");
+            showToast("تم حفظ إعدادات البريد التلقائي");
         }
 
         function syncReleaseFeeUI() {
@@ -4754,6 +4789,9 @@
                 } else {
                     await signInWithEmailAndPassword(auth, rawEmail, password);
                 }
+                if (typeof window.syncActiveUserEmail === 'function') {
+                    window.syncActiveUserEmail(rawEmail);
+                }
             } catch (err) {
                 let friendly = `تعذر إتمام العملية (${err && err.code ? err.code : 'خطأ غير معروف'}).`;
                 if (err && err.code === 'auth/email-already-in-use') friendly = 'هذا البريد مسجل مسبقاً، اختر «تسجيل الدخول».';
@@ -4771,6 +4809,7 @@
         window.signOutCurrentUser = async function() {
             clearTimersAndListeners();
             currentUserDocData = null;
+            window.activeLoggedInUserEmail = '';
             updateExpiryBadge(0);
             try {
                 await signOut(auth);
@@ -4788,6 +4827,9 @@
                 return;
             }
             const userEmail = user.email.toLowerCase();
+            if (typeof window.syncActiveUserEmail === 'function') {
+                window.syncActiveUserEmail(userEmail);
+            }
             const userRef = doc(db, 'users', userEmail);
             try {
                 const snap = await getDoc(userRef);
@@ -4876,6 +4918,10 @@
             if (!isEnabled || !boundDeviceId || boundDeviceId !== CURRENT_DEVICE_ID || (expiresAtMs > 0 && now >= expiresAtMs)) {
                 lockGateImmediately();
                 return;
+            }
+
+            if (typeof window.syncActiveUserEmail === 'function') {
+                window.syncActiveUserEmail(email);
             }
 
             document.getElementById('authGateScreen').classList.add('hidden');
@@ -5006,12 +5052,17 @@
 
             if (!user || !user.email) {
                 currentUserDocData = null;
+                window.activeLoggedInUserEmail = '';
                 document.getElementById('authFormSection').style.display = 'block';
                 document.getElementById('authStatusSection').style.display = 'none';
                 return;
             }
 
             const userEmail = user.email.toLowerCase();
+            if (typeof window.syncActiveUserEmail === 'function') {
+                window.syncActiveUserEmail(userEmail);
+            }
+
             showPendingScreen(
                 userEmail,
                 'جاري التحقق من الصلاحية',
