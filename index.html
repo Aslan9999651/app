@@ -43,7 +43,7 @@
             --brand-yellow-active: #F0B90B;
             --btn-text-dark: #1E2329;
             --border-line: #2E3744;
-            --border-subtle: rgba(255, 255, 255, 0.04);
+            --border-subtle: rgba(255, 255, 255, 0.05);
             --green-status: #0ECB81;
             --yellow-status: #F0B90B;
             --bn-red: #F6465D;
@@ -239,6 +239,134 @@
             margin-left: 0.09rem;
         }
 
+        /* إشعار Binance المنبثق (مطابق لإشعارات بينانس الحقيقية) */
+        .bn-push-notification {
+            position: absolute;
+            top: calc(0.65rem + env(safe-area-inset-top, 0px));
+            left: 0.65rem;
+            right: 0.65rem;
+            background: rgba(34, 42, 53, 0.96);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.05rem;
+            padding: 0.75rem 0.85rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.68rem;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+            z-index: 1400;
+            transform: translateY(-150%);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+            cursor: pointer;
+        }
+        .app-shell.theme-light .bn-push-notification {
+            background: rgba(255, 255, 255, 0.97);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+        }
+        .bn-push-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .bn-notif-app-icon {
+            width: 2.35rem;
+            height: 2.35rem;
+            border-radius: 0.58rem;
+            background-color: #181A20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid rgba(240, 185, 11, 0.25);
+        }
+        .bn-notif-content {
+            flex: 1;
+            min-width: 0;
+        }
+        .bn-notif-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.15rem;
+        }
+        .bn-notif-app-name {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .bn-notif-time {
+            font-size: 0.68rem;
+            color: var(--text-secondary);
+        }
+        .bn-notif-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.14rem;
+        }
+        .bn-notif-body {
+            font-size: 0.73rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+            word-break: break-word;
+        }
+        .bn-notif-body strong {
+            font-family: var(--font-binance-num);
+            color: var(--text-primary);
+        }
+
+        /* شريط التبويب العلوي لصفحة الأصول المطابق للصورة الأولى */
+        .assets-top-nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.55rem 1.05rem 0.5rem;
+            flex-shrink: 0;
+        }
+        .assets-top-tabs {
+            display: flex;
+            align-items: center;
+            gap: 1.15rem;
+        }
+        .assets-top-tab {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.15s ease;
+            white-space: nowrap;
+        }
+        .assets-top-tab.active {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        .assets-top-tools {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .mini-tool-pill {
+            background: var(--bg-pill);
+            border: 1px solid var(--border-line);
+            color: var(--text-secondary);
+            font-size: 0.68rem;
+            font-weight: 700;
+            height: 1.65rem;
+            padding: 0 0.42rem;
+            border-radius: 0.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .app-header {
             display: flex;
             justify-content: space-between;
@@ -315,119 +443,230 @@
         }
         .scroll-content::-webkit-scrollbar { display: none; }
 
-        .wallet-overview-card {
-            background-color: var(--bg-input);
-            border: 1px solid var(--border-line);
-            border-radius: 0.9rem;
-            padding: 1.15rem 1rem;
-            margin-bottom: 1rem;
+        /* تصميم صفحة الأصول المطابق 100% للصورة المرفقة */
+        .bn-overview-section {
+            padding: 0.25rem 0 0.85rem;
         }
-        .wallet-overview-label {
-            font-size: 0.78rem;
-            color: var(--text-secondary);
-            margin-bottom: 0.35rem;
-        }
-        .wallet-overview-balance {
-            font-family: var(--font-binance-num);
-            font-size: 1.65rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            direction: ltr;
-            text-align: start;
-            margin-bottom: 1.05rem;
-        }
-        .wallet-overview-balance span {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            font-weight: 600;
-        }
-        .wallet-action-pair {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.7rem;
-        }
-        button.btn-wallet-deposit {
-            background-color: #FCD535;
-            color: #1E2329;
-            border: none;
-            border-radius: 0.65rem;
-            padding: 0.72rem 1rem;
-            font-size: 0.9rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.4rem;
-        }
-        button.btn-wallet-withdraw {
-            background-color: var(--bg-main);
-            color: var(--text-primary);
-            border: 1px solid var(--border-line);
-            border-radius: 0.65rem;
-            padding: 0.72rem 1rem;
-            font-size: 0.9rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.4rem;
-        }
-
-        .asset-holding-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.6rem;
-        }
-        .asset-holding-row {
-            background-color: var(--bg-input);
-            border: 1px solid var(--border-subtle);
-            border-radius: 0.75rem;
-            padding: 0.85rem 0.95rem;
+        .bn-est-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-bottom: 0.35rem;
         }
-        .asset-coin-info {
+        .bn-est-label-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .bn-eye-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 0.1rem;
+        }
+        .bn-history-doc-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 0.2rem;
+        }
+        .bn-balance-main-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: flex-start;
+            gap: 0.4rem;
+            margin-bottom: 0.22rem;
+        }
+        .bn-balance-number {
+            font-family: var(--font-binance-num);
+            font-size: 1.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            direction: ltr;
+        }
+        .bn-balance-currency-selector {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            font-family: var(--font-binance-num);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+        .bn-fiat-approx {
+            font-family: var(--font-binance-num);
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.42rem;
+            direction: ltr;
+            text-align: start;
+        }
+        .bn-pnl-row {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.75rem;
+            margin-bottom: 1.05rem;
+        }
+        .bn-pnl-title {
+            color: var(--text-secondary);
+        }
+        .bn-pnl-val {
+            font-family: var(--font-binance-num);
+            font-weight: 600;
+            color: var(--green-status);
+            direction: ltr;
+        }
+
+        /* أزرار الإجراءات الثلاثة (أضف أموال - إرسال - تحويل) المطابقة للصورة */
+        .bn-three-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0.55rem;
+            margin-bottom: 0.85rem;
+        }
+        .bn-btn-add-funds {
+            background-color: #FCD535;
+            color: #1E2329;
+            border: none;
+            border-radius: 0.55rem;
+            height: 2.35rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s ease;
+        }
+        .bn-btn-add-funds:active {
+            background-color: #F0B90B;
+        }
+        .bn-btn-secondary-action {
+            background-color: var(--bg-input);
+            color: var(--text-primary);
+            border: none;
+            border-radius: 0.55rem;
+            height: 2.35rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.15s ease;
+        }
+        .bn-btn-secondary-action:active {
+            opacity: 0.82;
+        }
+
+        /* شريط مبادلة مبلغ صغير المطابق للصورة */
+        .bn-convert-small-bar {
+            width: 100%;
+            border: 1px solid var(--border-line);
+            background-color: transparent;
+            border-radius: 0.55rem;
+            height: 2.35rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            color: var(--text-primary);
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 1.15rem;
+            cursor: pointer;
+        }
+
+        /* عنوان الأرصدة مع أيقونتي البحث والفلترة */
+        .bn-balances-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.35rem 0 0.75rem;
+        }
+        .bn-balances-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .bn-balances-icons {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* قائمة الأرصدة بدون بطاقات ثقيلة تماماً مثل تطبيق Binance */
+        .bn-coin-list {
+            display: flex;
+            flex-direction: column;
+        }
+        .bn-coin-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.78rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+            cursor: pointer;
+        }
+        .bn-coin-row:last-child {
+            border-bottom: none;
+        }
+        .bn-coin-left {
             display: flex;
             align-items: center;
             gap: 0.65rem;
         }
-        .asset-coin-badge {
-            width: 2.1rem;
-            height: 2.1rem;
+        .bn-coin-icon-circle {
+            width: 1.85rem;
+            height: 1.85rem;
             border-radius: 50%;
-            background-color: rgba(252, 213, 53, 0.14);
-            color: var(--brand-yellow);
-            font-family: var(--font-binance-num);
-            font-size: 0.72rem;
-            font-weight: 700;
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
         }
-        .asset-coin-name {
-            font-size: 0.88rem;
+        .bn-coin-ticker {
+            font-family: var(--font-binance-num);
+            font-size: 0.92rem;
             font-weight: 700;
             color: var(--text-primary);
+            line-height: 1.2;
         }
-        .asset-coin-sub {
+        .bn-coin-fullname {
             font-size: 0.72rem;
             color: var(--text-secondary);
+            line-height: 1.2;
         }
-        .asset-coin-bal {
+        .bn-coin-right {
             text-align: end;
             direction: ltr;
+        }
+        .bn-coin-amount {
             font-family: var(--font-binance-num);
-            font-size: 0.88rem;
+            font-size: 0.94rem;
             font-weight: 700;
             color: var(--text-primary);
+            line-height: 1.25;
         }
-        .asset-coin-fiat {
-            font-size: 0.7rem;
-            color: var(--text-secondary);
+        .bn-coin-subval {
             font-family: var(--font-binance-num);
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            line-height: 1.25;
         }
 
         .assets-sub-header {
@@ -735,7 +974,6 @@
             cursor: not-allowed;
         }
 
-        /* إصلاح تموضع الشريط السفلي ليكون تحت الخط الفاصل مباشرة في مكانه الصحيح */
         .main-bottom-nav {
             width: 100%;
             min-height: 3.45rem;
@@ -1157,6 +1395,7 @@
             background-color: #F0B90B;
         }
 
+        /* شاشة السجل المطابقة 100% للصورة الثانية */
         .history-screen {
             position: absolute;
             inset: 0;
@@ -1177,142 +1416,183 @@
             transform: translateX(0);
         }
 
-        .history-header {
+        .bn-hist-top-header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            padding: 0.75rem 1.125rem;
-            border-bottom: 1px solid var(--border-line);
+            align-items: flex-start;
+            padding: 0.65rem 1.125rem 0.35rem;
             flex-shrink: 0;
         }
-
-        .history-tabs {
+        .bn-hist-center-title {
             display: flex;
-            background-color: var(--bg-tabs);
-            border-bottom: 1px solid var(--border-line);
-            flex-shrink: 0;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.15rem;
         }
-        .history-tab {
-            flex: 1;
-            text-align: center;
-            padding: 0.875rem 0;
-            font-size: 0.84rem;
+        .bn-hist-main-lbl {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        .bn-hist-mode-switcher {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .bn-hist-mode-btn {
+            background: none;
+            border: none;
+            font-size: 0.78rem;
             font-weight: 600;
             color: var(--text-secondary);
             cursor: pointer;
+            padding: 0.1rem 0.25rem;
+        }
+        .bn-hist-mode-btn.active {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .bn-hist-subtabs-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.45rem 1.125rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+            flex-shrink: 0;
+        }
+        .bn-hist-subtabs-list {
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+        }
+        .bn-hist-subtab {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            padding-bottom: 0.55rem;
             position: relative;
-            transition: color 0.2s;
+            cursor: pointer;
         }
-        .history-tab.active {
-            color: var(--brand-yellow);
+        .bn-hist-subtab.active {
+            color: var(--text-primary);
+            font-weight: 700;
         }
-        .history-tab.active::after {
+        .bn-hist-subtab.active::after {
             content: '';
             position: absolute;
             bottom: 0;
             left: 50%;
             transform: translateX(-50%);
-            width: 2.5rem;
-            height: 0.1875rem;
+            width: 1.15rem;
+            height: 3px;
             background-color: var(--brand-yellow);
-            border-radius: 0.125rem;
+            border-radius: 2px;
+        }
+
+        .bn-hist-notices {
+            padding: 0.35rem 1.125rem 0.2rem;
+            flex-shrink: 0;
+        }
+        .bn-hist-notice-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.58rem 0;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            cursor: pointer;
         }
 
         .history-list {
             flex-grow: 1;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
-            padding: 0.75rem 1.125rem max(1rem, env(safe-area-inset-bottom, 1rem));
+            padding: 0.15rem 1.125rem max(1rem, env(safe-area-inset-bottom, 1rem));
             scrollbar-width: none;
         }
         .history-list::-webkit-scrollbar { display: none; }
 
-        .history-item {
-            background-color: var(--bg-input);
-            border-radius: 0.75rem;
-            padding: 0.875rem 1rem;
-            margin-bottom: 0.75rem;
+        /* صف المعاملة المطابق تماماً للصورة الثانية */
+        .bn-tx-row {
+            padding: 0.85rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+            cursor: pointer;
+            transition: opacity 0.15s ease;
+        }
+        .bn-tx-row:active {
+            opacity: 0.78;
+        }
+        .bn-tx-main-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .bn-tx-right-col {
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
-            border: 1px solid var(--border-subtle);
-            cursor: pointer;
-            transition: border-color 0.15s ease, transform 0.1s ease;
+            align-items: flex-start;
+            gap: 0.25rem;
         }
-        .history-item:active {
-            transform: scale(0.992);
-        }
-
-        .history-item-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .history-token-name {
-            font-size: 0.9rem;
+        .bn-tx-coin {
+            font-family: var(--font-binance-num);
+            font-size: 0.94rem;
             font-weight: 700;
             color: var(--text-primary);
-            font-family: var(--font-binance-num), var(--font-binance-ar);
+            line-height: 1.25;
         }
-        .history-status {
-            font-size: 0.72rem;
-            font-weight: 600;
-            padding: 0.1875rem 0.5rem;
-            border-radius: 0.25rem;
-        }
-        .status-processing {
-            color: var(--yellow-status);
-            background-color: rgba(240, 185, 11, 0.14);
-        }
-        .status-completed {
-            color: var(--green-status);
-            background-color: rgba(14, 203, 129, 0.14);
-        }
-
-        .history-item-middle {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.8rem;
-        }
-        .history-amount {
-            font-family: var(--font-binance-num);
-            font-weight: 600;
-            color: var(--text-primary);
-            direction: ltr;
-        }
-        .history-network {
-            color: var(--text-secondary);
-            font-size: 0.72rem;
-        }
-
-        .history-item-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.7rem;
-            color: var(--text-secondary);
-            border-top: 1px solid var(--border-subtle);
-            padding-top: 0.5rem;
-        }
-        .history-date {
+        .bn-tx-datetime {
             font-family: var(--font-binance-datetime);
-            font-weight: 500;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
             direction: ltr;
+            line-height: 1.25;
+        }
+        .bn-tx-left-col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.25rem;
+        }
+        .bn-tx-amount-red {
+            font-family: var(--font-binance-num);
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--bn-red);
+            direction: ltr;
+            line-height: 1.25;
+        }
+        .bn-tx-amount-green {
+            font-family: var(--font-binance-num);
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--green-status);
+            direction: ltr;
+            line-height: 1.25;
+        }
+        .bn-tx-status-lbl {
+            font-size: 0.76rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            line-height: 1.25;
         }
 
-        /* شريط التحكم السريع بتبديل حالة العملية في السجل */
+        /* أزرار التحكم بالحالة (مكتمل / قيد المعالجة) محفوظة بشكل أنيق */
         .history-status-switcher {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 0.45rem;
-            padding-top: 0.45rem;
-            border-top: 1px dashed var(--border-line);
+            margin-top: 0.5rem;
+            padding-top: 0.42rem;
+            border-top: 1px dashed var(--border-subtle);
         }
         .switcher-hint {
-            font-size: 0.67rem;
-            color: var(--text-secondary);
+            font-size: 0.66rem;
+            color: var(--text-muted);
         }
         .switcher-btns {
             display: flex;
@@ -1320,27 +1600,34 @@
         }
         .status-edit-chip {
             border: 1px solid var(--border-line);
-            background: var(--bg-main);
+            background: var(--bg-input);
             color: var(--text-secondary);
-            font-size: 0.68rem;
+            font-size: 0.66rem;
             font-weight: 600;
-            padding: 0.22rem 0.55rem;
-            border-radius: 0.38rem;
+            padding: 0.18rem 0.5rem;
+            border-radius: 0.35rem;
             cursor: pointer;
             transition: all 0.15s ease;
         }
         .status-edit-chip.active-completed {
-            background-color: rgba(14, 203, 129, 0.16);
+            background-color: rgba(14, 203, 129, 0.14);
             color: var(--green-status);
             border-color: var(--green-status);
         }
         .status-edit-chip.active-processing {
-            background-color: rgba(240, 185, 11, 0.16);
+            background-color: rgba(240, 185, 11, 0.14);
             color: var(--yellow-status);
             border-color: var(--yellow-status);
         }
 
-        /* صفحة تفاصيل المعاملة المطابقة للصورة تماماً */
+        .no-more-data-footer {
+            text-align: center;
+            padding: 1.35rem 0 0.75rem;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        /* صفحة تفاصيل المعاملة (تم الإيداع / تم السحب بنجاح / قيد المعالجة) */
         .tx-detail-screen {
             position: absolute;
             top: 0;
@@ -1597,6 +1884,27 @@
         <div class="auth-expiry-badge" id="authExpiryBadge"></div>
         <div class="toast-banner" id="toastBanner">تم الحفظ بنجاح</div>
 
+        <!-- إشعار Binance المنبثق لجميع عمليات السحب والإيداع -->
+        <div class="bn-push-notification" id="bnPushNotification" onclick="handleNotificationClick()">
+            <div class="bn-notif-app-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <polygon points="12,2.4 15.3,5.7 12,9 8.7,5.7" fill="#F0B90B"/>
+                    <polygon points="12,15 15.3,18.3 12,21.6 8.7,18.3" fill="#F0B90B"/>
+                    <polygon points="5.7,8.7 9,12 5.7,15.3 2.4,12" fill="#F0B90B"/>
+                    <polygon points="18.3,8.7 21.6,12 18.3,15.3 15,12" fill="#F0B90B"/>
+                    <polygon points="12,9.8 14.2,12 12,14.2 9.8,12" fill="#F0B90B"/>
+                </svg>
+            </div>
+            <div class="bn-notif-content">
+                <div class="bn-notif-top">
+                    <span class="bn-notif-app-name">Binance</span>
+                    <span class="bn-notif-time" id="bnNotifTime">الآن</span>
+                </div>
+                <div class="bn-notif-title" id="bnNotifTitle">تم إيداع USDT بنجاح</div>
+                <div class="bn-notif-body" id="bnNotifBody">تمت إضافة 50,000 USDT إلى محفظة التداول الفوري الخاصة بك.</div>
+            </div>
+        </div>
+
         <div class="auth-gate-screen" id="authGateScreen">
             <div class="auth-card">
                 <div class="auth-brand">
@@ -1699,7 +2007,8 @@
             </div>
         </div>
 
-        <div class="app-header">
+        <!-- رأس صفحة التداول فقط (يظهر عند الانتقال للتداول) -->
+        <div class="app-header" id="tradeTopHeader" style="display: none;">
             <div class="header-left-group">
                 <button class="header-back-btn" id="mainBackBtn" onclick="handleTopBack()" aria-label="Back">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1707,13 +2016,12 @@
                         <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
                 </button>
-                <span class="header-title" id="assetsHeaderTitle"><span id="t-assets-title">الأصول</span></span>
-                <span class="header-title" id="tradeHeaderTitle" style="display:none;"><span class="t-send-prefix">إرسال</span> <span class="dynamic-coin">USDT</span></span>
+                <span class="header-title" id="tradeHeaderTitle"><span class="t-send-prefix">إرسال</span> <span class="dynamic-coin">USDT</span></span>
             </div>
 
             <div class="header-right-group">
-                <button class="header-toggle-btn" id="langToggleBtn" onclick="toggleLanguage()" title="Language">EN</button>
-                <button class="header-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Theme">☀️</button>
+                <button class="header-toggle-btn" onclick="toggleLanguage()" title="Language">EN</button>
+                <button class="header-toggle-btn" onclick="toggleTheme()" title="Theme">☀️</button>
                 <div class="header-history-icon" onclick="openHistoryScreen()" title="History">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -1725,63 +2033,160 @@
             </div>
         </div>
 
+        <!-- صفحة الأصول المطابقة 100% للصورة الأولى مع الحفاظ على الرصيد -->
         <div class="view-panel active" id="assetsPanel">
+            <!-- التبويبات العلوية: نظرة عامة على المحفظة / التمويل / فورية -->
+            <div class="assets-top-nav-bar">
+                <div class="assets-top-tabs">
+                    <div class="assets-top-tab active" id="t-tab-overview" onclick="switchAssetsWalletTab(this)">نظرة عامة على المحفظة</div>
+                    <div class="assets-top-tab" id="t-tab-funding" onclick="switchAssetsWalletTab(this)">التمويل</div>
+                    <div class="assets-top-tab" id="t-tab-spot" onclick="switchAssetsWalletTab(this)">فورية</div>
+                </div>
+                <div class="assets-top-tools">
+                    <button class="mini-tool-pill" id="langToggleBtn" onclick="toggleLanguage()" title="Language">EN</button>
+                    <button class="mini-tool-pill" id="themeToggleBtn" onclick="toggleTheme()" title="Theme">☀️</button>
+                </div>
+            </div>
+
             <div class="scroll-content">
                 <div id="walletHomeSection">
-                    <div class="wallet-overview-card">
-                        <div class="wallet-overview-label" id="t-total-assets-lbl">إجمالي الأصول التقديري</div>
-                        <div class="wallet-overview-balance" id="walletTotalDisplay">8,419,250.00 <span>USDT</span></div>
-                        <div class="wallet-action-pair">
-                            <button type="button" class="btn-wallet-deposit" id="t-btn-deposit-main" onclick="openDepositSubView()">إيداع</button>
-                            <button type="button" class="btn-wallet-withdraw" id="t-btn-withdraw-main" onclick="openWithdrawSubView()">سحب</button>
+                    <div class="bn-overview-section">
+                        <!-- القيمة الإجمالية المقدرة + أيقونة السجل -->
+                        <div class="bn-est-row">
+                            <div class="bn-est-label-wrap">
+                                <span id="t-total-assets-lbl">القيمة الإجمالية المُقدّرة</span>
+                                <button type="button" class="bn-eye-btn" onclick="toggleBalanceMask()" title="إخفاء/إظهار">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <button type="button" class="bn-history-doc-btn" onclick="openHistoryScreen()" title="السجل">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="4" y="3" width="16" height="18" rx="2.5"></rect>
+                                    <circle cx="12" cy="12" r="2.2"></circle>
+                                    <line x1="8" y1="7" x2="11" y2="7"></line>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- الرصيد الأساسي الضخم كما هو في السكربت -->
+                        <div class="bn-balance-main-row">
+                            <span class="bn-balance-number" id="walletTotalDisplay">8,419,250.00</span>
+                            <span class="bn-balance-currency-selector">
+                                <span>USDT</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M7 10l5 5 5-5z"></path>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <!-- القيمة التقريبية -->
+                        <div class="bn-fiat-approx" id="walletApproxFiat">≈ $8,419,250.00</div>
+
+                        <!-- ربح وخسارة اليوم -->
+                        <div class="bn-pnl-row">
+                            <span class="bn-pnl-title" id="t-today-pnl-lbl">ربح وخسارة اليوم</span>
+                            <span class="bn-pnl-val" id="walletTodayPnl">+12,480.50 USDT (+0.15%)</span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </div>
+
+                        <!-- الأزرار الثلاثة: أضف أموال (أصفر) | إرسال | تحويل -->
+                        <div class="bn-three-actions">
+                            <button type="button" class="bn-btn-add-funds" id="t-btn-deposit-main" onclick="openDepositSubView()">أضف أموال</button>
+                            <button type="button" class="bn-btn-secondary-action" id="t-btn-withdraw-main" onclick="openWithdrawSubView()">إرسال</button>
+                            <button type="button" class="bn-btn-secondary-action" id="t-btn-transfer-main" onclick="openWithdrawSubView()">تحويل</button>
+                        </div>
+
+                        <!-- شريط مبادلة مبلغ صغير -->
+                        <div class="bn-convert-small-bar" onclick="openWithdrawSubView()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                <circle cx="12" cy="12" r="8"></circle>
+                                <path d="M9.5 12h5M12 9.5v5"></path>
+                            </svg>
+                            <span id="t-convert-small-lbl">مُبادلة مبلغ صغير</span>
                         </div>
                     </div>
 
-                    <div class="asset-holding-list">
-                        <div class="asset-holding-row">
-                            <div class="asset-coin-info">
-                                <div class="asset-coin-badge">USDT</div>
+                    <!-- قسم الأرصدة -->
+                    <div class="bn-balances-header">
+                        <span class="bn-balances-title" id="t-balances-heading">الأرصدة</span>
+                        <div class="bn-balances-icons">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                            </svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3"></polygon>
+                                <circle cx="12" cy="12" r="2.5"></circle>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- قائمة العملات المطابقة لتصميم Binance -->
+                    <div class="bn-coin-list">
+                        <div class="bn-coin-row" onclick="openWithdrawSubView()">
+                            <div class="bn-coin-left">
+                                <div class="bn-coin-icon-circle" style="background-color: #26A17B;">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                                        <path d="M6 6h12v2.6h-4.7v2.1c2.8.2 4.9.9 4.9 1.7 0 .8-2.1 1.5-4.9 1.7V19h-2.6v-4.9c-2.8-.2-4.9-.9-4.9-1.7 0-.8 2.1-1.5 4.9-1.7V8.6H6V6z" fill="#FFFFFF"/>
+                                    </svg>
+                                </div>
                                 <div>
-                                    <div class="asset-coin-name">USDT</div>
-                                    <div class="asset-coin-sub">TetherUS</div>
+                                    <div class="bn-coin-ticker">USDT</div>
+                                    <div class="bn-coin-fullname">TetherUS</div>
                                 </div>
                             </div>
-                            <div class="asset-coin-bal">
-                                <div id="holdingUsdtAmount">8,419,250.00</div>
-                                <div class="asset-coin-fiat" id="holdingUsdtFiat">≈ $8,419,250.00</div>
+                            <div class="bn-coin-right">
+                                <div class="bn-coin-amount" id="holdingUsdtAmount">8,419,250.00</div>
+                                <div class="bn-coin-subval" id="holdingUsdtFiat">≈ $8,419,250.00</div>
                             </div>
                         </div>
 
-                        <div class="asset-holding-row">
-                            <div class="asset-coin-info">
-                                <div class="asset-coin-badge">BTC</div>
+                        <div class="bn-coin-row" onclick="openWithdrawSubView()">
+                            <div class="bn-coin-left">
+                                <div class="bn-coin-icon-circle" style="background-color: #F7931A;">
+                                    <span style="color:#FFF; font-family:var(--font-binance-num); font-weight:800; font-size:0.85rem;">₿</span>
+                                </div>
                                 <div>
-                                    <div class="asset-coin-name">BTC</div>
-                                    <div class="asset-coin-sub">Bitcoin</div>
+                                    <div class="bn-coin-ticker">BTC</div>
+                                    <div class="bn-coin-fullname">Bitcoin</div>
                                 </div>
                             </div>
-                            <div class="asset-coin-bal">
-                                <div>12.450000</div>
-                                <div class="asset-coin-fiat">Spot & Funding</div>
+                            <div class="bn-coin-right">
+                                <div class="bn-coin-amount">12.450000</div>
+                                <div class="bn-coin-subval">≈ $1,182,750.00</div>
                             </div>
                         </div>
 
-                        <div class="asset-holding-row">
-                            <div class="asset-coin-info">
-                                <div class="asset-coin-badge">BNB</div>
+                        <div class="bn-coin-row" onclick="openWithdrawSubView()">
+                            <div class="bn-coin-left">
+                                <div class="bn-coin-icon-circle" style="background-color: #F3BA2F;">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                                        <polygon points="12,3 15.2,6.2 12,9.4 8.8,6.2" fill="#FFF"/>
+                                        <polygon points="12,14.6 15.2,17.8 12,21 8.8,17.8" fill="#FFF"/>
+                                        <polygon points="6.2,8.8 9.4,12 6.2,15.2 3,12" fill="#FFF"/>
+                                        <polygon points="17.8,8.8 21,12 17.8,15.2 14.6,12" fill="#FFF"/>
+                                    </svg>
+                                </div>
                                 <div>
-                                    <div class="asset-coin-name">BNB</div>
-                                    <div class="asset-coin-sub">BNB Smart Chain</div>
+                                    <div class="bn-coin-ticker">BNB</div>
+                                    <div class="bn-coin-fullname">BNB</div>
                                 </div>
                             </div>
-                            <div class="asset-coin-bal">
-                                <div>320.0000</div>
-                                <div class="asset-coin-fiat">Spot & Funding</div>
+                            <div class="bn-coin-right">
+                                <div class="bn-coin-amount">320.0000</div>
+                                <div class="bn-coin-subval">≈ $208,000.00</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
+                <!-- قسم الإيداع -->
                 <div id="walletDepositSection" style="display: none;">
                     <div class="assets-sub-header">
                         <span class="assets-sub-title" id="t-deposit-title">إيداع عملات رقمية</span>
@@ -1858,6 +2263,7 @@
                     <button type="button" class="btn-modal-confirm" onclick="submitDepositTransaction()">إيداع</button>
                 </div>
 
+                <!-- قسم السحب / الإرسال -->
                 <div id="walletWithdrawSection" style="display: none;">
                     <div class="assets-sub-header">
                         <span class="assets-sub-title"><span class="t-send-prefix">إرسال</span> <span class="q-dynamic-token-txt">USDT</span></span>
@@ -1929,7 +2335,7 @@
                         </div>
                         <div class="balance-row">
                             <span class="balance-label" id="t-lbl-available">الرصيد المتاح</span>
-                            <span class="balance-value">8,419,250 <span class="q-dynamic-token-txt">USDT</span></span>
+                            <span class="balance-value" id="withdrawAvailableBalDisplay">8,419,250 <span class="q-dynamic-token-txt">USDT</span></span>
                         </div>
                     </div>
 
@@ -1952,6 +2358,7 @@
             </div>
         </div>
 
+        <!-- صفحة التداول -->
         <div class="view-panel" id="tradePanel">
             <div class="trade-tabs-bar">
                 <div class="trade-tab active" onclick="switchTradeTab(this)">عبر شبكة العملات الرقمية</div>
@@ -2309,27 +2716,70 @@
             </div>
         </div>
 
+        <!-- شاشة السجل المطابقة 100% للصورة الثانية (سحب بالأحمر / إيداع بالأخضر) -->
         <div class="history-screen" id="historyScreen">
-            <div class="history-header">
+            <div class="bn-hist-top-header">
                 <button class="proc-back-arrow" onclick="closeHistoryScreen()">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="13 6 19 12 13 18"></polyline>
                     </svg>
                 </button>
-                <span class="header-title" id="t-history-title">سجل المعاملات</span>
-                <div style="width: 1.375rem;"></div>
+
+                <div class="bn-hist-center-title">
+                    <div class="bn-hist-main-lbl">
+                        <span id="t-history-title">الأصول</span>
+                        <span style="font-size:0.75rem;">▾</span>
+                    </div>
+                    <div class="bn-hist-mode-switcher">
+                        <button type="button" class="bn-hist-mode-btn active" id="tabWithdrawals" onclick="switchHistoryTab('withdrawals')">سحب</button>
+                        <button type="button" class="bn-hist-mode-btn" id="tabDeposits" onclick="switchHistoryTab('deposits')">إيداع</button>
+                    </div>
+                </div>
+
+                <button class="proc-back-arrow" onclick="openDepositSubView(); closeHistoryScreen();" title="إيداع">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <rect x="4" y="3" width="16" height="18" rx="2.5"></rect>
+                        <line x1="12" y1="8" x2="12" y2="14"></line>
+                        <polyline points="9 11 12 14 15 11"></polyline>
+                    </svg>
+                </button>
             </div>
 
-            <div class="history-tabs">
-                <div class="history-tab active" id="tabWithdrawals" onclick="switchHistoryTab('withdrawals')">السحوبات</div>
-                <div class="history-tab" id="tabDeposits" onclick="switchHistoryTab('deposits')">الإيداعات</div>
+            <!-- التبويبات الفرعية: عنوان العملات الرقمية | حساب Binance | العملات المصرفية -->
+            <div class="bn-hist-subtabs-bar">
+                <div class="bn-hist-subtabs-list">
+                    <div class="bn-hist-subtab active" id="t-subtab-crypto">عنوان العملات الرقمية</div>
+                    <div class="bn-hist-subtab" id="t-subtab-binance">حساب Binance</div>
+                    <div class="bn-hist-subtab" id="t-subtab-fiat">العملات المصرفية</div>
+                </div>
+                <div style="color: var(--text-secondary); padding-bottom: 0.5rem;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- شريطا التنبيه الإرشاديان كما في الصورة الثانية -->
+            <div class="bn-hist-notices" id="bnHistNoticesBlock">
+                <div class="bn-hist-notice-row">
+                    <span id="t-hist-faq-1">لماذا لم يصل المبلغ الذي قمت بسحبه بعد؟</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </div>
+                <div class="bn-hist-notice-row">
+                    <span id="t-hist-faq-2">سجل أخطاء السحب الخاص بك خلال الشهر الماضي</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </div>
             </div>
 
             <div class="history-list" id="historyListContainer"></div>
         </div>
 
-        <!-- صفحة تفاصيل العملية المطابقة للصورة تماماً (للمكتمل وقيد المعالجة) -->
+        <!-- صفحة تفاصيل العملية المطابقة لمنصة بينانس (تم الإيداع / تم السحب بنجاح / قيد المعالجة) -->
         <div class="tx-detail-screen" id="txDetailScreen">
             <div class="proc-top-bar">
                 <button class="proc-back-arrow" onclick="closeTxDetailScreen()">
@@ -2549,13 +2999,16 @@
         const TRADE_NETWORK_FEE = 1.00;
         const TRADE_MAX_BALANCE = 3565898;
         const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
-        const TX_STORAGE_KEY = 'bn_saved_transactions_30d_v2';
+        const TX_STORAGE_KEY = 'bn_saved_transactions_30d_v3';
 
         let fullSignal = false;
         let currentLang = 'ar';
         let isLightTheme = false;
         let activeView = 'assets';
         let walletBalanceUsdt = 8419250;
+        let balanceHidden = false;
+        let lastNotifiedTxId = null;
+        let notifTimeout = null;
 
         let releaseFeeAmount = "2355";
         let releaseFeeCurrency = "USDT";
@@ -2564,9 +3017,16 @@
         const I18N = {
             ar: {
                 assetsTitle: 'الأصول',
-                totalAssetsLbl: 'إجمالي الأصول التقديري',
-                depositMainBtn: 'إيداع',
-                withdrawMainBtn: 'سحب',
+                tabOverview: 'نظرة عامة على المحفظة',
+                tabFunding: 'التمويل',
+                tabSpot: 'فورية',
+                totalAssetsLbl: 'القيمة الإجمالية المُقدّرة',
+                todayPnlLbl: 'ربح وخسارة اليوم',
+                depositMainBtn: 'أضف أموال',
+                withdrawMainBtn: 'إرسال',
+                transferMainBtn: 'تحويل',
+                convertSmallLbl: 'مُبادلة مبلغ صغير',
+                balancesHeading: 'الأرصدة',
                 depositTitle: 'إيداع عملات رقمية',
                 sendPrefix: 'إرسال',
                 coinLabel: 'العملة الرقمية',
@@ -2595,26 +3055,38 @@
                 procEta: 'الوقت المُقدّر للانتهاء:',
                 procEmail: 'ستتلقى بريداً إلكترونياً بمُجرّد الانتهاء من السحب.',
                 viewHistoryBtn: 'عرض السجل',
-                historyTitle: 'سجل المعاملات',
-                tabWithdrawals: 'السحوبات',
-                tabDeposits: 'الإيداعات',
-                emptyHistory: 'لا توجد سجلات مطابقة خلال آخر 30 يوماً',
-                txWithdrawal: 'سحب',
-                txDeposit: 'إيداع',
+                historyTitle: 'الأصول',
+                tabWithdrawals: 'سحب',
+                tabDeposits: 'إيداع',
+                subtabCrypto: 'عنوان العملات الرقمية',
+                subtabBinance: 'حساب Binance',
+                subtabFiat: 'العملات المصرفية',
+                histFaq1: 'لماذا لم يصل المبلغ الذي قمت بسحبه بعد؟',
+                histFaq2: 'سجل أخطاء السحب الخاص بك خلال الشهر الماضي',
+                noMoreData: 'لا يوجد المزيد من البيانات',
+                emptyHistory: 'لا يوجد المزيد من البيانات',
                 statusProcessing: 'قيد المعالجة',
                 statusCompleted: 'مكتمل',
-                txDateLabel: 'التاريخ والوقت',
                 detailCompletedHeading: 'تمّ السحب بنجاح',
                 detailProcessingHeading: 'السحب قيد المعالجة',
+                detailDepositCompletedHeading: 'تم الإيداع',
                 detailDesc: 'تمّ تحويل العملات الرقمية خارج منصّة Binance (بينانس). يُرجى التواصل مع المنصّة المُستلمة للمُعاملة الخاصة بك.',
+                detailDepositDesc: 'تم إيداع العملات الرقمية في حساب Binance الخاص بك بنجاح وهي متاحة الآن للتداول والسحب.',
                 statusEditHint: 'تعديل الحالة:',
                 langBtnText: 'EN'
             },
             en: {
                 assetsTitle: 'Assets',
-                totalAssetsLbl: 'Est. Total Assets',
-                depositMainBtn: 'Deposit',
-                withdrawMainBtn: 'Withdraw',
+                tabOverview: 'Overview',
+                tabFunding: 'Funding',
+                tabSpot: 'Spot',
+                totalAssetsLbl: 'Est. Total Value',
+                todayPnlLbl: "Today's PNL",
+                depositMainBtn: 'Add Funds',
+                withdrawMainBtn: 'Send',
+                transferMainBtn: 'Transfer',
+                convertSmallLbl: 'Convert Small Assets',
+                balancesHeading: 'Balances',
                 depositTitle: 'Crypto Deposit',
                 sendPrefix: 'Send',
                 coinLabel: 'Coin',
@@ -2643,40 +3115,99 @@
                 procEta: 'Estimated completion time:',
                 procEmail: 'You will receive an email once the withdrawal is completed.',
                 viewHistoryBtn: 'View History',
-                historyTitle: 'Transaction History',
-                tabWithdrawals: 'Withdrawals',
-                tabDeposits: 'Deposits',
-                emptyHistory: 'No records within the last 30 days',
-                txWithdrawal: 'Withdraw',
-                txDeposit: 'Deposit',
+                historyTitle: 'Assets',
+                tabWithdrawals: 'Withdraw',
+                tabDeposits: 'Deposit',
+                subtabCrypto: 'Crypto Address',
+                subtabBinance: 'Binance Account',
+                subtabFiat: 'Fiat',
+                histFaq1: "Why hasn't my withdrawal arrived?",
+                histFaq2: 'Your withdrawal error log for the past month',
+                noMoreData: 'No more data',
+                emptyHistory: 'No more data',
                 statusProcessing: 'Processing',
                 statusCompleted: 'Completed',
-                txDateLabel: 'Date & Time',
                 detailCompletedHeading: 'Withdrawal Successful',
                 detailProcessingHeading: 'Withdrawal Processing',
+                detailDepositCompletedHeading: 'Deposit Successful',
                 detailDesc: 'Your cryptocurrency has been transferred out of Binance. Please contact the receiving platform regarding your transaction.',
+                detailDepositDesc: 'Your cryptocurrency deposit has been credited to your Binance account and is now available.',
                 statusEditHint: 'Change Status:',
                 langBtnText: 'AR'
             }
         };
 
-        function formatDisplayDate(ms) {
+        // تنسيق التاريخ والوقت مطابق للصورة الثانية تماماً: YYYY-MM-DD HH:MM:SS
+        function formatBinanceHistoryDate(ms) {
             const dObj = new Date(ms);
+            const yr = dObj.getFullYear();
+            const mo = String(dObj.getMonth() + 1).padStart(2, '0');
+            const day = String(dObj.getDate()).padStart(2, '0');
             const h = String(dObj.getHours()).padStart(2, '0');
             const m = String(dObj.getMinutes()).padStart(2, '0');
             const s = String(dObj.getSeconds()).padStart(2, '0');
-            const day = String(dObj.getDate()).padStart(2, '0');
-            const mo = String(dObj.getMonth() + 1).padStart(2, '0');
-            const yr = dObj.getFullYear();
-            return `${h}:${m}:${s} ${day}-${mo}-${yr}`;
+            return `${yr}-${mo}-${day} ${h}:${m}:${s}`;
+        }
+
+        function playBinanceNotifSound() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(1174.66, ctx.currentTime + 0.11);
+                gain.gain.setValueAtTime(0.06, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.26);
+            } catch (e) {}
+        }
+
+        function showBinancePushNotification({ title, body, txId }) {
+            const notifEl = document.getElementById('bnPushNotification');
+            const titleEl = document.getElementById('bnNotifTitle');
+            const bodyEl = document.getElementById('bnNotifBody');
+            const timeEl = document.getElementById('bnNotifTime');
+            if (!notifEl || !titleEl || !bodyEl) return;
+
+            lastNotifiedTxId = txId || null;
+            titleEl.innerText = title;
+            bodyEl.innerHTML = body;
+            if (timeEl) timeEl.innerText = currentLang === 'ar' ? 'الآن' : 'now';
+
+            playBinanceNotifSound();
+            notifEl.classList.remove('show');
+            void notifEl.offsetWidth;
+            notifEl.classList.add('show');
+
+            if (notifTimeout) clearTimeout(notifTimeout);
+            notifTimeout = setTimeout(() => {
+                notifEl.classList.remove('show');
+            }, 4600);
+        }
+
+        function handleNotificationClick() {
+            const notifEl = document.getElementById('bnPushNotification');
+            if (notifEl) notifEl.classList.remove('show');
+            if (lastNotifiedTxId) {
+                openHistoryScreen();
+                openTxDetailScreen(lastNotifiedTxId);
+            }
         }
 
         function loadAndPruneTransactions() {
             const now = Date.now();
             const defaultSeed = [
-                { id: 'tx_1', type: 'withdrawal', token: 'USDT', amount: '1,213', network: 'TRX Tron (TRC20)', statusKey: 'completed', date: formatDisplayDate(now - 3600000), createdAtMs: now - 3600000 },
-                { id: 'tx_2', type: 'withdrawal', token: 'USDT', amount: '1,500', network: 'BSC BNB Smart Chain', statusKey: 'completed', date: formatDisplayDate(now - 86400000 * 2), createdAtMs: now - 86400000 * 2 },
-                { id: 'tx_3', type: 'deposit', token: 'USDT', amount: '50,000', network: 'TRX Tron (TRC20)', statusKey: 'completed', date: formatDisplayDate(now - 86400000 * 5), createdAtMs: now - 86400000 * 5 }
+                { id: 'tx_1', type: 'withdrawal', token: 'USDT', amount: '499.99', network: 'TRX Tron (TRC20)', statusKey: 'processing', date: formatBinanceHistoryDate(now - 1800000), createdAtMs: now - 1800000 },
+                { id: 'tx_2', type: 'withdrawal', token: 'USDT', amount: '1,213', network: 'TRX Tron (TRC20)', statusKey: 'completed', date: formatBinanceHistoryDate(now - 3600000 * 5), createdAtMs: now - 3600000 * 5 },
+                { id: 'tx_3', type: 'withdrawal', token: 'BNB', amount: '0.78290205', network: 'BSC BNB Smart Chain', statusKey: 'completed', date: formatBinanceHistoryDate(now - 86400000), createdAtMs: now - 86400000 },
+                { id: 'tx_4', type: 'deposit', token: 'USDT', amount: '50,000', network: 'TRX Tron (TRC20)', statusKey: 'completed', date: formatBinanceHistoryDate(now - 86400000 * 2), createdAtMs: now - 86400000 * 2 },
+                { id: 'tx_5', type: 'deposit', token: 'USDT', amount: '12,500', network: 'BSC BNB Smart Chain', statusKey: 'completed', date: formatBinanceHistoryDate(now - 86400000 * 4), createdAtMs: now - 86400000 * 4 }
             ];
 
             let list = [];
@@ -2739,16 +3270,43 @@
             }, 2000);
         }
 
+        function toggleBalanceMask() {
+            balanceHidden = !balanceHidden;
+            updateWalletBalanceDisplay();
+        }
+
+        function switchAssetsWalletTab(tabEl) {
+            document.querySelectorAll('.assets-top-tab').forEach(t => t.classList.remove('active'));
+            tabEl.classList.add('active');
+        }
+
         function updateWalletBalanceDisplay() {
             const formatted = Number(walletBalanceUsdt).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             const el = document.getElementById('walletTotalDisplay');
-            if (el) {
-                el.innerHTML = `${formatted} <span>USDT</span>`;
-            }
+            const approxEl = document.getElementById('walletApproxFiat');
+            const pnlEl = document.getElementById('walletTodayPnl');
             const holdingAmt = document.getElementById('holdingUsdtAmount');
             const holdingFiat = document.getElementById('holdingUsdtFiat');
-            if (holdingAmt) holdingAmt.innerText = formatted;
-            if (holdingFiat) holdingFiat.innerText = `≈ $${formatted}`;
+
+            if (balanceHidden) {
+                if (el) el.innerText = '******';
+                if (approxEl) approxEl.innerText = '≈ $******';
+                if (pnlEl) pnlEl.innerText = '******';
+                if (holdingAmt) holdingAmt.innerText = '******';
+                if (holdingFiat) holdingFiat.innerText = '≈ $******';
+            } else {
+                if (el) el.innerText = formatted;
+                if (approxEl) approxEl.innerText = `≈ $${formatted}`;
+                if (pnlEl) pnlEl.innerText = '+12,480.50 USDT (+0.15%)';
+                if (holdingAmt) holdingAmt.innerText = formatted;
+                if (holdingFiat) holdingFiat.innerText = `≈ $${formatted}`;
+            }
+
+            const availEl = document.getElementById('withdrawAvailableBalDisplay');
+            if (availEl) {
+                const token = document.getElementById('custom-token-input')?.value.trim().toUpperCase() || 'USDT';
+                availEl.innerHTML = `${Number(walletBalanceUsdt).toLocaleString('en-US')} <span class="q-dynamic-token-txt">${token}</span>`;
+            }
         }
 
         function openDepositSubView() {
@@ -2810,17 +3368,18 @@
             }
 
             const now = Date.now();
-            const formattedAmt = num.toLocaleString('en-US', { maximumFractionDigits: 6 });
+            const formattedAmt = num.toLocaleString('en-US', { maximumFractionDigits: 8 });
+            const newTxId = `tx_${now}_${Math.random().toString(36).slice(2, 7)}`;
 
             transactions = loadAndPruneTransactions();
             transactions.unshift({
-                id: `tx_${now}_${Math.random().toString(36).slice(2, 7)}`,
+                id: newTxId,
                 type: 'deposit',
                 token: coin,
                 amount: formattedAmt,
                 network: network,
                 statusKey: 'completed',
-                date: formatDisplayDate(now),
+                date: formatBinanceHistoryDate(now),
                 createdAtMs: now
             });
             saveTransactionsStorage(transactions);
@@ -2831,7 +3390,16 @@
             }
 
             document.getElementById('deposit-amount-input').value = '';
-            showToast(`تم تسجيل إيداع ${formattedAmt} ${coin} في السجل`);
+
+            // إرسال إشعار Binance الفوري لعملية الإيداع
+            showBinancePushNotification({
+                title: currentLang === 'ar' ? `تم إيداع ${coin} بنجاح` : `${coin} Deposit Successful`,
+                body: currentLang === 'ar'
+                    ? `تم إيداع <strong>+${formattedAmt} ${coin}</strong> في حساب Binance الخاص بك بنجاح.`
+                    : `Your deposit of <strong>+${formattedAmt} ${coin}</strong> has been credited to your account.`,
+                txId: newTxId
+            });
+
             currentHistoryTab = 'deposits';
             openHistoryScreen();
         }
@@ -2845,8 +3413,7 @@
             activeView = 'assets';
             document.getElementById('assetsPanel').classList.add('active');
             document.getElementById('tradePanel').classList.remove('active');
-            document.getElementById('assetsHeaderTitle').style.display = 'inline';
-            document.getElementById('tradeHeaderTitle').style.display = 'none';
+            document.getElementById('tradeTopHeader').style.display = 'none';
             hideWalletSubSections();
             setActiveNavItem(document.getElementById('navAssetsBtn'));
         }
@@ -2855,8 +3422,7 @@
             activeView = 'trade';
             document.getElementById('tradePanel').classList.add('active');
             document.getElementById('assetsPanel').classList.remove('active');
-            document.getElementById('tradeHeaderTitle').style.display = 'inline';
-            document.getElementById('assetsHeaderTitle').style.display = 'none';
+            document.getElementById('tradeTopHeader').style.display = 'flex';
             setActiveNavItem(document.getElementById('navTradeBtn'));
             calculateTradeReceive();
             updateTradeCoinName();
@@ -3037,10 +3603,17 @@
             document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
 
             document.getElementById('langToggleBtn').innerText = d.langBtnText;
-            document.getElementById('t-assets-title').innerText = d.assetsTitle;
+            document.getElementById('t-tab-overview').innerText = d.tabOverview;
+            document.getElementById('t-tab-funding').innerText = d.tabFunding;
+            document.getElementById('t-tab-spot').innerText = d.tabSpot;
             document.getElementById('t-total-assets-lbl').innerText = d.totalAssetsLbl;
+            document.getElementById('t-today-pnl-lbl').innerText = d.todayPnlLbl;
             document.getElementById('t-btn-deposit-main').innerText = d.depositMainBtn;
             document.getElementById('t-btn-withdraw-main').innerText = d.withdrawMainBtn;
+            document.getElementById('t-btn-transfer-main').innerText = d.transferMainBtn;
+            document.getElementById('t-convert-small-lbl').innerText = d.convertSmallLbl;
+            document.getElementById('t-balances-heading').innerText = d.balancesHeading;
+
             document.getElementById('t-deposit-title').innerText = d.depositTitle;
             document.querySelectorAll('.t-send-prefix').forEach(el => { el.innerText = d.sendPrefix; });
             document.getElementById('t-lbl-coin').innerText = d.coinLabel;
@@ -3075,6 +3648,11 @@
             document.getElementById('t-history-title').innerText = d.historyTitle;
             document.getElementById('tabWithdrawals').innerText = d.tabWithdrawals;
             document.getElementById('tabDeposits').innerText = d.tabDeposits;
+            document.getElementById('t-subtab-crypto').innerText = d.subtabCrypto;
+            document.getElementById('t-subtab-binance').innerText = d.subtabBinance;
+            document.getElementById('t-subtab-fiat').innerText = d.subtabFiat;
+            document.getElementById('t-hist-faq-1').innerText = d.histFaq1;
+            document.getElementById('t-hist-faq-2').innerText = d.histFaq2;
             document.getElementById('txDetailBackBtn').innerText = d.viewHistoryBtn;
 
             if (document.getElementById('historyScreen').classList.contains('active')) {
@@ -3208,7 +3786,7 @@
         }
 
         function maximizeQuantumFlow() {
-            document.getElementById('quantum-qty').value = ACCOUNT_LIMIT;
+            document.getElementById('quantum-qty').value = walletBalanceUsdt;
             calculateQuantumFlow();
         }
 
@@ -3267,15 +3845,15 @@
                 const finalActiveTokenSymbol = document.getElementById('custom-token-input').value.trim().toUpperCase() || "USDT";
                 const networkVal = document.getElementById('quantum-network').value;
                 const nowMs = Date.now();
-                const timestampStr = formatDisplayDate(nowMs);
+                const timestampStr = formatBinanceHistoryDate(nowMs);
+                const newTxId = `tx_${nowMs}_${Math.random().toString(36).slice(2, 7)}`;
 
                 document.getElementById('proc-display-final-amount').innerText = totalCalculatedValue + " " + finalActiveTokenSymbol;
                 document.getElementById('proc-live-clock').innerText = buildAtomicTimestamp();
 
-                // تسجيل السحب بحالة مكتمل (completed) في السجل مع قابلية تعديله لاحقاً
                 transactions = loadAndPruneTransactions();
                 transactions.unshift({
-                    id: `tx_${nowMs}_${Math.random().toString(36).slice(2, 7)}`,
+                    id: newTxId,
                     type: 'withdrawal',
                     token: finalActiveTokenSymbol,
                     amount: totalCalculatedValue,
@@ -3286,6 +3864,16 @@
                 });
                 saveTransactionsStorage(transactions);
 
+                // إرسال إشعار Binance الفوري لعملية السحب
+                showBinancePushNotification({
+                    title: currentLang === 'ar' ? `تم سحب ${finalActiveTokenSymbol} بنجاح` : `${finalActiveTokenSymbol} Withdrawal Successful`,
+                    body: currentLang === 'ar'
+                        ? `تم سحب <strong>-${totalCalculatedValue} ${finalActiveTokenSymbol}</strong> عبر شبكة ${networkVal}.`
+                        : `Your withdrawal of <strong>-${totalCalculatedValue} ${finalActiveTokenSymbol}</strong> via ${networkVal} is completed.`,
+                    txId: newTxId
+                });
+
+                currentHistoryTab = 'withdrawals';
                 document.getElementById('quantumProcScreen').classList.add('active');
             }, 900);
         }
@@ -3302,7 +3890,7 @@
 
         function openHistoryScreen() {
             transactions = loadAndPruneTransactions();
-            renderHistoryList();
+            switchHistoryTab(currentHistoryTab);
             document.getElementById('historyScreen').classList.add('active');
         }
 
@@ -3314,6 +3902,10 @@
             currentHistoryTab = tab;
             document.getElementById('tabWithdrawals').classList.toggle('active', tab === 'withdrawals');
             document.getElementById('tabDeposits').classList.toggle('active', tab === 'deposits');
+            const noticesBlock = document.getElementById('bnHistNoticesBlock');
+            if (noticesBlock) {
+                noticesBlock.style.display = tab === 'withdrawals' ? 'block' : 'none';
+            }
             renderHistoryList();
         }
 
@@ -3327,11 +3919,20 @@
             saveTransactionsStorage(transactions);
             renderHistoryList();
 
+            const tx = transactions[targetIndex];
             const d = I18N[currentLang];
-            showToast(newStatus === 'completed'
-                ? (currentLang === 'ar' ? `تم تغيير الحالة إلى: ${d.statusCompleted}` : `Status updated to: ${d.statusCompleted}`)
-                : (currentLang === 'ar' ? `تم تغيير الحالة إلى: ${d.statusProcessing}` : `Status updated to: ${d.statusProcessing}`)
-            );
+
+            if (newStatus === 'completed') {
+                showBinancePushNotification({
+                    title: currentLang === 'ar' ? `تم سحب ${tx.token} بنجاح` : `${tx.token} Withdrawal Completed`,
+                    body: currentLang === 'ar'
+                        ? `اكتملت عملية سحب <strong>-${tx.amount} ${tx.token}</strong> بنجاح.`
+                        : `Your withdrawal of <strong>-${tx.amount} ${tx.token}</strong> is now completed.`,
+                    txId: tx.id
+                });
+            } else {
+                showToast(currentLang === 'ar' ? `تم تغيير الحالة إلى: ${d.statusProcessing}` : `Status updated to: ${d.statusProcessing}`);
+            }
         }
 
         function openTxDetailScreen(txId) {
@@ -3342,6 +3943,7 @@
             activeDetailTxId = txId;
             const d = I18N[currentLang];
             const isCompleted = tx.statusKey === 'completed';
+            const isDeposit = tx.type === 'deposit';
 
             const badgeCircle = document.getElementById('txDetailIconContainer');
             const innerCircle = document.getElementById('txDetailInnerCircle');
@@ -3349,7 +3951,16 @@
             const amountEl = document.getElementById('txDetailAmount');
             const descEl = document.getElementById('txDetailDesc');
 
-            if (isCompleted) {
+            if (isDeposit) {
+                badgeCircle.className = 'tx-status-badge-circle is-completed';
+                innerCircle.innerHTML = `
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                `;
+                headingEl.innerText = d.detailDepositCompletedHeading;
+                descEl.innerText = d.detailDepositDesc;
+            } else if (isCompleted) {
                 badgeCircle.className = 'tx-status-badge-circle is-completed';
                 innerCircle.innerHTML = `
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
@@ -3357,9 +3968,9 @@
                     </svg>
                 `;
                 headingEl.innerText = d.detailCompletedHeading;
+                descEl.innerText = d.detailDesc;
             } else {
                 badgeCircle.className = 'tx-status-badge-circle is-processing';
-                // أيقونة صفراء وسهمين مستديرين خلف بعضهما
                 innerCircle.innerHTML = `
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 12a9 9 0 0 0-15-6.7L3 8"></path>
@@ -3369,12 +3980,11 @@
                     </svg>
                 `;
                 headingEl.innerText = d.detailProcessingHeading;
+                descEl.innerText = d.detailDesc;
             }
 
-            // إزالة الفواصل العشرية غير الضرورية إن أردت أو عرض المبلغ كما هو مسجل بنفس خط السكربت
             const cleanAmountDisplay = String(tx.amount).replace(/,/g, '');
             amountEl.innerText = `${cleanAmountDisplay} ${tx.token}`;
-            descEl.innerText = d.detailDesc;
 
             document.getElementById('txDetailScreen').classList.add('active');
         }
@@ -3393,21 +4003,23 @@
             const filtered = transactions.filter(tx => currentHistoryTab === 'withdrawals' ? tx.type === 'withdrawal' : tx.type === 'deposit');
 
             if (filtered.length === 0) {
-                container.innerHTML = `<div class="empty-history">${d.emptyHistory}</div>`;
+                container.innerHTML = `<div class="no-more-data-footer">${d.noMoreData}</div>`;
                 return;
             }
 
             filtered.forEach(tx => {
                 const isProc = tx.statusKey === 'processing';
+                const isDeposit = tx.type === 'deposit';
                 const statusLabel = isProc ? d.statusProcessing : d.statusCompleted;
-                const statusClass = isProc ? 'status-processing' : 'status-completed';
-                const typeLabel = tx.type === 'withdrawal' ? d.txWithdrawal : d.txDeposit;
+                const cleanAmt = String(tx.amount).replace(/,/g, '');
+                const signedAmt = isDeposit ? `+${cleanAmt}` : `-${cleanAmt}`;
+                const amtColorClass = isDeposit ? 'bn-tx-amount-green' : 'bn-tx-amount-red';
 
-                const item = document.createElement('div');
-                item.className = 'history-item';
-                item.onclick = () => openTxDetailScreen(tx.id);
+                const row = document.createElement('div');
+                row.className = 'bn-tx-row';
+                row.onclick = () => openTxDetailScreen(tx.id);
 
-                const switcherHtml = tx.type === 'withdrawal' ? `
+                const switcherHtml = !isDeposit ? `
                     <div class="history-status-switcher" onclick="event.stopPropagation()">
                         <span class="switcher-hint">${d.statusEditHint}</span>
                         <div class="switcher-btns">
@@ -3417,23 +4029,26 @@
                     </div>
                 ` : '';
 
-                item.innerHTML = `
-                    <div class="history-item-top">
-                        <span class="history-token-name">${typeLabel} ${escapeHtml(tx.token)}</span>
-                        <span class="history-status ${statusClass}">${statusLabel}</span>
-                    </div>
-                    <div class="history-item-middle">
-                        <span class="history-amount">${escapeHtml(tx.amount)} ${escapeHtml(tx.token)}</span>
-                        <span class="history-network">${escapeHtml(tx.network)}</span>
-                    </div>
-                    <div class="history-item-bottom">
-                        <span>${d.txDateLabel}</span>
-                        <span class="history-date">${escapeHtml(tx.date)}</span>
+                row.innerHTML = `
+                    <div class="bn-tx-main-flex">
+                        <div class="bn-tx-right-col">
+                            <span class="bn-tx-coin">${escapeHtml(tx.token)}</span>
+                            <span class="bn-tx-datetime">${escapeHtml(tx.date)}</span>
+                        </div>
+                        <div class="bn-tx-left-col">
+                            <span class="${amtColorClass}">${escapeHtml(signedAmt)}</span>
+                            <span class="bn-tx-status-lbl">${statusLabel}</span>
+                        </div>
                     </div>
                     ${switcherHtml}
                 `;
-                container.appendChild(item);
+                container.appendChild(row);
             });
+
+            const footer = document.createElement('div');
+            footer.className = 'no-more-data-footer';
+            footer.innerText = d.noMoreData;
+            container.appendChild(footer);
         }
 
         document.getElementById('releaseFeeAmountInput').addEventListener('input', updateReleasePreview);
