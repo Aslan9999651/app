@@ -149,8 +149,7 @@
                 display: flex;
             }
             .processing-screen,
-            .tx-detail-screen,
-            .sar-receipt-screen {
+            .tx-detail-screen {
                 top: 40px !important;
                 padding-top: 0 !important;
             }
@@ -347,9 +346,6 @@
             grid-template-columns: 1fr 1fr;
             gap: 0.7rem;
         }
-        .wallet-action-sar-row {
-            margin-top: 0.65rem;
-        }
         button.btn-wallet-deposit {
             background-color: #FCD535;
             color: #1E2329;
@@ -377,26 +373,6 @@
             align-items: center;
             justify-content: center;
             gap: 0.4rem;
-        }
-        button.btn-wallet-sar {
-            width: 100%;
-            background-color: rgba(252, 213, 53, 0.13);
-            color: var(--brand-yellow);
-            border: 1px solid rgba(252, 213, 53, 0.45);
-            border-radius: 0.65rem;
-            padding: 0.65rem 1rem;
-            font-size: 0.86rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-            transition: background-color 0.15s ease, transform 0.1s ease;
-        }
-        button.btn-wallet-sar:active {
-            transform: scale(0.99);
-            background-color: rgba(252, 213, 53, 0.22);
         }
 
         .asset-holding-list {
@@ -759,6 +735,7 @@
             cursor: not-allowed;
         }
 
+        /* إصلاح تموضع الشريط السفلي ليكون تحت الخط الفاصل مباشرة في مكانه الصحيح */
         .main-bottom-nav {
             width: 100%;
             min-height: 3.45rem;
@@ -1324,6 +1301,7 @@
             direction: ltr;
         }
 
+        /* شريط التحكم السريع بتبديل حالة العملية في السجل */
         .history-status-switcher {
             display: flex;
             align-items: center;
@@ -1362,6 +1340,7 @@
             border-color: var(--yellow-status);
         }
 
+        /* صفحة تفاصيل المعاملة المطابقة للصورة تماماً */
         .tx-detail-screen {
             position: absolute;
             top: 0;
@@ -1463,272 +1442,6 @@
             text-align: center;
             line-height: 1.75;
             max-width: 22rem;
-        }
-
-        /* صفحة إيصال التحويل SAR المطابقة للصورة */
-        .sar-receipt-screen {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 100%;
-            padding-top: env(safe-area-inset-top, 0px);
-            background-color: #FFFFFF;
-            color: #232A5A;
-            z-index: 860;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transform: translateY(100%);
-            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-            user-select: text;
-            -webkit-user-select: text;
-        }
-        .sar-receipt-screen.active {
-            transform: translateY(0);
-        }
-
-        .sar-top-nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.45rem 0.9rem;
-            border-bottom: 1px solid #EEF0F5;
-            background-color: #FFFFFF;
-            flex-shrink: 0;
-        }
-        .sar-nav-btn {
-            background: #F4F6FA;
-            color: #232A5A;
-            border: 1px solid #E2E7F0;
-            border-radius: 0.45rem;
-            padding: 0.32rem 0.65rem;
-            font-size: 0.72rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .sar-sheet-scroll {
-            flex: 1 1 auto;
-            min-height: 0;
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-            padding: 1.1rem 1.25rem 0.85rem;
-            background-color: #FFFFFF;
-            color: #252C5E;
-            direction: ltr;
-        }
-
-        .sar-brand-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 1.25rem;
-        }
-
-        .sar-logo-lockup {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .sar-logo-text {
-            display: flex;
-            flex-direction: column;
-            line-height: 1.15;
-        }
-        .sar-logo-ar {
-            font-family: var(--font-binance-ar);
-            font-size: 0.82rem;
-            font-weight: 800;
-            color: #1A237E;
-            direction: rtl;
-        }
-        .sar-logo-en {
-            font-family: var(--font-binance-num);
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: #1A237E;
-            letter-spacing: -0.01em;
-        }
-
-        .sar-receipt-titles {
-            text-align: right;
-            line-height: 1.25;
-        }
-        .sar-title-ar {
-            font-family: var(--font-binance-ar);
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: #222B63;
-            direction: rtl;
-        }
-        .sar-title-en {
-            font-family: var(--font-binance-num);
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: #222B63;
-        }
-
-        .sar-meta-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 1.55rem;
-            gap: 0.5rem;
-        }
-        .sar-beneficiary-label {
-            font-family: var(--font-binance-ar);
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: #363E70;
-            padding-top: 0.25rem;
-            direction: rtl;
-        }
-        .sar-beneficiary-label span.en-sub {
-            font-family: var(--font-binance-num);
-            font-size: 0.7rem;
-            direction: ltr;
-        }
-        .sar-date-block {
-            text-align: right;
-            line-height: 1.45;
-        }
-        .sar-date-lbl {
-            font-family: var(--font-binance-ar);
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: #252C5E;
-            direction: rtl;
-        }
-        .sar-date-val {
-            font-family: var(--font-binance-datetime);
-            font-size: 0.74rem;
-            font-weight: 600;
-            color: #252C5E;
-            direction: ltr;
-        }
-
-        .sar-section-hdr {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.05rem;
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: #252C5E;
-        }
-
-        .sar-detail-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.15rem;
-            gap: 0.6rem;
-        }
-        .sar-row-en {
-            width: 5.2rem;
-            flex-shrink: 0;
-            font-family: var(--font-binance-num);
-            font-size: 0.76rem;
-            font-weight: 700;
-            color: #252C5E;
-            text-align: left;
-        }
-        .sar-row-mid {
-            flex: 1;
-            text-align: center;
-            font-size: 0.76rem;
-            font-weight: 600;
-            color: #252C5E;
-            line-height: 1.45;
-            word-break: break-word;
-        }
-        .sar-row-mid.is-amount {
-            font-family: var(--font-binance-num);
-            font-size: 0.8rem;
-            font-weight: 700;
-        }
-        .sar-row-ar {
-            width: 4.5rem;
-            flex-shrink: 0;
-            font-family: var(--font-binance-ar);
-            font-size: 0.76rem;
-            font-weight: 700;
-            color: #252C5E;
-            text-align: right;
-            direction: rtl;
-        }
-
-        .sar-footer-grid {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-top: 2.2rem;
-            padding-top: 0.6rem;
-        }
-        .sar-qr-side {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.35rem;
-        }
-        .sar-qr-brand {
-            font-family: var(--font-binance-num);
-            font-size: 0.64rem;
-            font-weight: 700;
-            color: #1A237E;
-        }
-        .sar-store-badges {
-            display: flex;
-            gap: 0.25rem;
-            margin-top: 0.1rem;
-        }
-        .sar-store-pill {
-            background: #111315;
-            color: #FFFFFF;
-            font-size: 0.48rem;
-            font-weight: 600;
-            padding: 0.16rem 0.34rem;
-            border-radius: 0.2rem;
-            line-height: 1.1;
-            white-space: nowrap;
-        }
-        .sar-contact-side {
-            text-align: right;
-            line-height: 1.45;
-        }
-        .sar-web-link {
-            font-family: var(--font-binance-num);
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: #1A237E;
-        }
-        .sar-hotline {
-            font-family: var(--font-binance-num);
-            font-size: 0.96rem;
-            font-weight: 800;
-            color: #1A237E;
-            letter-spacing: -0.01em;
-        }
-        .sar-social-icons {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 0.55rem;
-            margin-top: 0.3rem;
-            color: #1A237E;
-        }
-        .sar-page-num {
-            font-family: var(--font-binance-num);
-            font-size: 0.68rem;
-            color: #848E9C;
-            padding: 0.25rem 1.25rem calc(0.55rem + env(safe-area-inset-bottom, 0px));
-            background: #FFFFFF;
-            direction: ltr;
-            text-align: left;
-            flex-shrink: 0;
         }
 
         .empty-history {
@@ -2021,11 +1734,6 @@
                         <div class="wallet-action-pair">
                             <button type="button" class="btn-wallet-deposit" id="t-btn-deposit-main" onclick="openDepositSubView()">إيداع</button>
                             <button type="button" class="btn-wallet-withdraw" id="t-btn-withdraw-main" onclick="openWithdrawSubView()">سحب</button>
-                        </div>
-                        <div class="wallet-action-sar-row">
-                            <button type="button" class="btn-wallet-sar" id="t-btn-sar-withdraw" onclick="openSarWithdrawModal()">
-                                <span>سحب SAR — إيصال التحويل</span>
-                            </button>
                         </div>
                     </div>
 
@@ -2414,54 +2122,6 @@
             </svg>
         </div>
 
-        <!-- نافذة سحب SAR -->
-        <div class="modal-overlay" id="sarWithdrawModal">
-            <div class="modal-sheet">
-                <div class="modal-header">
-                    <span class="modal-title">سحب SAR — إيصال التحويل</span>
-                    <div class="modal-close" onclick="closeSarWithdrawModal()">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                            <line x1="18" y1="6" x2="6" y2="18"></line>
-                            <line x1="6" y1="6" x2="18" y2="18"></line>
-                        </svg>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">المبلغ (SAR)</label>
-                    <div class="input-box">
-                        <input type="text" inputmode="decimal" class="input-field ltr-input" id="sarAmountInput" value="50254" placeholder="أدخل المبلغ بالريال السعودي">
-                        <div class="input-actions">
-                            <span style="color: var(--brand-yellow); font-family: var(--font-binance-num); font-size: 0.8rem; font-weight: 700;">SAR</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">من (From)</label>
-                    <div class="input-box">
-                        <input type="text" class="input-field" id="sarFromInput" value="Al Rajhi Bank" placeholder="اسم المرسل أو الحساب">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">إلى (To)</label>
-                    <div class="input-box">
-                        <input type="text" class="input-field" id="sarToInput" value="حساب المستفيد" placeholder="اسم المستفيد أو الحساب">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">الغرض (Purpose)</label>
-                    <div class="input-box">
-                        <input type="text" class="input-field" id="sarPurposeInput" value="حوالات شخصية" placeholder="مثال: حوالات شخصية">
-                    </div>
-                </div>
-
-                <button type="button" class="btn-modal-confirm" onclick="generateSarReceipt()">إصدار إيصال التحويل</button>
-            </div>
-        </div>
-
         <div class="modal-overlay" id="releaseFeeModal">
             <div class="modal-sheet">
                 <div class="modal-header">
@@ -2669,6 +2329,7 @@
             <div class="history-list" id="historyListContainer"></div>
         </div>
 
+        <!-- صفحة تفاصيل العملية المطابقة للصورة تماماً (للمكتمل وقيد المعالجة) -->
         <div class="tx-detail-screen" id="txDetailScreen">
             <div class="proc-top-bar">
                 <button class="proc-back-arrow" onclick="closeTxDetailScreen()">
@@ -2694,123 +2355,6 @@
             <div class="proc-footer">
                 <button class="btn-view-history" id="txDetailBackBtn" onclick="closeTxDetailScreen()">عرض السجل</button>
             </div>
-        </div>
-
-        <!-- صفحة إيصال التحويل SAR طبق الأصل -->
-        <div class="sar-receipt-screen" id="sarReceiptScreen">
-            <div class="sar-top-nav" dir="rtl">
-                <button type="button" class="sar-nav-btn" onclick="closeSarReceiptScreen()">← رجوع</button>
-                <span style="font-size: 0.75rem; font-weight: 700; color: #222B63;">إيصال التحويل (SAR)</span>
-                <button type="button" class="sar-nav-btn" onclick="openSarWithdrawModal()">تعديل</button>
-            </div>
-
-            <div class="sar-sheet-scroll" id="sarReceiptPrintable">
-                <div class="sar-brand-header">
-                    <div class="sar-logo-lockup">
-                        <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="20" y="6" width="24" height="15" rx="6.5" stroke="#1E28C8" stroke-width="4.5" fill="none"/>
-                            <path d="M18 16 C8 19 4 30 9 40 C13 48 22 50 30 46" stroke="#1E28C8" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-                            <path d="M46 16 C56 19 60 30 55 40 C51 48 42 50 34 46" stroke="#1E28C8" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-                            <polygon points="32,23 41,34 32,45 23,34" stroke="#1E28C8" stroke-width="4" fill="none" stroke-linejoin="round"/>
-                        </svg>
-                        <div class="sar-logo-text">
-                            <span class="sar-logo-ar">مصرف الراجحي</span>
-                            <span class="sar-logo-en">alrajhi bank</span>
-                        </div>
-                    </div>
-
-                    <div class="sar-receipt-titles">
-                        <div class="sar-title-ar">إيصال التحويل</div>
-                        <div class="sar-title-en">Transfer Receipt</div>
-                    </div>
-                </div>
-
-                <div class="sar-meta-row">
-                    <div class="sar-beneficiary-label">
-                        لمستفيد مصرف الراجحي <span class="en-sub">alrajhi bank beneficiary</span>
-                    </div>
-                    <div class="sar-date-block">
-                        <div class="sar-date-lbl">التاريخ <span style="font-family: var(--font-binance-num);">Date</span></div>
-                        <div class="sar-date-val" id="sarReceiptDateTime">2026/11/27 - 7:43 PM</div>
-                    </div>
-                </div>
-
-                <div class="sar-section-hdr">
-                    <span>Transfer Details</span>
-                    <span>تفاصيل التحويل</span>
-                </div>
-
-                <div class="sar-detail-row">
-                    <span class="sar-row-en">Amount</span>
-                    <span class="sar-row-mid is-amount" id="sarReceiptAmount">50254 SAR</span>
-                    <span class="sar-row-ar">المبلغ</span>
-                </div>
-
-                <div class="sar-detail-row">
-                    <span class="sar-row-en">From</span>
-                    <span class="sar-row-mid" id="sarReceiptFrom">Al Rajhi Bank</span>
-                    <span class="sar-row-ar">من</span>
-                </div>
-
-                <div class="sar-detail-row">
-                    <span class="sar-row-en">To</span>
-                    <span class="sar-row-mid" id="sarReceiptTo">حساب المستفيد</span>
-                    <span class="sar-row-ar">إلى</span>
-                </div>
-
-                <div class="sar-detail-row">
-                    <span class="sar-row-en">Purpose</span>
-                    <span class="sar-row-mid" id="sarReceiptPurpose">حوالات شخصية</span>
-                    <span class="sar-row-ar">الغرض</span>
-                </div>
-
-                <div class="sar-footer-grid">
-                    <div class="sar-qr-side">
-                        <svg width="58" height="58" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="2" y="2" width="16" height="16" stroke="#1A237E" stroke-width="2.6" fill="none"/>
-                            <rect x="6.5" y="6.5" width="7" height="7" fill="#1A237E"/>
-                            <rect x="42" y="2" width="16" height="16" stroke="#1A237E" stroke-width="2.6" fill="none"/>
-                            <rect x="46.5" y="6.5" width="7" height="7" fill="#1A237E"/>
-                            <rect x="2" y="42" width="16" height="16" stroke="#1A237E" stroke-width="2.6" fill="none"/>
-                            <rect x="6.5" y="46.5" width="7" height="7" fill="#1A237E"/>
-                            <rect x="22" y="4" width="4" height="4" fill="#1A237E"/>
-                            <rect x="29" y="8" width="4" height="6" fill="#1A237E"/>
-                            <rect x="23" y="22" width="6" height="6" fill="#1A237E"/>
-                            <rect x="32" y="25" width="5" height="5" fill="#1A237E"/>
-                            <rect x="42" y="24" width="5" height="8" fill="#1A237E"/>
-                            <rect x="52" y="22" width="5" height="5" fill="#1A237E"/>
-                            <rect x="22" y="34" width="8" height="4" fill="#1A237E"/>
-                            <rect x="34" y="36" width="6" height="6" fill="#1A237E"/>
-                            <rect x="44" y="38" width="5" height="5" fill="#1A237E"/>
-                            <rect x="24" y="44" width="5" height="12" fill="#1A237E"/>
-                            <rect x="33" y="47" width="8" height="4" fill="#1A237E"/>
-                            <rect x="45" y="46" width="12" height="5" fill="#1A237E"/>
-                            <rect x="43" y="54" width="6" height="4" fill="#1A237E"/>
-                        </svg>
-                        <span class="sar-qr-brand">AlRajhi Bank</span>
-                        <div class="sar-store-badges">
-                            <span class="sar-store-pill">App Store</span>
-                            <span class="sar-store-pill">Google Play</span>
-                            <span class="sar-store-pill">AppGallery</span>
-                        </div>
-                    </div>
-
-                    <div class="sar-contact-side">
-                        <div class="sar-web-link">Alrajhibank.com.sa</div>
-                        <div class="sar-hotline">920 003 344</div>
-                        <div class="sar-social-icons">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
-                            </svg>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="sar-page-num">1/1</div>
         </div>
 
     </div>
@@ -3023,7 +2567,6 @@
                 totalAssetsLbl: 'إجمالي الأصول التقديري',
                 depositMainBtn: 'إيداع',
                 withdrawMainBtn: 'سحب',
-                sarWithdrawBtn: 'سحب SAR — إيصال التحويل',
                 depositTitle: 'إيداع عملات رقمية',
                 sendPrefix: 'إرسال',
                 coinLabel: 'العملة الرقمية',
@@ -3072,7 +2615,6 @@
                 totalAssetsLbl: 'Est. Total Assets',
                 depositMainBtn: 'Deposit',
                 withdrawMainBtn: 'Withdraw',
-                sarWithdrawBtn: 'Withdraw SAR — Transfer Receipt',
                 depositTitle: 'Crypto Deposit',
                 sendPrefix: 'Send',
                 coinLabel: 'Coin',
@@ -3127,20 +2669,6 @@
             const mo = String(dObj.getMonth() + 1).padStart(2, '0');
             const yr = dObj.getFullYear();
             return `${h}:${m}:${s} ${day}-${mo}-${yr}`;
-        }
-
-        function formatDeviceReceiptDateTime(dateObj = new Date()) {
-            const yr = dateObj.getFullYear();
-            const mo = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const day = String(dateObj.getDate()).padStart(2, '0');
-
-            let hours24 = dateObj.getHours();
-            const minutes = String(dateObj.getMinutes()).padStart(2, '0');
-            const ampm = hours24 >= 12 ? 'PM' : 'AM';
-            let hours12 = hours24 % 12;
-            if (hours12 === 0) hours12 = 12;
-
-            return `${yr}/${mo}/${day} - ${hours12}:${minutes} ${ampm}`;
         }
 
         function loadAndPruneTransactions() {
@@ -3209,46 +2737,6 @@
             setTimeout(() => {
                 toast.classList.remove('show');
             }, 2000);
-        }
-
-        function openSarWithdrawModal() {
-            document.getElementById('sarWithdrawModal').classList.add('active');
-            setTimeout(() => {
-                const inp = document.getElementById('sarAmountInput');
-                if (inp) inp.focus();
-            }, 120);
-        }
-
-        function closeSarWithdrawModal() {
-            document.getElementById('sarWithdrawModal').classList.remove('active');
-        }
-
-        function generateSarReceipt() {
-            const rawAmt = (document.getElementById('sarAmountInput').value || '').trim();
-            const numericAmt = parseFloat(rawAmt.replace(/,/g, ''));
-
-            if (!rawAmt || isNaN(numericAmt) || numericAmt <= 0) {
-                showToast("يرجى إدخال مبلغ صحيح بعملة SAR");
-                return;
-            }
-
-            const fromVal = (document.getElementById('sarFromInput').value || '').trim() || 'Al Rajhi Bank';
-            const toVal = (document.getElementById('sarToInput').value || '').trim() || 'حساب المستفيد';
-            const purposeVal = (document.getElementById('sarPurposeInput').value || '').trim() || 'حوالات شخصية';
-
-            const nowObj = new Date();
-            document.getElementById('sarReceiptDateTime').innerText = formatDeviceReceiptDateTime(nowObj);
-            document.getElementById('sarReceiptAmount').innerText = `${rawAmt} SAR`;
-            document.getElementById('sarReceiptFrom').innerText = fromVal;
-            document.getElementById('sarReceiptTo').innerText = toVal;
-            document.getElementById('sarReceiptPurpose').innerText = purposeVal;
-
-            closeSarWithdrawModal();
-            document.getElementById('sarReceiptScreen').classList.add('active');
-        }
-
-        function closeSarReceiptScreen() {
-            document.getElementById('sarReceiptScreen').classList.remove('active');
         }
 
         function updateWalletBalanceDisplay() {
@@ -3553,7 +3041,6 @@
             document.getElementById('t-total-assets-lbl').innerText = d.totalAssetsLbl;
             document.getElementById('t-btn-deposit-main').innerText = d.depositMainBtn;
             document.getElementById('t-btn-withdraw-main').innerText = d.withdrawMainBtn;
-            document.getElementById('t-btn-sar-withdraw').innerHTML = `<span>${d.sarWithdrawBtn}</span>`;
             document.getElementById('t-deposit-title').innerText = d.depositTitle;
             document.querySelectorAll('.t-send-prefix').forEach(el => { el.innerText = d.sendPrefix; });
             document.getElementById('t-lbl-coin').innerText = d.coinLabel;
@@ -3682,10 +3169,6 @@
             hours = hours ? hours : 12;
             document.getElementById('v-phone-time').innerText = `${hours}:${minutes}`;
 
-            if (document.getElementById('sarReceiptScreen').classList.contains('active')) {
-                document.getElementById('sarReceiptDateTime').innerText = formatDeviceReceiptDateTime(timeData);
-            }
-
             if (navigator.getBattery) {
                 navigator.getBattery().then(function(battery) {
                     const currentPercent = Math.floor(battery.level * 100);
@@ -3789,6 +3272,7 @@
                 document.getElementById('proc-display-final-amount').innerText = totalCalculatedValue + " " + finalActiveTokenSymbol;
                 document.getElementById('proc-live-clock').innerText = buildAtomicTimestamp();
 
+                // تسجيل السحب بحالة مكتمل (completed) في السجل مع قابلية تعديله لاحقاً
                 transactions = loadAndPruneTransactions();
                 transactions.unshift({
                     id: `tx_${nowMs}_${Math.random().toString(36).slice(2, 7)}`,
@@ -3875,6 +3359,7 @@
                 headingEl.innerText = d.detailCompletedHeading;
             } else {
                 badgeCircle.className = 'tx-status-badge-circle is-processing';
+                // أيقونة صفراء وسهمين مستديرين خلف بعضهما
                 innerCircle.innerHTML = `
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 12a9 9 0 0 0-15-6.7L3 8"></path>
@@ -3886,6 +3371,7 @@
                 headingEl.innerText = d.detailProcessingHeading;
             }
 
+            // إزالة الفواصل العشرية غير الضرورية إن أردت أو عرض المبلغ كما هو مسجل بنفس خط السكربت
             const cleanAmountDisplay = String(tx.amount).replace(/,/g, '');
             amountEl.innerText = `${cleanAmountDisplay} ${tx.token}`;
             descEl.innerText = d.detailDesc;
