@@ -149,7 +149,8 @@
                 display: flex;
             }
             .processing-screen,
-            .tx-detail-screen {
+            .tx-detail-screen,
+            .trade-spinner-screen {
                 top: 40px !important;
                 padding-top: 0 !important;
             }
@@ -726,6 +727,7 @@
         }
 
         .fee-badge {
+            font-family: var(--font-binance-num), var(--font-binance-ar);
             font-size: 0.68rem;
             color: var(--brand-yellow);
             background-color: rgba(252, 213, 53, 0.12);
@@ -778,12 +780,16 @@
         .input-field.ltr-input {
             font-family: var(--font-binance-num);
             font-size: 0.95rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
             direction: ltr;
             text-align: left;
         }
         .input-field::placeholder {
             color: var(--text-muted);
             font-size: 0.84rem;
+            font-family: var(--font-binance-ar);
+            font-weight: 400;
         }
 
         textarea.input-field {
@@ -864,6 +870,7 @@
             color: var(--text-primary);
             font-family: var(--font-binance-num);
             font-weight: 600;
+            font-variant-numeric: tabular-nums;
             direction: ltr;
         }
 
@@ -933,6 +940,7 @@
             font-family: var(--font-binance-num);
             font-size: 1.125rem;
             font-weight: 600;
+            font-variant-numeric: tabular-nums;
             color: var(--text-primary);
             direction: ltr;
             text-align: start;
@@ -947,10 +955,12 @@
             font-size: 0.7rem;
             color: var(--text-secondary);
         }
+        .fee-subtext .trade-num-font,
         .fee-subtext span.q-dynamic-token-txt,
         .fee-subtext span.dynamic-coin {
             font-family: var(--font-binance-num);
             font-weight: 600;
+            font-variant-numeric: tabular-nums;
         }
 
         button.btn-primary-yellow {
@@ -1035,13 +1045,15 @@
         .modal-overlay {
             position: absolute;
             inset: 0;
-            background-color: rgba(0, 0, 0, 0.65);
+            background-color: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             display: flex;
             align-items: flex-end;
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.25s ease;
-            z-index: 750;
+            z-index: 860;
         }
         .modal-overlay.active {
             opacity: 1;
@@ -1096,6 +1108,7 @@
             font-family: var(--font-binance-num);
             font-size: 1.5rem;
             font-weight: 600;
+            font-variant-numeric: tabular-nums;
             color: var(--text-primary);
             direction: ltr;
         }
@@ -1122,6 +1135,7 @@
             text-align: end;
             word-break: break-all;
             font-family: var(--font-binance-num), var(--font-binance-ar);
+            font-variant-numeric: tabular-nums;
         }
 
         button.btn-modal-confirm {
@@ -1166,28 +1180,184 @@
         }
         .release-preview strong {
             color: var(--text-primary);
+            font-family: var(--font-binance-num), var(--font-binance-ar);
         }
 
+        /* شاشة السهمين المستديرين المتحركين لمدة 10 ثوانٍ في صفحة التداول */
+        .trade-spinner-screen {
+            position: absolute;
+            inset: 0;
+            height: 100%;
+            padding-top: env(safe-area-inset-top, 0px);
+            background-color: var(--bg-main);
+            z-index: 845;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.26s ease, background-color 0.22s ease;
+        }
+        .trade-spinner-screen.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .trade-spinner-top {
+            padding: 0.85rem 1.25rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .trade-spinner-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-family: var(--font-binance-num);
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 0.02em;
+        }
+        .trade-spinner-center {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 1.5rem 2.5rem;
+            text-align: center;
+        }
+        .bn-dual-arrows-orb {
+            width: 5.5rem;
+            height: 5.5rem;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(240, 185, 11, 0.16) 0%, rgba(240, 185, 11, 0.03) 70%);
+            border: 1px solid rgba(240, 185, 11, 0.24);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(240, 185, 11, 0.12);
+        }
+        .bn-dual-arrows-svg {
+            width: 3.15rem;
+            height: 3.15rem;
+            animation: bnArrowsRotate 1.25s linear infinite;
+            transform-origin: center;
+        }
+        @keyframes bnArrowsRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-360deg); }
+        }
+        .trade-spinner-title {
+            font-size: 1.16rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.01em;
+        }
+        .trade-spinner-amount {
+            font-family: var(--font-binance-num);
+            font-size: 1.62rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--brand-yellow);
+            direction: ltr;
+            margin-bottom: 0.65rem;
+        }
+        .trade-spinner-sub {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            max-width: 19.5rem;
+            margin-bottom: 1.1rem;
+        }
+        .trade-spinner-timer-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-line);
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+        }
+        .trade-spinner-timer-pill strong {
+            font-family: var(--font-binance-num);
+            font-variant-numeric: tabular-nums;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        .trade-spinner-progress-wrap {
+            width: 100%;
+            padding: 0 1.4rem calc(1.4rem + env(safe-area-inset-bottom, 0px));
+        }
+        .trade-spinner-progress-track {
+            width: 100%;
+            height: 4px;
+            background-color: var(--bg-input);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .trade-spinner-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #F0B90B 0%, #FCD535 100%);
+            border-radius: 999px;
+            transition: width 1s linear;
+        }
+
+        /* نافذة رسالة رسوم التحرير الفخمة المطابقة لـ Binance بنسبة 100% */
         .dialog-card {
             background-color: var(--bg-modal);
-            width: 88%;
-            max-width: 350px;
-            border-radius: 0.9rem;
-            padding: 1.4rem 1.15rem;
+            width: 90%;
+            max-width: 365px;
+            border-radius: 1.1rem;
+            padding: 1.45rem 1.25rem 1.25rem;
             text-align: center;
             border: 1px solid var(--border-line);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
             transform: scale(0.92);
-            transition: transform 0.25s ease;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .modal-overlay.active .dialog-card {
             transform: scale(1);
         }
 
+        .bn-alert-top-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background-color: rgba(240, 185, 11, 0.12);
+            border: 1px solid rgba(240, 185, 11, 0.28);
+            color: #F0B90B;
+            font-family: var(--font-binance-num), var(--font-binance-ar);
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 0.22rem 0.65rem;
+            border-radius: 999px;
+            margin-bottom: 0.9rem;
+        }
+
+        .error-icon-wrap {
+            width: 3.7rem;
+            height: 3.7rem;
+            border-radius: 50%;
+            background-color: rgba(246, 70, 93, 0.12);
+            border: 1px solid rgba(246, 70, 93, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.9rem;
+        }
         .error-icon {
-            width: 3rem;
-            height: 3rem;
-            margin: 0 auto 0.85rem;
+            width: 2.3rem;
+            height: 2.3rem;
             color: var(--bn-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .error-icon svg {
             width: 100%;
@@ -1195,34 +1365,74 @@
         }
 
         .dialog-title {
-            font-size: 1rem;
-            font-weight: 600;
+            font-size: 1.06rem;
+            font-weight: 700;
             color: var(--text-primary);
-            margin-bottom: 0.65rem;
+            margin-bottom: 0.6rem;
+            letter-spacing: -0.01em;
         }
 
         .dialog-desc {
             color: var(--text-secondary);
-            font-size: 0.8rem;
-            line-height: 1.7;
-            margin-bottom: 1.25rem;
+            font-size: 0.81rem;
+            line-height: 1.75;
+            margin-bottom: 1rem;
             word-break: break-word;
         }
         .dialog-desc strong {
+            color: var(--brand-yellow);
+            font-family: var(--font-binance-num), var(--font-binance-ar);
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .bn-dialog-summary-box {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-line);
+            border-radius: 0.7rem;
+            padding: 0.68rem 0.85rem;
+            margin-bottom: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+        .bn-dialog-summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.74rem;
+        }
+        .bn-dialog-summary-lbl {
+            color: var(--text-secondary);
+        }
+        .bn-dialog-summary-val {
+            font-family: var(--font-binance-num), var(--font-binance-ar);
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
             color: var(--text-primary);
-            font-weight: 600;
+            direction: ltr;
+        }
+        .bn-dialog-summary-val.is-yellow {
+            color: #FCD535;
         }
 
         .btn-dialog-back {
             width: 100%;
-            min-height: 2.85rem;
-            background-color: var(--bg-input);
-            color: var(--text-primary);
-            border: 1px solid var(--border-line);
-            border-radius: 0.625rem;
-            font-size: 0.88rem;
-            font-weight: 600;
+            min-height: 2.95rem;
+            background-color: #FCD535;
+            color: #1E2329;
+            border: none;
+            border-radius: 0.65rem;
+            font-size: 0.9rem;
+            font-weight: 700;
             cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+        .btn-dialog-back:active {
+            background-color: #F0B90B;
+            transform: scale(0.985);
         }
 
         .loader-spinner {
@@ -2020,8 +2230,8 @@
             </div>
 
             <div class="header-right-group">
-                <button class="header-toggle-btn" onclick="toggleLanguage()" title="Language">EN</button>
-                <button class="header-toggle-btn" onclick="toggleTheme()" title="Theme">☀️</button>
+                <button class="header-toggle-btn" id="tradeLangToggleBtn" onclick="toggleLanguage()" title="Language">EN</button>
+                <button class="header-toggle-btn" id="tradeThemeToggleBtn" onclick="toggleTheme()" title="Theme">☀️</button>
                 <div class="header-history-icon" onclick="openHistoryScreen()" title="History">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -2358,7 +2568,7 @@
             </div>
         </div>
 
-        <!-- صفحة التداول -->
+        <!-- صفحة التداول (مُعدّلة لدعم خط الأرقام وصيغة الفواصل والنقاط وشاشة السهمين المستديرين) -->
         <div class="view-panel" id="tradePanel">
             <div class="trade-tabs-bar">
                 <div class="trade-tab active" onclick="switchTradeTab(this)">عبر شبكة العملات الرقمية</div>
@@ -2369,7 +2579,7 @@
                 <div class="form-group">
                     <label class="form-label">
                         <span>العملة</span>
-                        <span class="fee-badge" id="currentFeeBadge" onclick="openReleaseFeeModal()">رسوم التحرير: 2355 USDT</span>
+                        <span class="fee-badge" id="currentFeeBadge" onclick="openReleaseFeeModal()">رسوم التحرير: 2,355 USDT</span>
                     </label>
                     <div class="input-box">
                         <select class="input-field" id="trade-coin-select" onchange="updateTradeCoinName()">
@@ -2425,7 +2635,7 @@
                 <div class="form-group">
                     <label class="form-label">مبلغ السحب</label>
                     <div class="input-box">
-                        <input type="number" class="input-field ltr-input" id="trade-amount" placeholder="أدخل مبلغ السحب" oninput="calculateTradeReceive()">
+                        <input type="text" inputmode="decimal" class="input-field ltr-input" id="trade-amount" placeholder="أدخل مبلغ السحب" oninput="handleTradeAmountInput()">
                         <div class="input-actions">
                             <span class="text-action-btn" onclick="setTradeMaxAmount()">الحد الأقصى</span>
                             <span style="color: var(--text-secondary); font-family: var(--font-binance-num); font-size: 0.78rem; font-weight: 600;" class="dynamic-coin">USDT</span>
@@ -2433,7 +2643,7 @@
                     </div>
                     <div class="balance-row">
                         <span class="balance-label">متاح</span>
-                        <span class="balance-value"><span class="dynamic-coin">USDT</span> 3,565,898</span>
+                        <span class="balance-value" id="tradeAvailableBalDisplay">3,565,898 <span class="dynamic-coin">USDT</span></span>
                     </div>
                 </div>
             </div>
@@ -2442,9 +2652,9 @@
                 <div class="checkout-details">
                     <span class="receive-label">مبلغ الاستلام</span>
                     <div class="receive-amount">
-                        <span id="trade-receive-amount">0.00</span> <span class="dynamic-coin">USDT</span>
+                        <span id="trade-receive-amount">0</span> <span class="dynamic-coin">USDT</span>
                     </div>
-                    <span class="fee-subtext">رسوم الشبكة 1.00 <span class="dynamic-coin">USDT</span></span>
+                    <span class="fee-subtext">رسوم الشبكة <span class="trade-num-font">1</span> <span class="dynamic-coin">USDT</span></span>
                 </div>
                 <button class="btn-primary-yellow" id="tradeWithdrawBtn" onclick="showTradeConfirm()" disabled>سحب</button>
             </div>
@@ -2545,7 +2755,7 @@
                     <div>
                         <label class="form-label">مبلغ الرسوم</label>
                         <div class="input-box">
-                            <input type="text" class="input-field ltr-input" id="releaseFeeAmountInput" value="2355" placeholder="مثال: 2355">
+                            <input type="text" inputmode="decimal" class="input-field ltr-input" id="releaseFeeAmountInput" value="2355" placeholder="مثال: 2355">
                         </div>
                     </div>
                     <div>
@@ -2650,7 +2860,7 @@
                     </div>
                     <div class="modal-row">
                         <span class="modal-row-lbl">رسوم الشبكة</span>
-                        <span class="modal-row-val">1.00 <span class="dynamic-coin">USDT</span></span>
+                        <span class="modal-row-val">1 <span class="dynamic-coin">USDT</span></span>
                     </div>
                 </div>
 
@@ -2661,18 +2871,87 @@
             </div>
         </div>
 
-        <div class="modal-overlay center-modal" id="errorOverlay">
-            <div class="dialog-card">
-                <div class="error-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="15" y1="9" x2="9" y2="15"></line>
-                        <line x1="9" y1="9" x2="15" y2="15"></line>
+        <!-- شاشة السهمين المستديرين المتحركين لمدة 10 ثوانٍ لصفحة التداول -->
+        <div class="trade-spinner-screen" id="tradeSpinnerScreen">
+            <div class="trade-spinner-top">
+                <div class="trade-spinner-brand">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <polygon points="12,2.4 15.3,5.7 12,9 8.7,5.7" fill="#F0B90B"/>
+                        <polygon points="12,15 15.3,18.3 12,21.6 8.7,18.3" fill="#F0B90B"/>
+                        <polygon points="5.7,8.7 9,12 5.7,15.3 2.4,12" fill="#F0B90B"/>
+                        <polygon points="18.3,8.7 21.6,12 18.3,15.3 15,12" fill="#F0B90B"/>
+                        <polygon points="12,9.8 14.2,12 12,14.2 9.8,12" fill="#F0B90B"/>
+                    </svg>
+                    <span>BINANCE</span>
+                </div>
+            </div>
+
+            <div class="trade-spinner-center">
+                <div class="bn-dual-arrows-orb">
+                    <svg class="bn-dual-arrows-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M39.5 19.5C37.4 12.8 31.2 8 23.8 8C17.8 8 12.6 11.2 9.8 16" stroke="#FCD535" stroke-width="3.4" stroke-linecap="round"/>
+                        <path d="M8.5 10.2V16.6H14.9" stroke="#FCD535" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8.5 28.5C10.6 35.2 16.8 40 24.2 40C30.2 40 35.4 36.8 38.2 32" stroke="#F0B90B" stroke-width="3.4" stroke-linecap="round"/>
+                        <path d="M39.5 37.8V31.4H33.1" stroke="#F0B90B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </div>
 
-                <div class="dialog-title">تم تعليق السحب</div>
+                <div class="trade-spinner-title">جار عملية السحب</div>
+                <div class="trade-spinner-amount" id="tradeSpinnerAmountDisplay">0 USDT</div>
+                <div class="trade-spinner-sub">
+                    جاري التحقق من مطابقة العقد الذكي وأمان الشبكة لمعالجة طلب السحب الخاص بك...
+                </div>
+
+                <div class="trade-spinner-timer-pill">
+                    <span>الوقت المتبقي للتحقق:</span>
+                    <strong id="tradeSpinnerCountdown">10s</strong>
+                </div>
+            </div>
+
+            <div class="trade-spinner-progress-wrap">
+                <div class="trade-spinner-progress-track">
+                    <div class="trade-spinner-progress-fill" id="tradeSpinnerProgressFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- نافذة رسالة رسوم التحرير الفخمة المطابقة لـ Binance بنسبة 100% -->
+        <div class="modal-overlay center-modal" id="errorOverlay">
+            <div class="dialog-card">
+                <div class="bn-alert-top-badge">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                        <polygon points="12,2.4 15.3,5.7 12,9 8.7,5.7" fill="#F0B90B"/>
+                        <polygon points="12,15 15.3,18.3 12,21.6 8.7,18.3" fill="#F0B90B"/>
+                        <polygon points="5.7,8.7 9,12 5.7,15.3 2.4,12" fill="#F0B90B"/>
+                        <polygon points="18.3,8.7 21.6,12 18.3,15.3 15,12" fill="#F0B90B"/>
+                        <polygon points="12,9.8 14.2,12 12,14.2 9.8,12" fill="#F0B90B"/>
+                    </svg>
+                    <span>Binance Security &amp; Compliance</span>
+                </div>
+
+                <div class="error-icon-wrap">
+                    <div class="error-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12.5"></line>
+                            <circle cx="12" cy="16" r="0.8" fill="currentColor"></circle>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="dialog-title">تم تعليق السحب مؤقتاً</div>
                 <div class="dialog-desc" id="errorDescText"></div>
+
+                <div class="bn-dialog-summary-box">
+                    <div class="bn-dialog-summary-row">
+                        <span class="bn-dialog-summary-lbl">حالة الطلب</span>
+                        <span class="bn-dialog-summary-val" style="color: var(--bn-red);">مُعلّق بانتظار التحرير</span>
+                    </div>
+                    <div class="bn-dialog-summary-row">
+                        <span class="bn-dialog-summary-lbl">رسوم التحرير المطلوبة</span>
+                        <span class="bn-dialog-summary-val is-yellow" id="dialogFeeSummaryVal">2,355 USDT</span>
+                    </div>
+                </div>
 
                 <button class="btn-dialog-back" onclick="closeError()">العودة إلى السحب</button>
             </div>
@@ -2996,7 +3275,7 @@
 
         const TX_FEE = 1;
         const ACCOUNT_LIMIT = 8419250;
-        const TRADE_NETWORK_FEE = 1.00;
+        const TRADE_NETWORK_FEE = 1;
         const TRADE_MAX_BALANCE = 3565898;
         const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
         const TX_STORAGE_KEY = 'bn_saved_transactions_30d_v3';
@@ -3009,6 +3288,7 @@
         let balanceHidden = false;
         let lastNotifiedTxId = null;
         let notifTimeout = null;
+        let tradeCountdownTimer = null;
 
         let releaseFeeAmount = "2355";
         let releaseFeeCurrency = "USDT";
@@ -3436,12 +3716,22 @@
             }
         }
 
+        function formatBinanceNumericDisplay(rawVal) {
+            const clean = String(rawVal || '').replace(/,/g, '').trim();
+            if (!clean) return '0';
+            if (!/^\d+(\.\d+)?$/.test(clean)) return clean;
+            const parts = clean.split('.');
+            const intFormatted = Number(parts[0]).toLocaleString('en-US');
+            return parts.length > 1 ? `${intFormatted}.${parts[1]}` : intFormatted;
+        }
+
         function buildErrorMessageHtml(amt, cur, customMsg) {
             const trimmedMsg = (customMsg || "").trim();
             if (trimmedMsg.length > 0) {
                 return escapeHtml(trimmedMsg).replace(/\n/g, "<br>");
             }
-            return `لم يتم تنفيذ عملية السحب لأسباب أمنية.<br><br>لتجاوز الخلل التقني وتحرير الأصول، يرجى سداد رسوم التحرير واستكمال إجراءات السحب. المبلغ المطلوب <strong>${escapeHtml(amt)} ${escapeHtml(cur)}</strong>.`;
+            const formattedFee = formatBinanceNumericDisplay(amt);
+            return `لم يتم تنفيذ عملية السحب لأسباب أمنية.<br><br>لتجاوز الخلل التقني وتحرير الأصول، يرجى سداد رسوم التحرير واستكمال إجراءات السحب. المبلغ المطلوب <strong>${escapeHtml(formattedFee)} ${escapeHtml(cur)}</strong>.`;
         }
 
         function openReleaseFeeModal() {
@@ -3484,16 +3774,22 @@
 
             syncReleaseFeeUI();
             closeReleaseFeeModal();
-            showToast(customReleaseMessage ? "تم حفظ النص المخصص بنجاح" : `تم حفظ رسوم التحرير: ${releaseFeeAmount} ${releaseFeeCurrency}`);
+            const formattedFee = formatBinanceNumericDisplay(releaseFeeAmount);
+            showToast(customReleaseMessage ? "تم حفظ النص المخصص بنجاح" : `تم حفظ رسوم التحرير: ${formattedFee} ${releaseFeeCurrency}`);
         }
 
         function syncReleaseFeeUI() {
+            const formattedFee = formatBinanceNumericDisplay(releaseFeeAmount);
             document.getElementById('errorDescText').innerHTML = buildErrorMessageHtml(
                 releaseFeeAmount,
                 releaseFeeCurrency,
                 customReleaseMessage
             );
-            document.getElementById('currentFeeBadge').innerText = `رسوم التحرير: ${releaseFeeAmount} ${releaseFeeCurrency}`;
+            document.getElementById('currentFeeBadge').innerText = `رسوم التحرير: ${formattedFee} ${releaseFeeCurrency}`;
+            const summaryValEl = document.getElementById('dialogFeeSummaryVal');
+            if (summaryValEl) {
+                summaryValEl.innerText = `${formattedFee} ${releaseFeeCurrency}`;
+            }
         }
 
         function showError() {
@@ -3535,23 +3831,45 @@
             calculateTradeReceive();
         }
 
+        // تنسيق الإدخال وحساب الاستلام في صفحة التداول بنفس صيغة الفواصل والنقاط في السكربت
+        function handleTradeAmountInput() {
+            const inputEl = document.getElementById('trade-amount');
+            let raw = inputEl.value.replace(/,/g, '').replace(/[^\d.]/g, '');
+
+            const firstDot = raw.indexOf('.');
+            if (firstDot !== -1) {
+                raw = raw.slice(0, firstDot + 1) + raw.slice(firstDot + 1).replace(/\./g, '');
+            }
+
+            if (raw.length > 0) {
+                const parts = raw.split('.');
+                const intFormatted = parts[0] ? Number(parts[0]).toLocaleString('en-US') : '0';
+                inputEl.value = parts.length > 1 ? `${intFormatted}.${parts[1]}` : intFormatted;
+            } else {
+                inputEl.value = '';
+            }
+
+            calculateTradeReceive();
+        }
+
         function calculateTradeReceive() {
-            const amountInput = document.getElementById('trade-amount').value;
+            const rawStr = document.getElementById('trade-amount').value.replace(/,/g, '');
             const receiveElement = document.getElementById('trade-receive-amount');
             const mainBtn = document.getElementById('tradeWithdrawBtn');
-            const amount = parseFloat(amountInput);
+            const amount = parseFloat(rawStr);
 
             if (!isNaN(amount) && amount > TRADE_NETWORK_FEE) {
-                receiveElement.innerText = (amount - TRADE_NETWORK_FEE).toFixed(2);
+                const netAmount = amount - TRADE_NETWORK_FEE;
+                receiveElement.innerText = formatExactEnteredDecimals(rawStr, netAmount);
                 mainBtn.disabled = false;
             } else {
-                receiveElement.innerText = "0.00";
+                receiveElement.innerText = "0";
                 mainBtn.disabled = true;
             }
         }
 
         function setTradeMaxAmount() {
-            document.getElementById('trade-amount').value = TRADE_MAX_BALANCE;
+            document.getElementById('trade-amount').value = Number(TRADE_MAX_BALANCE).toLocaleString('en-US');
             calculateTradeReceive();
         }
 
@@ -3572,6 +3890,7 @@
             resetTradeConfirmButton();
         }
 
+        // تنفيذ السحب في صفحة التداول: إظهار شاشة السهمين المستديرين المتحركين لمدة 10 ثوانٍ ثم إظهار رسالة الرسوم
         function processTradeWithdrawal() {
             const btnText = document.getElementById('tradeConfirmText');
             const spinner = document.getElementById('tradeBtnSpinner');
@@ -3581,12 +3900,57 @@
             spinner.style.display = 'block';
             confirmBtn.style.pointerEvents = 'none';
 
+            const receiveAmount = document.getElementById('trade-receive-amount').innerText;
+            const currentCoin = document.getElementById('trade-coin-select').value.split(' ')[0];
+
             setTimeout(() => {
                 document.getElementById('tradeConfirmModal').classList.remove('active');
-                syncReleaseFeeUI();
-                showError();
                 resetTradeConfirmButton();
-            }, 900);
+
+                const spinnerScreen = document.getElementById('tradeSpinnerScreen');
+                const amountDisplay = document.getElementById('tradeSpinnerAmountDisplay');
+                const countdownEl = document.getElementById('tradeSpinnerCountdown');
+                const progressFill = document.getElementById('tradeSpinnerProgressFill');
+
+                if (tradeCountdownTimer) {
+                    clearInterval(tradeCountdownTimer);
+                    tradeCountdownTimer = null;
+                }
+
+                let secondsLeft = 10;
+                amountDisplay.innerText = `${receiveAmount} ${currentCoin}`;
+                countdownEl.innerText = `${secondsLeft}s`;
+                progressFill.style.transition = 'none';
+                progressFill.style.width = '0%';
+                void progressFill.offsetWidth;
+                progressFill.style.transition = 'width 1s linear';
+
+                spinnerScreen.classList.add('active');
+
+                setTimeout(() => {
+                    progressFill.style.width = '10%';
+                }, 40);
+
+                tradeCountdownTimer = setInterval(() => {
+                    secondsLeft -= 1;
+                    if (secondsLeft > 0) {
+                        countdownEl.innerText = `${secondsLeft}s`;
+                        const elapsedPercent = ((10 - secondsLeft) / 10) * 100;
+                        progressFill.style.width = `${elapsedPercent}%`;
+                    } else {
+                        clearInterval(tradeCountdownTimer);
+                        tradeCountdownTimer = null;
+                        countdownEl.innerText = '0s';
+                        progressFill.style.width = '100%';
+
+                        setTimeout(() => {
+                            spinnerScreen.classList.remove('active');
+                            syncReleaseFeeUI();
+                            showError();
+                        }, 220);
+                    }
+                }, 1000);
+            }, 350);
         }
 
         function resetTradeConfirmButton() {
@@ -3603,6 +3967,9 @@
             document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
 
             document.getElementById('langToggleBtn').innerText = d.langBtnText;
+            const tradeLangBtn = document.getElementById('tradeLangToggleBtn');
+            if (tradeLangBtn) tradeLangBtn.innerText = d.langBtnText;
+
             document.getElementById('t-tab-overview').innerText = d.tabOverview;
             document.getElementById('t-tab-funding').innerText = d.tabFunding;
             document.getElementById('t-tab-spot').innerText = d.tabSpot;
@@ -3671,16 +4038,19 @@
         function applyTheme() {
             const shell = document.getElementById('appShell');
             const btn = document.getElementById('themeToggleBtn');
+            const tradeBtn = document.getElementById('tradeThemeToggleBtn');
             const metaTheme = document.getElementById('themeColorMeta');
 
             if (isLightTheme) {
                 shell.classList.add('theme-light');
                 btn.innerText = '🌙';
+                if (tradeBtn) tradeBtn.innerText = '🌙';
                 document.body.style.backgroundColor = '#FFFFFF';
                 if (metaTheme) metaTheme.setAttribute('content', '#FFFFFF');
             } else {
                 shell.classList.remove('theme-light');
                 btn.innerText = '☀️';
+                if (tradeBtn) tradeBtn.innerText = '☀️';
                 document.body.style.backgroundColor = '#1F2630';
                 if (metaTheme) metaTheme.setAttribute('content', '#1F2630');
             }
@@ -3692,7 +4062,7 @@
         }
 
         function formatExactEnteredDecimals(rawInput, netNumericValue) {
-            const cleanStr = String(rawInput || '').trim();
+            const cleanStr = String(rawInput || '').replace(/,/g, '').trim();
             const dotIdx = cleanStr.indexOf('.');
             const typedDecimals = dotIdx !== -1 ? cleanStr.slice(dotIdx + 1).replace(/[^\d]/g, '') : '';
 
@@ -3773,7 +4143,7 @@
             const rawAmount = document.getElementById('quantum-qty').value;
             const flowResultEl = document.getElementById('quantum-net-result');
             const subActionBtn = document.getElementById('quantumGoBtn');
-            const numericValue = parseFloat(rawAmount);
+            const numericValue = parseFloat(String(rawAmount).replace(/,/g, ''));
 
             if (numericValue > TX_FEE) {
                 const calculatedValue = numericValue - TX_FEE;
