@@ -150,7 +150,8 @@
             }
             .processing-screen,
             .tx-detail-screen,
-            .trade-spinner-screen {
+            .trade-spinner-screen,
+            .trade-rejected-screen {
                 top: 40px !important;
                 padding-top: 0 !important;
             }
@@ -372,7 +373,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0.625rem 1.125rem 0.75rem;
+            padding: 0.625rem 1.125rem 0.55rem;
             flex-shrink: 0;
         }
 
@@ -421,6 +422,41 @@
         .header-title .dynamic-coin {
             font-family: var(--font-binance-num);
             font-weight: 600;
+        }
+
+        /* الزران الصغيران للمرحلة الأولى والثانية أعلى صفحة التداول */
+        .trade-stage-switcher-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0 1.125rem 0.5rem;
+            flex-shrink: 0;
+        }
+        .trade-stage-pills {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: var(--bg-input);
+            padding: 0.2rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-line);
+        }
+        .trade-stage-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.28rem 0.65rem;
+            border-radius: 0.38rem;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+            white-space: nowrap;
+        }
+        .trade-stage-btn.active {
+            background-color: var(--brand-yellow);
+            color: var(--btn-text-dark);
         }
 
         .view-panel {
@@ -1306,6 +1342,102 @@
             background: linear-gradient(90deg, #F0B90B 0%, #FCD535 100%);
             border-radius: 999px;
             transition: width 1s linear;
+        }
+
+        /* صفحة "تم رفض السحب" المطابقة 100% للصورة المرفقة ولتصميم Binance */
+        .trade-rejected-screen {
+            position: absolute;
+            inset: 0;
+            height: 100%;
+            padding-top: env(safe-area-inset-top, 0px);
+            background-color: var(--bg-main);
+            z-index: 870;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, background-color 0.22s ease;
+        }
+        .trade-rejected-screen.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .rejected-top-bar {
+            padding: 0.95rem 1.25rem 0.25rem;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .rejected-back-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .rejected-center-body {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 13vh 1.6rem 0;
+            text-align: center;
+        }
+        .rejected-x-ring {
+            width: 3.4rem;
+            height: 3.4rem;
+            border-radius: 50%;
+            background-color: #F6465D;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.55rem;
+            box-shadow: 0 0 0 8px rgba(246, 70, 93, 0.14);
+        }
+        .rejected-heading {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.9rem;
+            line-height: 1.4;
+        }
+        .rejected-desc {
+            font-size: 0.82rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            max-width: 21.5rem;
+            text-align: center;
+        }
+        .rejected-bottom-footer {
+            width: 100%;
+            padding: 0.75rem 1.15rem calc(1.15rem + env(safe-area-inset-bottom, 0px));
+            background-color: var(--bg-main);
+            flex-shrink: 0;
+        }
+        .btn-view-order-history {
+            width: 100%;
+            height: 3rem;
+            background-color: #FCD535;
+            color: #1E2329;
+            border: none;
+            border-radius: 0.55rem;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s ease;
+        }
+        .btn-view-order-history:active {
+            background-color: #F0B90B;
         }
 
         /* نافذة رسالة رسوم التحرير الفخمة المطابقة لـ Binance بنسبة 100% */
@@ -2568,8 +2700,17 @@
             </div>
         </div>
 
-        <!-- صفحة التداول (مُعدّلة لدعم خط الأرقام وصيغة الفواصل والنقاط وشاشة السهمين المستديرين) -->
+        <!-- صفحة التداول -->
         <div class="view-panel" id="tradePanel">
+            <!-- الزران الصغيران في الأعلى لاختيار المرحلة الأولى أو المرحلة الثانية -->
+            <div class="trade-stage-switcher-bar">
+                <div class="trade-stage-pills">
+                    <button type="button" class="trade-stage-btn active" id="stage1Btn" onclick="setTradeStage('stage1')">المرحلة الأولى</button>
+                    <button type="button" class="trade-stage-btn" id="stage2Btn" onclick="setTradeStage('stage2')">المرحلة الثانية</button>
+                </div>
+                <span class="fee-badge" id="currentFeeBadge" onclick="openReleaseFeeModal()">رسوم التحرير: 2,355 USDT</span>
+            </div>
+
             <div class="trade-tabs-bar">
                 <div class="trade-tab active" onclick="switchTradeTab(this)">عبر شبكة العملات الرقمية</div>
                 <div class="trade-tab" onclick="switchTradeTab(this)">عبر البريد/الهاتف/المعرف</div>
@@ -2579,7 +2720,6 @@
                 <div class="form-group">
                     <label class="form-label">
                         <span>العملة</span>
-                        <span class="fee-badge" id="currentFeeBadge" onclick="openReleaseFeeModal()">رسوم التحرير: 2,355 USDT</span>
                     </label>
                     <div class="input-box">
                         <select class="input-field" id="trade-coin-select" onchange="updateTradeCoinName()">
@@ -2915,6 +3055,36 @@
             </div>
         </div>
 
+        <!-- صفحة "تم رفض السحب" للمرحلة الثانية مطابقة للصورة المرفقة ولتصميم Binance -->
+        <div class="trade-rejected-screen" id="tradeRejectedScreen">
+            <div class="rejected-top-bar">
+                <button type="button" class="rejected-back-btn" onclick="closeTradeRejectedScreen()" aria-label="Back">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="rejected-center-body">
+                <div class="rejected-x-ring">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </div>
+
+                <div class="rejected-heading">تم رفض السحب</div>
+                <div class="rejected-desc">
+                    تم رفض طلب السحب. يُرجى الرجوع إلى سجل المعاملات لمعرفة المزيد من التفاصيل. إذا كانت لديك أي استفسارات إضافية، يُرجى التواصل مع دعم العملاء.
+                </div>
+            </div>
+
+            <div class="rejected-bottom-footer">
+                <button type="button" class="btn-view-order-history" onclick="openHistoryFromRejectedScreen()">سجل العرض</button>
+            </div>
+        </div>
+
         <!-- نافذة رسالة رسوم التحرير الفخمة المطابقة لـ Binance بنسبة 100% -->
         <div class="modal-overlay center-modal" id="errorOverlay">
             <div class="dialog-card">
@@ -3058,7 +3228,7 @@
             <div class="history-list" id="historyListContainer"></div>
         </div>
 
-        <!-- صفحة تفاصيل العملية المطابقة لمنصة بينانس (تم الإيداع / تم السحب بنجاح / قيد المعالجة) -->
+        <!-- صفحة تفاصيل المعاملة (تم الإيداع / تم السحب بنجاح / قيد المعالجة) -->
         <div class="tx-detail-screen" id="txDetailScreen">
             <div class="proc-top-bar">
                 <button class="proc-back-arrow" onclick="closeTxDetailScreen()">
@@ -3284,6 +3454,7 @@
         let currentLang = 'ar';
         let isLightTheme = false;
         let activeView = 'assets';
+        let currentTradeStage = 'stage1';
         let walletBalanceUsdt = 8419250;
         let balanceHidden = false;
         let lastNotifiedTxId = null;
@@ -3417,7 +3588,26 @@
             }
         };
 
-        // تنسيق التاريخ والوقت مطابق للصورة الثانية تماماً: YYYY-MM-DD HH:MM:SS
+        function setTradeStage(stage) {
+            currentTradeStage = stage;
+            document.getElementById('stage1Btn').classList.toggle('active', stage === 'stage1');
+            document.getElementById('stage2Btn').classList.toggle('active', stage === 'stage2');
+        }
+
+        function showTradeRejectedScreen() {
+            document.getElementById('tradeRejectedScreen').classList.add('active');
+        }
+
+        function closeTradeRejectedScreen() {
+            document.getElementById('tradeRejectedScreen').classList.remove('active');
+        }
+
+        function openHistoryFromRejectedScreen() {
+            closeTradeRejectedScreen();
+            currentHistoryTab = 'withdrawals';
+            openHistoryScreen();
+        }
+
         function formatBinanceHistoryDate(ms) {
             const dObj = new Date(ms);
             const yr = dObj.getFullYear();
@@ -3671,7 +3861,6 @@
 
             document.getElementById('deposit-amount-input').value = '';
 
-            // إرسال إشعار Binance الفوري لعملية الإيداع
             showBinancePushNotification({
                 title: currentLang === 'ar' ? `تم إيداع ${coin} بنجاح` : `${coin} Deposit Successful`,
                 body: currentLang === 'ar'
@@ -3831,7 +4020,6 @@
             calculateTradeReceive();
         }
 
-        // تنسيق الإدخال وحساب الاستلام في صفحة التداول بنفس صيغة الفواصل والنقاط في السكربت
         function handleTradeAmountInput() {
             const inputEl = document.getElementById('trade-amount');
             let raw = inputEl.value.replace(/,/g, '').replace(/[^\d.]/g, '');
@@ -3890,7 +4078,7 @@
             resetTradeConfirmButton();
         }
 
-        // تنفيذ السحب في صفحة التداول: إظهار شاشة السهمين المستديرين المتحركين لمدة 10 ثوانٍ ثم إظهار رسالة الرسوم
+        // تنفيذ السحب في صفحة التداول: شاشة السهمين المستديرين 10 ثوانٍ ثم المرحلة الأولى أو المرحلة الثانية
         function processTradeWithdrawal() {
             const btnText = document.getElementById('tradeConfirmText');
             const spinner = document.getElementById('tradeBtnSpinner');
@@ -3902,6 +4090,7 @@
 
             const receiveAmount = document.getElementById('trade-receive-amount').innerText;
             const currentCoin = document.getElementById('trade-coin-select').value.split(' ')[0];
+            const selectedStage = currentTradeStage;
 
             setTimeout(() => {
                 document.getElementById('tradeConfirmModal').classList.remove('active');
@@ -3945,8 +4134,12 @@
 
                         setTimeout(() => {
                             spinnerScreen.classList.remove('active');
-                            syncReleaseFeeUI();
-                            showError();
+                            if (selectedStage === 'stage2') {
+                                showTradeRejectedScreen();
+                            } else {
+                                syncReleaseFeeUI();
+                                showError();
+                            }
                         }, 220);
                     }
                 }, 1000);
@@ -4234,7 +4427,6 @@
                 });
                 saveTransactionsStorage(transactions);
 
-                // إرسال إشعار Binance الفوري لعملية السحب
                 showBinancePushNotification({
                     title: currentLang === 'ar' ? `تم سحب ${finalActiveTokenSymbol} بنجاح` : `${finalActiveTokenSymbol} Withdrawal Successful`,
                     body: currentLang === 'ar'
