@@ -1965,7 +1965,6 @@
             color: var(--text-secondary);
         }
 
-        /* شاشة تفاصيل المعاملة المطابقة للصور المرفقة لمنصة Binance */
         .tx-detail-screen {
             position: absolute;
             top: 0;
@@ -2073,7 +2072,6 @@
             text-align: center;
         }
 
-        /* قائمة البيانات: العنوان يمين والقيمة يسار بدقة */
         .bn-detail-meta-list {
             display: flex;
             flex-direction: column;
@@ -3308,7 +3306,6 @@
             <div class="history-list" id="historyListContainer"></div>
         </div>
 
-        <!-- شاشة تفاصيل الإيداع / تفاصيل السحب المطابقة لمنصة Binance -->
         <div class="tx-detail-screen" id="txDetailScreen">
             <div class="proc-top-bar">
                 <button class="proc-back-arrow" onclick="closeTxDetailScreen()" aria-label="Back">
@@ -3543,7 +3540,7 @@
         const TRADE_NETWORK_FEE = 0.01;
         const TRADE_MAX_BALANCE = 3565898;
         const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
-        const TX_STORAGE_KEY = 'bn_saved_transactions_30d_v5';
+        const TX_STORAGE_KEY = 'bn_saved_transactions_30d_v6';
         const USED_TXID_STORAGE_KEY = 'bn_used_txids_set_v2';
 
         let fullSignal = false;
@@ -3772,7 +3769,7 @@
                 modalSub: 'المبلغ الفعلي المستلم',
                 modalAddr: 'العنوان',
                 modalNet: 'الشبكة',
-                modalSrc: 'المصدر',
+                modalSrc: 'المحفظة',
                 modalSrcVal: 'المحفظة الفورية',
                 modalFee: 'رسوم الشبكة',
                 confirmBtn: 'تأكيد',
@@ -3975,23 +3972,23 @@
                     wallet: 'المحفظة الفورية',
                     statusKey: 'completed',
                     date: formatBinanceHistoryDate(now - 86400000),
-                    detailDate: '23:48:58 14-12-2026',
+                    detailDate: '01:35:10 09-09-2026',
                     createdAtMs: now - 86400000
                 },
                 {
                     id: 'tx_seed_wd_1',
                     type: 'withdrawal',
                     token: 'USDT',
-                    amount: '1,213.99',
-                    grossAmount: '1,214',
+                    amount: '18,845',
+                    grossAmount: '18,855',
                     fee: '0,01',
                     network: 'BSC',
                     address: '0xf9fe639e94154953693c62744d28608d3f358014',
-                    txid: '0x29c7899952e0e3daa0d3b9fe253c83b571b919177c201b4394a308d5e12c5717',
+                    txid: '0xbc46285140dcb51acc250f3cacea4fbfcf2a072eb64e3e99f02fc6889bb8b584',
                     wallet: 'المحفظة الفورية',
                     statusKey: 'completed',
                     date: formatBinanceHistoryDate(now - 3600000 * 4),
-                    detailDate: '23:49:15 15-12-2026',
+                    detailDate: '02:33:39 09-09-2026',
                     createdAtMs: now - 3600000 * 4
                 }
             ];
@@ -4955,7 +4952,7 @@
                                 <button type="button" class="bn-detail-copy-btn" onclick="copyTextValue('${escapeHtml(displayTxid)}', 'تم نسخ رقم المعاملة Txid')" aria-label="Copy Txid">
                                     ${copySvg}
                                 </button>
-                                <span class="bn-detail-meta-value" style="text-decoration: underline;">${escapeHtml(displayTxid)}</span>
+                                <span class="bn-detail-meta-value">${escapeHtml(displayTxid)}</span>
                             </div>
                         </div>
                     </div>
@@ -5529,8 +5526,8 @@
                 showPendingScreen(
                     email,
                     'انتهت مدة الصلاحية',
-                    'انتهت المدة المحددة لصلاحية حسابك.',
-                    'تواصل مع الإدارة لتحديد تاريخ انتهاء جديد.'
+                    'انتهى التاريخ المحدد لصلاحية حسابك.',
+                    'تواصل مع الإدارة لتمديد الصلاحية.'
                 );
                 return;
             }
@@ -5538,64 +5535,76 @@
             grantAppAccess(email, data);
         }
 
+        function attachUserListener(email) {
+            clearTimersAndListeners();
+            const userRef = doc(db, 'users', email);
+
+            unsubscribeDoc = onSnapshot(userRef, async (snap) => {
+                if (snap.exists()) {
+                    await evaluateAccessState(email, snap.data(), userRef);
+                } else {
+                    const bindRes = await bindDeviceAtomically(userRef, email);
+                    if (bindRes.data) {
+                        await evaluateAccessState(email, bindRes.data, userRef);
+                    } else {
+                        showPendingScreen(
+                            email,
+                            'بانتظار تفعيل الصلاحية',
+                            'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
+                        );
+                    }
+                }
+            }, (err) => {
+                showPendingScreen(
+                    email,
+                    'تعذر التحقق من الصلاحية',
+                    `حدث خطأ أثناء مراقبة صلاحية الحساب (${err && err.code ? err.code : 'خطأ اتصال'}).`,
+                    'تحقق من الاتصال بالإنترنت ثم اضغط على تحديث حالة الصلاحية.'
+                );
+            });
+        }
+
         lockGateImmediately();
 
         onAuthStateChanged(auth, async (user) => {
-            clearTimersAndListeners();
-            currentUserDocData = null;
-
             if (!user || !user.email) {
+                clearTimersAndListeners();
+                currentUserDocData = null;
                 lockGateImmediately();
                 document.getElementById('authFormSection').style.display = 'block';
                 document.getElementById('authStatusSection').style.display = 'none';
                 return;
             }
 
-            lockGateImmediately();
-            const userEmail = user.email.toLowerCase();
-            const userRef = doc(db, 'users', userEmail);
+            const email = user.email.toLowerCase();
+            const userRef = doc(db, 'users', email);
 
             try {
-                const initialSnap = await getDoc(userRef);
-                if (initialSnap.exists()) {
-                    await evaluateAccessState(userEmail, initialSnap.data(), userRef);
+                const snap = await getDoc(userRef);
+                if (snap.exists()) {
+                    await evaluateAccessState(email, snap.data(), userRef);
                 } else {
-                    const createdRes = await bindDeviceAtomically(userRef, userEmail);
-                    if (createdRes.data) {
-                        currentUserDocData = createdRes.data;
+                    const bindRes = await bindDeviceAtomically(userRef, email);
+                    if (bindRes.data) {
+                        await evaluateAccessState(email, bindRes.data, userRef);
+                    } else {
+                        showPendingScreen(
+                            email,
+                            'بانتظار تفعيل الصلاحية',
+                            'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
+                        );
                     }
-                    showPendingScreen(
-                        userEmail,
-                        'بانتظار تفعيل الصلاحية',
-                        'حسابك مسجل ومربوط بهذا الجوال، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
-                    );
                 }
             } catch (err) {
                 showPendingScreen(
-                    userEmail,
-                    'تعذر التحقق من الصلاحية',
-                    `حدث خطأ أثناء الاتصال بقاعدة البيانات (${err && err.code ? err.code : 'خطأ اتصال'}).`,
-                    'تأكد من الاتصال بالإنترنت وإعدادات Firestore ثم اضغط على تحديث.'
+                    email,
+                    'مشكلة في قراءة الصلاحية',
+                    `تعذر قراءة بيانات الصلاحية (${err && err.code ? err.code : 'خطأ'}).`,
+                    'تأكد من إعدادات Firestore والاتصال بالإنترنت.'
                 );
             }
 
-            unsubscribeDoc = onSnapshot(userRef, async (docSnap) => {
-                if (!auth.currentUser) return;
-                if (docSnap.exists()) {
-                    await evaluateAccessState(userEmail, docSnap.data(), userRef);
-                } else {
-                    currentUserDocData = null;
-                    showPendingScreen(
-                        userEmail,
-                        'بانتظار تفعيل الصلاحية',
-                        'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
-                    );
-                }
-            }, (snapErr) => {
-                if (snapErr && snapErr.code === 'permission-denied') {
-                    lockGateImmediately();
-                }
-            });
+            attachUserListener(email);
         });
     </script>
 </body>
