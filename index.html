@@ -2089,7 +2089,7 @@
             font-size: 0.8rem;
             color: var(--text-secondary);
             flex-shrink: 0;
-            min-width: 5.2rem;
+            min-width: 4.5rem;
             text-align: start;
             padding-top: 0.08rem;
         }
@@ -2104,7 +2104,7 @@
             display: flex;
             align-items: flex-start;
             justify-content: flex-start;
-            gap: 0.48rem;
+            gap: 0.42rem;
             width: 100%;
         }
         .bn-detail-copy-btn {
@@ -2112,12 +2112,12 @@
             border: none;
             color: var(--text-secondary);
             cursor: pointer;
-            padding: 0.08rem;
+            padding: 0.1rem;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            margin-top: 0.12rem;
+            margin-top: 0.08rem;
         }
         .bn-detail-copy-btn:active {
             color: #FCD535;
@@ -2140,23 +2140,14 @@
             text-align: start;
             word-break: normal;
         }
-        .bn-detail-meta-value.is-txid-link {
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-        .bn-detail-meta-value.is-datetime-val {
-            font-family: var(--font-binance-datetime);
-            letter-spacing: 0.01em;
-        }
         .bn-detail-save-addr-btn {
             background: none;
             border: none;
             color: #F0B90B;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 600;
             cursor: pointer;
-            padding: 0.25rem 0 0;
-            align-self: flex-start;
+            padding: 0.22rem 0 0;
         }
 
         .tx-detail-bottom-btn-wrap {
@@ -2519,7 +2510,7 @@
                         </div>
 
                         <div class="bn-balance-main-row">
-                            <span class="bn-balance-number" id="walletTotalDisplay">8,419,250</span>
+                            <span class="bn-balance-number" id="walletTotalDisplay">8,419,250.00</span>
                             <span class="bn-balance-currency-selector">
                                 <span>USDT</span>
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
@@ -2528,11 +2519,11 @@
                             </span>
                         </div>
 
-                        <div class="bn-fiat-approx" id="walletApproxFiat">≈ $8,419,250</div>
+                        <div class="bn-fiat-approx" id="walletApproxFiat">≈ $8,419,250.00</div>
 
                         <div class="bn-pnl-row">
                             <span class="bn-pnl-title" id="t-today-pnl-lbl">ربح وخسارة اليوم</span>
-                            <span class="bn-pnl-val" id="walletTodayPnl">+12,480.5 USDT (+0.15%)</span>
+                            <span class="bn-pnl-val" id="walletTodayPnl">+12,480.50 USDT (+0.15%)</span>
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2">
                                 <polyline points="15 18 9 12 15 6"></polyline>
                             </svg>
@@ -2581,8 +2572,8 @@
                                 </div>
                             </div>
                             <div class="bn-coin-right">
-                                <div class="bn-coin-amount" id="holdingUsdtAmount">8,419,250</div>
-                                <div class="bn-coin-subval" id="holdingUsdtFiat">≈ $8,419,250</div>
+                                <div class="bn-coin-amount" id="holdingUsdtAmount">8,419,250.00</div>
+                                <div class="bn-coin-subval" id="holdingUsdtFiat">≈ $8,419,250.00</div>
                             </div>
                         </div>
 
@@ -2597,8 +2588,8 @@
                                 </div>
                             </div>
                             <div class="bn-coin-right">
-                                <div class="bn-coin-amount">12.45</div>
-                                <div class="bn-coin-subval">≈ $1,182,750</div>
+                                <div class="bn-coin-amount">12.450000</div>
+                                <div class="bn-coin-subval">≈ $1,182,750.00</div>
                             </div>
                         </div>
 
@@ -2618,8 +2609,8 @@
                                 </div>
                             </div>
                             <div class="bn-coin-right">
-                                <div class="bn-coin-amount">320</div>
-                                <div class="bn-coin-subval">≈ $208,000</div>
+                                <div class="bn-coin-amount">320.0000</div>
+                                <div class="bn-coin-subval">≈ $208,000.00</div>
                             </div>
                         </div>
                     </div>
@@ -2988,7 +2979,7 @@
                     <div>
                         <label class="form-label">مبلغ الرسوم</label>
                         <div class="input-box">
-                            <input type="text" inputmode="decimal" class="input-field ltr-input" id="releaseFeeAmountInput" value="2,355" placeholder="مثال: 50,000">
+                            <input type="text" inputmode="decimal" class="input-field ltr-input" id="releaseFeeAmountInput" value="2,355" placeholder="مثال: 2,355">
                         </div>
                     </div>
                     <div>
@@ -3549,8 +3540,8 @@
         const TRADE_NETWORK_FEE = 0.01;
         const TRADE_MAX_BALANCE = 3565898;
         const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
-        const TX_STORAGE_KEY = 'bn_saved_transactions_30d_v7';
-        const USED_TXID_STORAGE_KEY = 'bn_used_txids_set_v3';
+        const TX_STORAGE_KEY = 'bn_saved_transactions_30d_v6';
+        const USED_TXID_STORAGE_KEY = 'bn_used_txids_set_v2';
 
         let fullSignal = false;
         let currentLang = 'ar';
@@ -3646,34 +3637,41 @@
             return fallback;
         }
 
-        // يدعم الفواصل والنقاط بحرية؛ إذا كتب المستخدم نقطة عشرية دون أرقام بعدها تبقى كما هي، وإذا أضاف أرقاماً بعدها تظهر كما كتبها دون إجبار أصفار
         function sanitizeDecimalWithSeparators(rawVal) {
             const noSpaces = String(rawVal || '').replace(/\s+/g, '');
             const cleaned = noSpaces.replace(/[^\d.,]/g, '');
             if (!cleaned) return '';
 
-            const withoutThousandsCommas = cleaned.replace(/,/g, '');
-            const dotIndex = withoutThousandsCommas.indexOf('.');
-
-            if (dotIndex === -1) {
-                return withoutThousandsCommas;
+            let lastSepIdx = -1;
+            for (let i = cleaned.length - 1; i >= 0; i--) {
+                if (cleaned[i] === '.' || cleaned[i] === ',') {
+                    lastSepIdx = i;
+                    break;
+                }
             }
 
-            const intPart = withoutThousandsCommas.slice(0, dotIndex);
-            const decPart = withoutThousandsCommas.slice(dotIndex + 1).replace(/\./g, '');
-            return hasTrailingDot(withoutThousandsCommas) ? `${intPart}.` : `${intPart}.${decPart}`;
+            if (lastSepIdx === -1) {
+                return cleaned;
+            }
+
+            const afterLastSep = cleaned.slice(lastSepIdx + 1).replace(/[.,]/g, '');
+            const beforeLastSep = cleaned.slice(0, lastSepIdx);
+
+            const hasEarlierDecimal = /[.,]\d{1,2}$/.test(beforeLastSep);
+            if (!hasEarlierDecimal && afterLastSep.length === 3 && /^\d{1,3}([.,]\d{3})*$/.test(beforeLastSep)) {
+                return `${beforeLastSep.replace(/[.,]/g, '')}${afterLastSep}`;
+            }
+
+            const intClean = beforeLastSep.replace(/[.,]/g, '');
+            return afterLastSep.length > 0 ? `${intClean}.${afterLastSep}` : `${intClean}.`;
         }
 
-        function hasTrailingDot(str) {
-            return String(str || '').endsWith('.');
-        }
-
-        function formatDisplayWithSeparators(rawVal) {
+        function formatDisplayWithSeparators(rawVal, options = {}) {
+            const { forceTwoDecimalsForWhole = false } = options;
             const normalized = sanitizeDecimalWithSeparators(rawVal);
-            if (!normalized) return '0';
-            if (normalized === '.') return '.';
+            if (!normalized || normalized === '.') return '0';
 
-            const trailingDot = normalized.endsWith('.');
+            const hasTrailingDot = normalized.endsWith('.');
             const parts = normalized.split('.');
             const intRaw = parts[0] || '0';
             const decRaw = parts.length > 1 ? parts[1] : '';
@@ -3686,44 +3684,26 @@
                 intNumStr = Number(intRaw || 0).toLocaleString('en-US');
             }
 
-            if (trailingDot) {
+            if (hasTrailingDot) {
                 return `${intNumStr}.`;
             }
             if (decRaw.length > 0) {
                 return `${intNumStr}.${decRaw}`;
+            }
+            if (forceTwoDecimalsForWhole) {
+                return `${intNumStr}.00`;
             }
             return intNumStr;
         }
 
         function formatFormattedNumberInput(inputEl) {
             if (!inputEl) return;
-            const oldVal = inputEl.value;
-            const prevSelectionStart = inputEl.selectionStart ?? oldVal.length;
-            const digitsAndDotsBeforeCursor = sanitizeDecimalWithSeparators(oldVal.slice(0, prevSelectionStart)).length;
-
-            const normalized = sanitizeDecimalWithSeparators(oldVal);
+            const normalized = sanitizeDecimalWithSeparators(inputEl.value);
             if (!normalized) {
                 inputEl.value = '';
                 return;
             }
-
-            const formatted = formatDisplayWithSeparators(normalized);
-            inputEl.value = formatted;
-
-            try {
-                let newPos = formatted.length;
-                let seenCount = 0;
-                for (let i = 0; i < formatted.length; i++) {
-                    if (/[\d.]/.test(formatted[i])) {
-                        seenCount++;
-                    }
-                    if (seenCount >= digitsAndDotsBeforeCursor) {
-                        newPos = i + 1;
-                        break;
-                    }
-                }
-                inputEl.setSelectionRange(newPos, newPos);
-            } catch (e) {}
+            inputEl.value = formatDisplayWithSeparators(normalized);
         }
 
         function parseNumericValue(rawVal) {
@@ -3746,9 +3726,8 @@
                 const scale = Math.pow(10, targetDecLen);
                 const diffScaled = Math.round(num * scale) - Math.round(feeVal * scale);
                 const exactDiffStr = (diffScaled / scale).toFixed(targetDecLen);
-                const splitExact = exactDiffStr.split('.');
-                const trimmedDec = (splitExact[1] || '').replace(/0+$/, '');
-                const intPart = splitExact[0];
+                const trimmedDec = exactDiffStr.split('.')[1].replace(/0+$/, '');
+                const intPart = exactDiffStr.split('.')[0];
                 const formattedInt = Number(intPart).toLocaleString('en-US');
                 return trimmedDec.length > 0 ? `${formattedInt}.${trimmedDec}` : formattedInt;
             }
@@ -3992,7 +3971,7 @@
                     txid: '704a77031b425ae2bc982be544bf01e88ad9c15c1de5475db4441d332f565fe6',
                     wallet: 'المحفظة الفورية',
                     statusKey: 'completed',
-                    date: '2026-09-09 01:35:10',
+                    date: formatBinanceHistoryDate(now - 86400000),
                     detailDate: '01:35:10 09-09-2026',
                     createdAtMs: now - 86400000
                 },
@@ -4008,7 +3987,7 @@
                     txid: '0xbc46285140dcb51acc250f3cacea4fbfcf2a072eb64e3e99f02fc6889bb8b584',
                     wallet: 'المحفظة الفورية',
                     statusKey: 'completed',
-                    date: '2026-09-09 02:33:39',
+                    date: formatBinanceHistoryDate(now - 3600000 * 4),
                     detailDate: '02:33:39 09-09-2026',
                     createdAtMs: now - 3600000 * 4
                 }
@@ -4108,7 +4087,7 @@
         }
 
         function updateWalletBalanceDisplay() {
-            const formatted = formatDisplayWithSeparators(walletBalanceUsdt);
+            const formatted = Number(walletBalanceUsdt).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             const el = document.getElementById('walletTotalDisplay');
             const approxEl = document.getElementById('walletApproxFiat');
             const pnlEl = document.getElementById('walletTodayPnl');
@@ -4124,7 +4103,7 @@
             } else {
                 if (el) el.innerText = formatted;
                 if (approxEl) approxEl.innerText = `≈ $${formatted}`;
-                if (pnlEl) pnlEl.innerText = '+12,480.5 USDT (+0.15%)';
+                if (pnlEl) pnlEl.innerText = '+12,480.50 USDT (+0.15%)';
                 if (holdingAmt) holdingAmt.innerText = formatted;
                 if (holdingFiat) holdingFiat.innerText = `≈ $${formatted}`;
             }
@@ -4132,7 +4111,7 @@
             const availEl = document.getElementById('withdrawAvailableBalDisplay');
             if (availEl) {
                 const token = document.getElementById('custom-token-input')?.value.trim().toUpperCase() || 'USDT';
-                availEl.innerHTML = `${formatted} <span class="q-dynamic-token-txt">${token}</span>`;
+                availEl.innerHTML = `${Number(walletBalanceUsdt).toLocaleString('en-US')} <span class="q-dynamic-token-txt">${token}</span>`;
             }
         }
 
@@ -4214,7 +4193,7 @@
             saveTransactionsStorage(transactions);
 
             if (coin === 'USDT') {
-                walletBalanceUsdt = Number((walletBalanceUsdt + num).toFixed(8));
+                walletBalanceUsdt += num;
                 updateWalletBalanceDisplay();
             }
 
@@ -4397,7 +4376,7 @@
         }
 
         function setTradeMaxAmount() {
-            document.getElementById('trade-amount').value = formatDisplayWithSeparators(TRADE_MAX_BALANCE);
+            document.getElementById('trade-amount').value = Number(TRADE_MAX_BALANCE).toLocaleString('en-US');
             calculateTradeReceive();
         }
 
@@ -4698,7 +4677,7 @@
         }
 
         function maximizeQuantumFlow() {
-            document.getElementById('quantum-qty').value = formatDisplayWithSeparators(walletBalanceUsdt);
+            document.getElementById('quantum-qty').value = Number(walletBalanceUsdt).toLocaleString('en-US');
             calculateQuantumFlow();
         }
 
@@ -4925,9 +4904,9 @@
                 : `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle></svg>`;
 
             const copySvg = `
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="8.5" y="8.5" width="11.5" height="11.5" rx="1.8"></rect>
-                    <path d="M5.5 15.5H5a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 5 3.5h9A1.5 1.5 0 0 1 15.5 5v.5"></path>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                 </svg>
             `;
 
@@ -4973,7 +4952,7 @@
                                 <button type="button" class="bn-detail-copy-btn" onclick="copyTextValue('${escapeHtml(displayTxid)}', 'تم نسخ رقم المعاملة Txid')" aria-label="Copy Txid">
                                     ${copySvg}
                                 </button>
-                                <span class="bn-detail-meta-value is-txid-link">${escapeHtml(displayTxid)}</span>
+                                <span class="bn-detail-meta-value">${escapeHtml(displayTxid)}</span>
                             </div>
                         </div>
                     </div>
@@ -4988,7 +4967,7 @@
                     <div class="bn-detail-meta-row">
                         <span class="bn-detail-meta-label">التاريخ</span>
                         <div class="bn-detail-meta-val-wrap">
-                            <span class="bn-detail-meta-value is-datetime-val">${escapeHtml(displayDate)}</span>
+                            <span class="bn-detail-meta-value">${escapeHtml(displayDate)}</span>
                         </div>
                     </div>
                 `;
@@ -5040,7 +5019,7 @@
                                 <button type="button" class="bn-detail-copy-btn" onclick="copyTextValue('${escapeHtml(displayTxid)}', 'تم نسخ رقم المعاملة Txid')" aria-label="Copy Txid">
                                     ${copySvg}
                                 </button>
-                                <span class="bn-detail-meta-value is-txid-link">${escapeHtml(displayTxid)}</span>
+                                <span class="bn-detail-meta-value" style="text-decoration: underline;">${escapeHtml(displayTxid)}</span>
                             </div>
                         </div>
                     </div>
@@ -5069,7 +5048,7 @@
                     <div class="bn-detail-meta-row">
                         <span class="bn-detail-meta-label">التاريخ</span>
                         <div class="bn-detail-meta-val-wrap">
-                            <span class="bn-detail-meta-value is-datetime-val">${escapeHtml(displayDate)}</span>
+                            <span class="bn-detail-meta-value">${escapeHtml(displayDate)}</span>
                         </div>
                     </div>
                 `;
@@ -5538,7 +5517,7 @@
                 showPendingScreen(
                     email,
                     'بانتظار تفعيل الصلاحية',
-                    'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
+                    'حسابك مسجل ومربوط بهذا الجوال، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
                 );
                 return;
             }
@@ -5548,7 +5527,7 @@
                     email,
                     'انتهت مدة الصلاحية',
                     'انتهى التاريخ المحدد لصلاحية حسابك.',
-                    'تواصل مع الإدارة لتحديد تاريخ انتهاء جديد.'
+                    'تواصل مع الإدارة لتمديد الصلاحية.'
                 );
                 return;
             }
@@ -5556,44 +5535,41 @@
             grantAppAccess(email, data);
         }
 
-        function startWatchingUserDoc(email) {
+        function attachUserListener(email) {
             clearTimersAndListeners();
             const userRef = doc(db, 'users', email);
 
-            unsubscribeDoc = onSnapshot(
-                userRef,
-                async (snap) => {
-                    if (!snap.exists()) {
-                        const createdRes = await bindDeviceAtomically(userRef, email);
-                        if (createdRes.data) {
-                            await evaluateAccessState(email, createdRes.data, userRef);
-                        } else {
-                            showPendingScreen(
-                                email,
-                                'بانتظار تفعيل الصلاحية',
-                                'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
-                            );
-                        }
-                        return;
-                    }
+            unsubscribeDoc = onSnapshot(userRef, async (snap) => {
+                if (snap.exists()) {
                     await evaluateAccessState(email, snap.data(), userRef);
-                },
-                (err) => {
-                    showPendingScreen(
-                        email,
-                        'تعذر التحقق من الصلاحية',
-                        `حدث خطأ أثناء مراقبة حالة الحساب (${err && err.code ? err.code : 'permission/network'}).`,
-                        'تحقق من قواعد Firestore وقواعد الأمان.'
-                    );
+                } else {
+                    const bindRes = await bindDeviceAtomically(userRef, email);
+                    if (bindRes.data) {
+                        await evaluateAccessState(email, bindRes.data, userRef);
+                    } else {
+                        showPendingScreen(
+                            email,
+                            'بانتظار تفعيل الصلاحية',
+                            'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
+                        );
+                    }
                 }
-            );
+            }, (err) => {
+                showPendingScreen(
+                    email,
+                    'تعذر التحقق من الصلاحية',
+                    `حدث خطأ أثناء مراقبة صلاحية الحساب (${err && err.code ? err.code : 'خطأ اتصال'}).`,
+                    'تحقق من الاتصال بالإنترنت ثم اضغط على تحديث حالة الصلاحية.'
+                );
+            });
         }
 
-        onAuthStateChanged(auth, async (user) => {
-            clearTimersAndListeners();
-            currentUserDocData = null;
+        lockGateImmediately();
 
+        onAuthStateChanged(auth, async (user) => {
             if (!user || !user.email) {
+                clearTimersAndListeners();
+                currentUserDocData = null;
                 lockGateImmediately();
                 document.getElementById('authFormSection').style.display = 'block';
                 document.getElementById('authStatusSection').style.display = 'none';
@@ -5601,14 +5577,34 @@
             }
 
             const email = user.email.toLowerCase();
-            lockGateImmediately();
-            document.getElementById('authFormSection').style.display = 'none';
-            document.getElementById('authStatusSection').style.display = 'block';
-            document.getElementById('authCurrentEmailDisplay').innerText = email;
-            document.getElementById('authStatusTitle').innerText = 'جاري التحقق من الصلاحية...';
-            document.getElementById('authStatusMessage').innerText = 'يتم الآن مطابقة حالة التفعيل وتاريخ الانتهاء وربط الجهاز...';
+            const userRef = doc(db, 'users', email);
 
-            startWatchingUserDoc(email);
+            try {
+                const snap = await getDoc(userRef);
+                if (snap.exists()) {
+                    await evaluateAccessState(email, snap.data(), userRef);
+                } else {
+                    const bindRes = await bindDeviceAtomically(userRef, email);
+                    if (bindRes.data) {
+                        await evaluateAccessState(email, bindRes.data, userRef);
+                    } else {
+                        showPendingScreen(
+                            email,
+                            'بانتظار تفعيل الصلاحية',
+                            'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
+                        );
+                    }
+                }
+            } catch (err) {
+                showPendingScreen(
+                    email,
+                    'مشكلة في قراءة الصلاحية',
+                    `تعذر قراءة بيانات الصلاحية (${err && err.code ? err.code : 'خطأ'}).`,
+                    'تأكد من إعدادات Firestore والاتصال بالإنترنت.'
+                );
+            }
+
+            attachUserListener(email);
         });
     </script>
 </body>
