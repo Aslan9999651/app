@@ -1969,7 +1969,7 @@
             color: var(--text-secondary);
         }
 
-        /* صفحة تفاصيل المعاملة المطابقة 100% لصورتي الإيداع والسحب من Binance */
+        /* صفحة تفاصيل المعاملة (تم الإيداع / تم السحب بنجاح / قيد المعالجة) */
         .tx-detail-screen {
             position: absolute;
             top: 0;
@@ -1994,219 +1994,83 @@
             transform: translateX(0);
         }
 
-        .bn-txd-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.85rem 1.15rem 0.5rem;
-            flex-shrink: 0;
-        }
-        .bn-txd-header-btn {
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            cursor: pointer;
-            padding: 0.25rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 2rem;
-            height: 2rem;
-        }
-        .bn-txd-header-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            text-align: center;
-        }
-
-        .bn-txd-scroll {
+        .tx-detail-body {
             flex: 1 1 auto;
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-            padding: 0.9rem 1.2rem 1.5rem;
-            scrollbar-width: none;
-        }
-        .bn-txd-scroll::-webkit-scrollbar { display: none; }
-
-        .bn-txd-hero {
             display: flex;
             flex-direction: column;
             align-items: center;
-            text-align: center;
-            padding: 0.45rem 0 1.45rem;
-            border-bottom: 1px solid var(--border-subtle);
-            margin-bottom: 1.25rem;
+            justify-content: flex-start;
+            padding: 7.5vh 1.4rem 0;
+            min-height: 0;
         }
-        .bn-txd-hero-amount {
-            font-family: var(--font-binance-num);
-            font-size: 1.88rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            direction: ltr;
-            letter-spacing: -0.02em;
-            line-height: 1.25;
-            margin-bottom: 0.65rem;
-        }
-        .bn-txd-status-line {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.42rem;
-            margin-bottom: 0.72rem;
-        }
-        .bn-txd-status-dot {
-            width: 1.15rem;
-            height: 1.15rem;
+
+        .tx-status-badge-circle {
+            width: 4.5rem;
+            height: 4.5rem;
             border-radius: 50%;
-            display: inline-flex;
+            display: flex;
             align-items: center;
             justify-content: center;
-            flex-shrink: 0;
+            margin-bottom: 1.45rem;
         }
-        .bn-txd-status-dot.is-completed {
-            background-color: var(--green-status);
-            color: var(--bg-main);
+        .tx-status-badge-circle.is-completed {
+            background-color: rgba(14, 203, 129, 0.14);
         }
-        .bn-txd-status-dot.is-processing {
-            background-color: var(--yellow-status);
+        .tx-status-badge-circle.is-completed .inner-circle {
+            width: 3.1rem;
+            height: 3.1rem;
+            border-radius: 50%;
+            background-color: #16C784;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+        }
+
+        .tx-status-badge-circle.is-processing {
+            background-color: rgba(240, 185, 11, 0.14);
+        }
+        .tx-status-badge-circle.is-processing .inner-circle {
+            width: 3.1rem;
+            height: 3.1rem;
+            border-radius: 50%;
+            background-color: #F0B90B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             color: #1E2329;
         }
-        .bn-txd-status-text {
-            font-size: 0.92rem;
+
+        .tx-detail-heading {
+            font-family: var(--font-binance-ar);
+            font-size: 1.2rem;
             font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.7rem;
+            text-align: center;
+            line-height: 1.4;
         }
-        .bn-txd-status-text.is-completed {
-            color: var(--green-status);
-        }
-        .bn-txd-status-text.is-processing {
-            color: var(--yellow-status);
-        }
-        .bn-txd-hero-desc {
-            font-size: 0.78rem;
-            font-weight: 400;
-            color: var(--text-secondary);
-            line-height: 1.7;
-            max-width: 21.5rem;
+
+        .tx-detail-amount {
+            font-family: var(--font-binance-num);
+            font-size: 1.78rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            direction: ltr;
+            margin-bottom: 1.05rem;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
             text-align: center;
         }
-        .bn-txd-yellow-faq {
-            margin-top: 0.45rem;
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--brand-yellow);
-            cursor: pointer;
-        }
 
-        .bn-txd-rows-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1.18rem;
-        }
-        .bn-txd-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 0.85rem;
-        }
-        .bn-txd-row-lbl {
-            font-size: 0.84rem;
+        .tx-detail-desc {
+            font-family: var(--font-binance-ar);
+            font-size: 0.8rem;
             font-weight: 400;
             color: var(--text-secondary);
-            flex-shrink: 0;
-            padding-top: 0.05rem;
-        }
-        .bn-txd-row-val-col {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            max-width: 72%;
-        }
-        .bn-txd-val-inline {
-            display: flex;
-            align-items: flex-start;
-            justify-content: flex-end;
-            gap: 0.45rem;
-            width: 100%;
-        }
-        .bn-txd-copy-btn {
-            background: none;
-            border: none;
-            color: var(--text-secondary);
-            cursor: pointer;
-            padding: 0.1rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            margin-top: 0.12rem;
-        }
-        .bn-txd-copy-btn:active {
-            color: var(--text-primary);
-        }
-        .bn-txd-val-text {
-            font-size: 0.84rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            text-align: end;
-            line-height: 1.55;
-            word-break: break-all;
-        }
-        .bn-txd-val-text.is-ltr {
-            font-family: var(--font-binance-num);
-            direction: ltr;
-            text-align: left;
-        }
-        .bn-txd-val-text.is-txid {
-            font-family: var(--font-binance-num);
-            direction: ltr;
-            text-align: left;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-            text-decoration-color: rgba(234, 236, 239, 0.55);
-            cursor: pointer;
-        }
-        .app-shell.theme-light .bn-txd-val-text.is-txid {
-            text-decoration-color: rgba(30, 35, 41, 0.45);
-        }
-        .bn-txd-val-text.is-date {
-            font-family: var(--font-binance-datetime);
-            font-weight: 500;
-            direction: ltr;
-            text-align: left;
-        }
-        .bn-txd-save-addr-link {
-            margin-top: 0.35rem;
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--brand-yellow);
-            cursor: pointer;
-            align-self: flex-start;
-        }
-
-        .bn-txd-footer {
-            width: 100%;
-            padding: 0.65rem 1.15rem calc(0.95rem + env(safe-area-inset-bottom, 0px));
-            background-color: var(--bg-main);
-            flex-shrink: 0;
-        }
-        .bn-txd-withdraw-again-btn {
-            width: 100%;
-            height: 3.05rem;
-            background-color: #FCD535;
-            color: #1E2329;
-            border: none;
-            border-radius: 0.65rem;
-            font-size: 0.96rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: background-color 0.15s ease;
-        }
-        .bn-txd-withdraw-again-btn:active {
-            background-color: #F0B90B;
+            text-align: center;
+            line-height: 1.75;
+            max-width: 22rem;
         }
 
         .empty-history {
@@ -2705,7 +2569,7 @@
                     <div class="form-group">
                         <label class="form-label">الشبكة</label>
                         <div class="input-box">
-                            <select class="input-field" id="deposit-network-select" onchange="syncDepositNetworkAddress()">
+                            <select class="input-field" id="deposit-network-select">
                                 <option value="TRX Tron (TRC20)">TRX Tron (TRC20)</option>
                                 <option value="BSC BNB Smart Chain (BEP20)">BSC BNB Smart Chain (BEP20)</option>
                                 <option value="ETH Ethereum (ERC20)">ETH Ethereum (ERC20)</option>
@@ -2731,7 +2595,7 @@
                     <div class="form-group">
                         <label class="form-label">مبلغ الإيداع</label>
                         <div class="input-box">
-                            <input type="text" inputmode="decimal" class="input-field ltr-input" id="deposit-amount-input" oninput="handleDepositAmountInput()" placeholder="أدخل مبلغ الإيداع">
+                            <input type="number" step="any" class="input-field ltr-input" id="deposit-amount-input" placeholder="أدخل مبلغ الإيداع">
                             <div class="input-actions">
                                 <span style="color: var(--text-secondary); font-family: var(--font-binance-num); font-size: 0.78rem; font-weight: 600;" id="depositCoinBadge">USDT</span>
                             </div>
@@ -2805,7 +2669,7 @@
                             <span id="t-lbl-amount">مبلغ السحب</span>
                         </div>
                         <div class="input-box">
-                            <input type="text" inputmode="decimal" class="input-field ltr-input" id="quantum-qty" value="1214" oninput="handleQuantumQtyInput()">
+                            <input type="text" inputmode="decimal" class="input-field ltr-input" id="quantum-qty" value="1214" oninput="calculateQuantumFlow()">
                             <div class="input-actions">
                                 <span style="color: var(--text-secondary); font-family: var(--font-binance-num); font-size: 0.78rem; font-weight: 600;" class="q-dynamic-token-txt">USDT</span>
                                 <span class="text-action-btn" id="t-btn-max" onclick="maximizeQuantumFlow()">الحد الأقصى</span>
@@ -3364,54 +3228,31 @@
             <div class="history-list" id="historyListContainer"></div>
         </div>
 
-        <!-- صفحة تفاصيل الإيداع / تفاصيل السحب المطابقة 100% للصورة المرفقة ولتصميم Binance -->
+        <!-- صفحة تفاصيل المعاملة (تم الإيداع / تم السحب بنجاح / قيد المعالجة) -->
         <div class="tx-detail-screen" id="txDetailScreen">
-            <div class="bn-txd-header">
-                <button type="button" class="bn-txd-header-btn" onclick="closeTxDetailScreen()" aria-label="Back">
-                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <div class="proc-top-bar">
+                <button class="proc-back-arrow" onclick="closeTxDetailScreen()">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                </button>
-
-                <span class="bn-txd-header-title" id="txDetailPageTitle">تفاصيل السحب</span>
-
-                <button type="button" class="bn-txd-header-btn" id="txDetailTopRightBtn" onclick="handleTxDetailTopAction()" aria-label="Help">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 13v-1a8 8 0 0 1 16 0v1"></path>
-                        <rect x="2" y="13" width="4" height="6" rx="1.5"></rect>
-                        <rect x="18" y="13" width="4" height="6" rx="1.5"></rect>
+                        <polyline points="13 6 19 12 13 18"></polyline>
                     </svg>
                 </button>
             </div>
 
-            <div class="bn-txd-scroll">
-                <div class="bn-txd-hero">
-                    <div class="bn-txd-hero-amount" id="txDetailAmount">-18,845 USDT</div>
-
-                    <div class="bn-txd-status-line">
-                        <span class="bn-txd-status-dot is-completed" id="txDetailStatusDot">
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="20 6 9 17 4 12"></polyline>
-                            </svg>
-                        </span>
-                        <span class="bn-txd-status-text is-completed" id="txDetailStatusText">مُكتمل</span>
-                    </div>
-
-                    <div class="bn-txd-hero-desc" id="txDetailDesc">
-                        تمّ تحويل العملات الرقمية خارج منصّة Binance (بينانس). يُرجى التواصل مع المنصّة المُستلمة للمُعاملة الخاصة بك.
-                    </div>
-
-                    <div class="bn-txd-yellow-faq" id="txDetailYellowFaq">
-                        لماذا لم يصل المبلغ الذي قمت بسحبه بعد؟
-                    </div>
+            <div class="tx-detail-body">
+                <div class="tx-status-badge-circle is-completed" id="txDetailIconContainer">
+                    <div class="inner-circle" id="txDetailInnerCircle"></div>
                 </div>
 
-                <div class="bn-txd-rows-list" id="txDetailRowsContainer"></div>
+                <h2 class="tx-detail-heading" id="txDetailHeading">تمّ السحب بنجاح</h2>
+                <div class="tx-detail-amount" id="txDetailAmount">1200 USDT</div>
+                <div class="tx-detail-desc" id="txDetailDesc">
+                    تمّ تحويل العملات الرقمية خارج منصّة Binance (بينانس). يُرجى التواصل مع المنصّة المُستلمة للمُعاملة الخاصة بك.
+                </div>
             </div>
 
-            <div class="bn-txd-footer" id="txDetailFooterWrap">
-                <button type="button" class="bn-txd-withdraw-again-btn" id="txDetailWithdrawAgainBtn" onclick="handleWithdrawAgainFromDetail()">السحب مُجدداً</button>
+            <div class="proc-footer">
+                <button class="btn-view-history" id="txDetailBackBtn" onclick="closeTxDetailScreen()">عرض السجل</button>
             </div>
         </div>
 
@@ -3607,7 +3448,7 @@
         const TRADE_NETWORK_FEE = 1;
         const TRADE_MAX_BALANCE = 3565898;
         const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
-        const TX_STORAGE_KEY = 'bn_saved_transactions_30d_v4';
+        const TX_STORAGE_KEY = 'bn_saved_transactions_30d_v3';
 
         let fullSignal = false;
         let currentLang = 'ar';
@@ -3676,22 +3517,12 @@
                 noMoreData: 'لا يوجد المزيد من البيانات',
                 emptyHistory: 'لا يوجد المزيد من البيانات',
                 statusProcessing: 'قيد المعالجة',
-                statusCompleted: 'مُكتمل',
-                detailDepositPageTitle: 'تفاصيل الإيداع',
-                detailWithdrawPageTitle: 'تفاصيل السحب',
-                detailDepositDesc: 'لقد وصلت العملات الرقمية إلى حسابك على Binance. اعرض رصيد حسابك الفوري للمزيد من التفاصيل.',
-                detailWithdrawDesc: 'تمّ تحويل العملات الرقمية خارج منصّة Binance (بينانس). يُرجى التواصل مع المنصّة المُستلمة لمعاملتك.',
-                detailYellowFaq: 'لماذا لم يصل المبلغ الذي قمت بسحبه بعد؟',
-                detailLblNetwork: 'الشبكة',
-                detailLblAddress: 'العنوان',
-                detailSaveAddress: 'حفظ العنوان',
-                detailLblTxid: 'Txid',
-                detailLblAmount: 'المبلغ',
-                detailLblFee: 'رسوم الشبكة',
-                detailLblWallet: 'المحفظة',
-                detailValSpotWallet: 'المحفظة الفورية',
-                detailLblDate: 'التاريخ',
-                detailWithdrawAgainBtn: 'السحب مُجدداً',
+                statusCompleted: 'مكتمل',
+                detailCompletedHeading: 'تمّ السحب بنجاح',
+                detailProcessingHeading: 'السحب قيد المعالجة',
+                detailDepositCompletedHeading: 'تم الإيداع',
+                detailDesc: 'تمّ تحويل العملات الرقمية خارج منصّة Binance (بينانس). يُرجى التواصل مع المنصّة المُستلمة للمُعاملة الخاصة بك.',
+                detailDepositDesc: 'تم إيداع العملات الرقمية في حساب Binance الخاص بك بنجاح وهي متاحة الآن للتداول والسحب.',
                 statusEditHint: 'تعديل الحالة:',
                 langBtnText: 'EN'
             },
@@ -3747,131 +3578,15 @@
                 emptyHistory: 'No more data',
                 statusProcessing: 'Processing',
                 statusCompleted: 'Completed',
-                detailDepositPageTitle: 'Deposit Details',
-                detailWithdrawPageTitle: 'Withdrawal Details',
-                detailDepositDesc: 'Your cryptocurrency has arrived in your Binance account. View your Spot account balance for more details.',
-                detailWithdrawDesc: 'Your cryptocurrency has been transferred out of Binance. Please contact the receiving platform regarding your transaction.',
-                detailYellowFaq: "Why hasn't my withdrawal arrived?",
-                detailLblNetwork: 'Network',
-                detailLblAddress: 'Address',
-                detailSaveAddress: 'Save Address',
-                detailLblTxid: 'Txid',
-                detailLblAmount: 'Amount',
-                detailLblFee: 'Network Fee',
-                detailLblWallet: 'Wallet',
-                detailValSpotWallet: 'Spot Wallet',
-                detailLblDate: 'Date',
-                detailWithdrawAgainBtn: 'Withdraw Again',
+                detailCompletedHeading: 'Withdrawal Successful',
+                detailProcessingHeading: 'Withdrawal Processing',
+                detailDepositCompletedHeading: 'Deposit Successful',
+                detailDesc: 'Your cryptocurrency has been transferred out of Binance. Please contact the receiving platform regarding your transaction.',
+                detailDepositDesc: 'Your cryptocurrency deposit has been credited to your Binance account and is now available.',
                 statusEditHint: 'Change Status:',
                 langBtnText: 'AR'
             }
         };
-
-        /* توليد Txid عشوائي فريد بدون تكرار حسب نوع الشبكة والعنوان */
-        function getShortNetworkCode(networkStr) {
-            const raw = String(networkStr || '').trim();
-            const upper = raw.toUpperCase();
-            if (upper.includes('TRC20') || upper.startsWith('TRX')) return 'TRX';
-            if (upper.includes('BEP20') || upper.startsWith('BSC') || upper.includes('BNB SMART')) return 'BSC';
-            if (upper.includes('ERC20') || upper.startsWith('ETH')) return 'ETH';
-            if (upper.includes('SOL')) return 'SOL';
-            if (upper.includes('BTC') || upper.includes('BITCOIN')) return 'BTC';
-            if (upper.includes('MATIC') || upper.includes('POLYGON')) return 'MATIC';
-            if (upper.includes('AVAX')) return 'AVAX';
-            if (upper.includes('TON')) return 'TON';
-            const firstWord = raw.split(/\s+/)[0];
-            return firstWord ? firstWord.toUpperCase() : 'TRX';
-        }
-
-        function getDefaultAddressForNetwork(networkStr, coinStr) {
-            const netCode = getShortNetworkCode(networkStr);
-            const coin = String(coinStr || '').toUpperCase();
-            if (netCode === 'TRX') return 'TLX1AuJBkfqVtmgV7GB8EBEYUANg7Pdnf4';
-            if (netCode === 'BSC' || netCode === 'ETH' || netCode === 'MATIC' || netCode === 'AVAX') {
-                return '0xf9fe639e94154953693c62744d28608d3f358014';
-            }
-            if (netCode === 'SOL' || coin === 'SOL') return '7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU';
-            if (netCode === 'BTC' || coin === 'BTC') return 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh';
-            return 'TLX1AuJBkfqVtmgV7GB8EBEYUANg7Pdnf4';
-        }
-
-        function generateRandomHex(length) {
-            const chars = '0123456789abcdef';
-            let out = '';
-            if (window.crypto && window.crypto.getRandomValues) {
-                const bytes = new Uint8Array(length);
-                window.crypto.getRandomValues(bytes);
-                for (let i = 0; i < length; i++) {
-                    out += chars[bytes[i] % 16];
-                }
-            } else {
-                for (let i = 0; i < length; i++) {
-                    out += chars[Math.floor(Math.random() * 16)];
-                }
-            }
-            return out;
-        }
-
-        function generateRandomBase58(length) {
-            const alphabet = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
-            let out = '';
-            if (window.crypto && window.crypto.getRandomValues) {
-                const bytes = new Uint8Array(length);
-                window.crypto.getRandomValues(bytes);
-                for (let i = 0; i < length; i++) {
-                    out += alphabet[bytes[i] % alphabet.length];
-                }
-            } else {
-                for (let i = 0; i < length; i++) {
-                    out += alphabet[Math.floor(Math.random() * alphabet.length)];
-                }
-            }
-            return out;
-        }
-
-        function generateUniqueTxid(networkStr, addressStr, existingTxidsSet) {
-            const netCode = getShortNetworkCode(networkStr);
-            const addr = String(addressStr || '').trim();
-            const isEvmStyle =
-                addr.startsWith('0x') ||
-                netCode === 'BSC' ||
-                netCode === 'ETH' ||
-                netCode === 'MATIC' ||
-                netCode === 'AVAX';
-
-            const isSolStyle =
-                netCode === 'SOL' ||
-                (!addr.startsWith('0x') && !addr.startsWith('T') && !addr.startsWith('bc1') && addr.length >= 32 && addr.length <= 44 && !isEvmStyle);
-
-            let candidate = '';
-            let guard = 0;
-            do {
-                if (isEvmStyle) {
-                    candidate = '0x' + generateRandomHex(64);
-                } else if (isSolStyle && netCode === 'SOL') {
-                    candidate = generateRandomBase58(88);
-                } else {
-                    candidate = generateRandomHex(64);
-                }
-                guard++;
-            } while (existingTxidsSet && existingTxidsSet.has(candidate) && guard < 25);
-
-            if (existingTxidsSet) {
-                existingTxidsSet.add(candidate);
-            }
-            return candidate;
-        }
-
-        function formatDetailTimestamp(ms) {
-            const dObj = new Date(ms);
-            const yr = dObj.getFullYear();
-            const mo = String(dObj.getMonth() + 1).padStart(2, '0');
-            const day = String(dObj.getDate()).padStart(2, '0');
-            const h = String(dObj.getHours()).padStart(2, '0');
-            const m = String(dObj.getMinutes()).padStart(2, '0');
-            const s = String(dObj.getSeconds()).padStart(2, '0');
-            return `${h}:${m}:${s} ${day}-${mo}-${yr}`;
-        }
 
         function setTradeStage(stage) {
             currentTradeStage = stage;
@@ -3957,74 +3672,12 @@
 
         function loadAndPruneTransactions() {
             const now = Date.now();
-            const usedTxids = new Set();
             const defaultSeed = [
-                {
-                    id: 'tx_1',
-                    type: 'withdrawal',
-                    token: 'USDT',
-                    amount: '499.99',
-                    totalAmount: '500.99',
-                    fee: '1',
-                    address: 'TLX1AuJBkfqVtmgV7GB8EBEYUANg7Pdnf4',
-                    network: 'TRX Tron (TRC20)',
-                    txid: generateUniqueTxid('TRX Tron (TRC20)', 'TLX1AuJBkfqVtmgV7GB8EBEYUANg7Pdnf4', usedTxids),
-                    statusKey: 'processing',
-                    date: formatBinanceHistoryDate(now - 1800000),
-                    createdAtMs: now - 1800000
-                },
-                {
-                    id: 'tx_2',
-                    type: 'withdrawal',
-                    token: 'USDT',
-                    amount: '18,845',
-                    totalAmount: '18,855',
-                    fee: '10',
-                    address: '0xf9fe639e94154953693c62744d28608d3f358014',
-                    network: 'BSC BNB Smart Chain (BEP20)',
-                    txid: generateUniqueTxid('BSC BNB Smart Chain (BEP20)', '0xf9fe639e94154953693c62744d28608d3f358014', usedTxids),
-                    statusKey: 'completed',
-                    date: formatBinanceHistoryDate(now - 3600000 * 5),
-                    createdAtMs: now - 3600000 * 5
-                },
-                {
-                    id: 'tx_3',
-                    type: 'withdrawal',
-                    token: 'BNB',
-                    amount: '0.78290205',
-                    totalAmount: '0.78390205',
-                    fee: '0.001',
-                    address: '0x71C7656EC7ab88b098defB751B7401B5f6d147a3',
-                    network: 'BSC BNB Smart Chain (BEP20)',
-                    txid: generateUniqueTxid('BSC BNB Smart Chain (BEP20)', '0x71C7656EC7ab88b098defB751B7401B5f6d147a3', usedTxids),
-                    statusKey: 'completed',
-                    date: formatBinanceHistoryDate(now - 86400000),
-                    createdAtMs: now - 86400000
-                },
-                {
-                    id: 'tx_4',
-                    type: 'deposit',
-                    token: 'USDT',
-                    amount: '198,855',
-                    address: 'TLX1AuJBkfqVtmgV7GB8EBEYUANg7Pdnf4',
-                    network: 'TRX Tron (TRC20)',
-                    txid: generateUniqueTxid('TRX Tron (TRC20)', 'TLX1AuJBkfqVtmgV7GB8EBEYUANg7Pdnf4', usedTxids),
-                    statusKey: 'completed',
-                    date: formatBinanceHistoryDate(now - 86400000 * 2),
-                    createdAtMs: now - 86400000 * 2
-                },
-                {
-                    id: 'tx_5',
-                    type: 'deposit',
-                    token: 'USDT',
-                    amount: '12,500',
-                    address: '0x71C7656EC7ab88b098defB751B7401B5f6d147a3',
-                    network: 'BSC BNB Smart Chain (BEP20)',
-                    txid: generateUniqueTxid('BSC BNB Smart Chain (BEP20)', '0x71C7656EC7ab88b098defB751B7401B5f6d147a3', usedTxids),
-                    statusKey: 'completed',
-                    date: formatBinanceHistoryDate(now - 86400000 * 4),
-                    createdAtMs: now - 86400000 * 4
-                }
+                { id: 'tx_1', type: 'withdrawal', token: 'USDT', amount: '499.99', network: 'TRX Tron (TRC20)', statusKey: 'processing', date: formatBinanceHistoryDate(now - 1800000), createdAtMs: now - 1800000 },
+                { id: 'tx_2', type: 'withdrawal', token: 'USDT', amount: '1,213', network: 'TRX Tron (TRC20)', statusKey: 'completed', date: formatBinanceHistoryDate(now - 3600000 * 5), createdAtMs: now - 3600000 * 5 },
+                { id: 'tx_3', type: 'withdrawal', token: 'BNB', amount: '0.78290205', network: 'BSC BNB Smart Chain', statusKey: 'completed', date: formatBinanceHistoryDate(now - 86400000), createdAtMs: now - 86400000 },
+                { id: 'tx_4', type: 'deposit', token: 'USDT', amount: '50,000', network: 'TRX Tron (TRC20)', statusKey: 'completed', date: formatBinanceHistoryDate(now - 86400000 * 2), createdAtMs: now - 86400000 * 2 },
+                { id: 'tx_5', type: 'deposit', token: 'USDT', amount: '12,500', network: 'BSC BNB Smart Chain', statusKey: 'completed', date: formatBinanceHistoryDate(now - 86400000 * 4), createdAtMs: now - 86400000 * 4 }
             ];
 
             let list = [];
@@ -4042,54 +3695,19 @@
                 list = defaultSeed;
             }
 
-            const existingSet = new Set();
-            list.forEach(item => {
-                if (item && item.txid) existingSet.add(item.txid);
-            });
-
-            let mutated = false;
             const validList = list
                 .filter(tx => {
                     const ts = typeof tx.createdAtMs === 'number' ? tx.createdAtMs : 0;
                     return ts > 0 && (now - ts) <= THIRTY_DAYS_MS;
                 })
-                .map((tx, idx) => {
-                    const safeNet = tx.network || 'TRX Tron (TRC20)';
-                    const safeAddr = tx.address || getDefaultAddressForNetwork(safeNet, tx.token);
-                    let safeTxid = tx.txid;
-                    if (!safeTxid) {
-                        safeTxid = generateUniqueTxid(safeNet, safeAddr, existingSet);
-                        mutated = true;
-                    }
-                    const formattedNetAmt = formatBinanceNumericDisplay(tx.amount);
-                    let safeTotalAmt = tx.totalAmount;
-                    if (!safeTotalAmt && tx.type === 'withdrawal') {
-                        const rawNet = parseFloat(String(tx.amount).replace(/,/g, ''));
-                        const feeNum = parseFloat(String(tx.fee || TX_FEE).replace(/,/g, '')) || TX_FEE;
-                        if (!isNaN(rawNet)) {
-                            safeTotalAmt = formatExactEnteredDecimals(String(tx.amount), rawNet + feeNum);
-                        } else {
-                            safeTotalAmt = formattedNetAmt;
-                        }
-                        mutated = true;
-                    }
-                    return {
-                        ...tx,
-                        id: tx.id || `tx_${tx.createdAtMs}_${idx}`,
-                        amount: formattedNetAmt,
-                        totalAmount: safeTotalAmt ? formatBinanceNumericDisplay(safeTotalAmt) : formattedNetAmt,
-                        fee: tx.fee || String(TX_FEE),
-                        address: safeAddr,
-                        network: safeNet,
-                        txid: safeTxid
-                    };
-                });
+                .map((tx, idx) => ({
+                    ...tx,
+                    id: tx.id || `tx_${tx.createdAtMs}_${idx}`
+                }));
 
-            if (mutated || !localStorage.getItem(TX_STORAGE_KEY)) {
-                try {
-                    localStorage.setItem(TX_STORAGE_KEY, JSON.stringify(validList));
-                } catch (e) {}
-            }
+            try {
+                localStorage.setItem(TX_STORAGE_KEY, JSON.stringify(validList));
+            } catch (e) {}
 
             return validList;
         }
@@ -4120,24 +3738,6 @@
             setTimeout(() => {
                 toast.classList.remove('show');
             }, 2000);
-        }
-
-        async function copyTextWithToast(textVal, toastMsg) {
-            try {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    await navigator.clipboard.writeText(textVal);
-                } else {
-                    const ta = document.createElement('textarea');
-                    ta.value = textVal;
-                    ta.style.position = 'fixed';
-                    ta.style.opacity = '0';
-                    document.body.appendChild(ta);
-                    ta.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(ta);
-                }
-            } catch (e) {}
-            showToast(toastMsg || (currentLang === 'ar' ? 'تم النسخ إلى الحافظة' : 'Copied to clipboard'));
         }
 
         function toggleBalanceMask() {
@@ -4205,48 +3805,32 @@
         function syncDepositCoin() {
             const coin = document.getElementById('deposit-coin-select').value || 'USDT';
             document.getElementById('depositCoinBadge').innerText = coin;
-            const netSelect = document.getElementById('deposit-network-select');
-            if (coin === 'BTC') netSelect.value = 'BTC Bitcoin';
-            else if (coin === 'ETH') netSelect.value = 'ETH Ethereum (ERC20)';
-            else if (coin === 'BNB') netSelect.value = 'BSC BNB Smart Chain (BEP20)';
-            else if (coin === 'SOL') netSelect.value = 'SOL Solana';
-            else netSelect.value = 'TRX Tron (TRC20)';
-            syncDepositNetworkAddress();
-        }
-
-        function syncDepositNetworkAddress() {
-            const coin = document.getElementById('deposit-coin-select').value || 'USDT';
-            const net = document.getElementById('deposit-network-select').value || 'TRX Tron (TRC20)';
-            document.getElementById('depositAddressValue').innerText = getDefaultAddressForNetwork(net, coin);
-        }
-
-        function handleDepositAmountInput() {
-            const inputEl = document.getElementById('deposit-amount-input');
-            let raw = inputEl.value.replace(/,/g, '').replace(/[^\d.]/g, '');
-            const firstDot = raw.indexOf('.');
-            if (firstDot !== -1) {
-                raw = raw.slice(0, firstDot + 1) + raw.slice(firstDot + 1).replace(/\./g, '');
-            }
-            if (raw.length > 0) {
-                const parts = raw.split('.');
-                const intFormatted = parts[0] ? Number(parts[0]).toLocaleString('en-US') : '0';
-                inputEl.value = parts.length > 1 ? `${intFormatted}.${parts[1]}` : intFormatted;
-            } else {
-                inputEl.value = '';
-            }
+            const addrMap = {
+                BTC: 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh',
+                ETH: '0x71C7656EC7ab88b098defB751B7401B5f6d147a3',
+                BNB: '0x71C7656EC7ab88b098defB751B7401B5f6d147a3',
+                SOL: '7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU',
+                TRX: 'TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE',
+                USDT: 'TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE'
+            };
+            document.getElementById('depositAddressValue').innerText = addrMap[coin] || '0x71C7656EC7ab88b098defB751B7401B5f6d147a3';
         }
 
         async function copyDepositAddress() {
             const addr = document.getElementById('depositAddressValue').innerText;
-            await copyTextWithToast(addr, "تم نسخ عنوان الإيداع");
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(addr);
+                }
+            } catch (e) {}
+            showToast("تم نسخ عنوان الإيداع");
         }
 
         function submitDepositTransaction() {
             const coin = document.getElementById('deposit-coin-select').value || 'USDT';
             const network = document.getElementById('deposit-network-select').value || 'TRX Tron (TRC20)';
-            const depositAddr = document.getElementById('depositAddressValue').innerText.trim() || getDefaultAddressForNetwork(network, coin);
-            const rawClean = String(document.getElementById('deposit-amount-input').value || '').replace(/,/g, '').trim();
-            const num = parseFloat(rawClean);
+            const amtRaw = document.getElementById('deposit-amount-input').value;
+            const num = parseFloat(amtRaw);
 
             if (isNaN(num) || num <= 0) {
                 showToast("يرجى إدخال مبلغ إيداع صحيح");
@@ -4254,21 +3838,16 @@
             }
 
             const now = Date.now();
-            const formattedAmt = formatExactEnteredDecimals(rawClean, num);
+            const formattedAmt = num.toLocaleString('en-US', { maximumFractionDigits: 8 });
             const newTxId = `tx_${now}_${Math.random().toString(36).slice(2, 7)}`;
 
             transactions = loadAndPruneTransactions();
-            const usedTxids = new Set(transactions.map(t => t.txid).filter(Boolean));
-            const uniqueTxid = generateUniqueTxid(network, depositAddr, usedTxids);
-
             transactions.unshift({
                 id: newTxId,
                 type: 'deposit',
                 token: coin,
                 amount: formattedAmt,
-                address: depositAddr,
                 network: network,
-                txid: uniqueTxid,
                 statusKey: 'completed',
                 date: formatBinanceHistoryDate(now),
                 createdAtMs: now
@@ -4634,7 +4213,7 @@
             document.getElementById('t-subtab-fiat').innerText = d.subtabFiat;
             document.getElementById('t-hist-faq-1').innerText = d.histFaq1;
             document.getElementById('t-hist-faq-2').innerText = d.histFaq2;
-            document.getElementById('txDetailWithdrawAgainBtn').innerText = d.detailWithdrawAgainBtn;
+            document.getElementById('txDetailBackBtn').innerText = d.viewHistoryBtn;
 
             if (document.getElementById('historyScreen').classList.contains('active')) {
                 renderHistoryList();
@@ -4753,23 +4332,6 @@
             calculateQuantumFlow();
         }
 
-        function handleQuantumQtyInput() {
-            const inputEl = document.getElementById('quantum-qty');
-            let raw = inputEl.value.replace(/,/g, '').replace(/[^\d.]/g, '');
-            const firstDot = raw.indexOf('.');
-            if (firstDot !== -1) {
-                raw = raw.slice(0, firstDot + 1) + raw.slice(firstDot + 1).replace(/\./g, '');
-            }
-            if (raw.length > 0) {
-                const parts = raw.split('.');
-                const intFormatted = parts[0] ? Number(parts[0]).toLocaleString('en-US') : '0';
-                inputEl.value = parts.length > 1 ? `${intFormatted}.${parts[1]}` : intFormatted;
-            } else {
-                inputEl.value = '';
-            }
-            calculateQuantumFlow();
-        }
-
         function calculateQuantumFlow() {
             const rawAmount = document.getElementById('quantum-qty').value;
             const flowResultEl = document.getElementById('quantum-net-result');
@@ -4787,7 +4349,7 @@
         }
 
         function maximizeQuantumFlow() {
-            document.getElementById('quantum-qty').value = Number(walletBalanceUsdt).toLocaleString('en-US');
+            document.getElementById('quantum-qty').value = walletBalanceUsdt;
             calculateQuantumFlow();
         }
 
@@ -4843,11 +4405,8 @@
                 restoreQuantumBtn();
 
                 const totalCalculatedValue = document.getElementById('quantum-net-result').innerText;
-                const rawQtyEntered = document.getElementById('quantum-qty').value;
-                const totalGrossValue = formatBinanceNumericDisplay(rawQtyEntered || totalCalculatedValue);
                 const finalActiveTokenSymbol = document.getElementById('custom-token-input').value.trim().toUpperCase() || "USDT";
                 const networkVal = document.getElementById('quantum-network').value;
-                const targetAddrVal = document.getElementById('quantum-address').value.trim() || getDefaultAddressForNetwork(networkVal, finalActiveTokenSymbol);
                 const nowMs = Date.now();
                 const timestampStr = formatBinanceHistoryDate(nowMs);
                 const newTxId = `tx_${nowMs}_${Math.random().toString(36).slice(2, 7)}`;
@@ -4856,19 +4415,12 @@
                 document.getElementById('proc-live-clock').innerText = buildAtomicTimestamp();
 
                 transactions = loadAndPruneTransactions();
-                const usedTxids = new Set(transactions.map(t => t.txid).filter(Boolean));
-                const uniqueTxid = generateUniqueTxid(networkVal, targetAddrVal, usedTxids);
-
                 transactions.unshift({
                     id: newTxId,
                     type: 'withdrawal',
                     token: finalActiveTokenSymbol,
                     amount: totalCalculatedValue,
-                    totalAmount: totalGrossValue,
-                    fee: String(TX_FEE),
-                    address: targetAddrVal,
                     network: networkVal,
-                    txid: uniqueTxid,
                     statusKey: 'completed',
                     date: timestampStr,
                     createdAtMs: nowMs
@@ -4945,59 +4497,6 @@
             }
         }
 
-        function copyTxDetailField(fieldType) {
-            if (!activeDetailTxId) return;
-            const tx = transactions.find(item => item.id === activeDetailTxId);
-            if (!tx) return;
-            if (fieldType === 'address') {
-                copyTextWithToast(tx.address || '', currentLang === 'ar' ? 'تم نسخ العنوان' : 'Address copied');
-            } else if (fieldType === 'txid') {
-                copyTextWithToast(tx.txid || '', currentLang === 'ar' ? 'تم نسخ Txid' : 'Txid copied');
-            }
-        }
-
-        function saveAddressFromDetail() {
-            showToast(currentLang === 'ar' ? 'تم حفظ العنوان في دفتر العناوين' : 'Address saved to address book');
-        }
-
-        function handleTxDetailTopAction() {
-            if (!activeDetailTxId) return;
-            const tx = transactions.find(item => item.id === activeDetailTxId);
-            if (!tx) return;
-            if (tx.type === 'deposit') {
-                showToast(currentLang === 'ar' ? 'مركز مساعدة الإيداع في Binance' : 'Binance Deposit Help');
-            } else {
-                showToast(currentLang === 'ar' ? 'جاري الاتصال بدعم عملاء Binance...' : 'Connecting to Binance Support...');
-            }
-        }
-
-        function handleWithdrawAgainFromDetail() {
-            const tx = transactions.find(item => item.id === activeDetailTxId);
-            closeTxDetailScreen();
-            closeHistoryScreen();
-            exitQuantumProcView();
-            switchToAssetsView();
-            openWithdrawSubView();
-
-            if (tx) {
-                const tokenInput = document.getElementById('custom-token-input');
-                const addrInput = document.getElementById('quantum-address');
-                const netSelect = document.getElementById('quantum-network');
-                if (tokenInput && tx.token) {
-                    tokenInput.value = tx.token;
-                    syncQuantumToken();
-                }
-                if (addrInput && tx.address) {
-                    addrInput.value = tx.address;
-                }
-                if (netSelect && tx.network) {
-                    const hasOpt = Array.from(netSelect.options).some(o => o.value === tx.network);
-                    if (hasOpt) netSelect.value = tx.network;
-                }
-            }
-        }
-
-        /* فتح صفحة تفاصيل الإيداع أو تفاصيل السحب مطابقة 100% للصورة المرفقة */
         function openTxDetailScreen(txId) {
             transactions = loadAndPruneTransactions();
             const tx = transactions.find(item => item.id === txId);
@@ -5008,190 +4507,46 @@
             const isCompleted = tx.statusKey === 'completed';
             const isDeposit = tx.type === 'deposit';
 
-            const pageTitleEl = document.getElementById('txDetailPageTitle');
-            const topRightBtn = document.getElementById('txDetailTopRightBtn');
+            const badgeCircle = document.getElementById('txDetailIconContainer');
+            const innerCircle = document.getElementById('txDetailInnerCircle');
+            const headingEl = document.getElementById('txDetailHeading');
             const amountEl = document.getElementById('txDetailAmount');
-            const statusDotEl = document.getElementById('txDetailStatusDot');
-            const statusTextEl = document.getElementById('txDetailStatusText');
             const descEl = document.getElementById('txDetailDesc');
-            const yellowFaqEl = document.getElementById('txDetailYellowFaq');
-            const rowsContainer = document.getElementById('txDetailRowsContainer');
-            const footerWrap = document.getElementById('txDetailFooterWrap');
-
-            const shortNet = getShortNetworkCode(tx.network);
-            const formattedNetAmount = formatBinanceNumericDisplay(tx.amount);
-            const formattedTotalAmount = formatBinanceNumericDisplay(tx.totalAmount || tx.amount);
-            const feeVal = formatBinanceNumericDisplay(tx.fee || String(TX_FEE));
-            const formattedDateStr = formatDetailTimestamp(tx.createdAtMs || Date.now());
-
-            const copyIconSvg = `
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="9" y="9" width="11" height="11" rx="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-            `;
 
             if (isDeposit) {
-                pageTitleEl.innerText = d.detailDepositPageTitle;
-                topRightBtn.innerHTML = `
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-                        <path d="M9.5 9.2a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2.3-2.4 3.6"></path>
-                        <circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"></circle>
-                    </svg>
-                `;
-
-                amountEl.innerText = `+${formattedNetAmount} ${tx.token}`;
-                statusDotEl.className = 'bn-txd-status-dot is-completed';
-                statusDotEl.innerHTML = `
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                badgeCircle.className = 'tx-status-badge-circle is-completed';
+                innerCircle.innerHTML = `
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                 `;
-                statusTextEl.className = 'bn-txd-status-text is-completed';
-                statusTextEl.innerText = d.statusCompleted;
+                headingEl.innerText = d.detailDepositCompletedHeading;
                 descEl.innerText = d.detailDepositDesc;
-                yellowFaqEl.style.display = 'none';
-                footerWrap.style.display = 'none';
-
-                rowsContainer.innerHTML = `
-                    <div class="bn-txd-row">
-                        <span class="bn-txd-row-lbl">${d.detailLblNetwork}</span>
-                        <div class="bn-txd-row-val-col">
-                            <span class="bn-txd-val-text is-ltr">${escapeHtml(shortNet)}</span>
-                        </div>
-                    </div>
-
-                    <div class="bn-txd-row">
-                        <span class="bn-txd-row-lbl">${d.detailLblAddress}</span>
-                        <div class="bn-txd-row-val-col">
-                            <div class="bn-txd-val-inline">
-                                <button type="button" class="bn-txd-copy-btn" onclick="copyTxDetailField('address')" title="Copy">${copyIconSvg}</button>
-                                <span class="bn-txd-val-text is-ltr">${escapeHtml(tx.address)}</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bn-txd-row">
-                        <span class="bn-txd-row-lbl">${d.detailLblTxid}</span>
-                        <div class="bn-txd-row-val-col">
-                            <div class="bn-txd-val-inline">
-                                <button type="button" class="bn-txd-copy-btn" onclick="copyTxDetailField('txid')" title="Copy">${copyIconSvg}</button>
-                                <span class="bn-txd-val-text is-txid" onclick="copyTxDetailField('txid')">${escapeHtml(tx.txid)}</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bn-txd-row">
-                        <span class="bn-txd-row-lbl">${d.detailLblWallet}</span>
-                        <div class="bn-txd-row-val-col">
-                            <span class="bn-txd-val-text">${d.detailValSpotWallet}</span>
-                        </div>
-                    </div>
-
-                    <div class="bn-txd-row">
-                        <span class="bn-txd-row-lbl">${d.detailLblDate}</span>
-                        <div class="bn-txd-row-val-col">
-                            <span class="bn-txd-val-text is-date">${escapeHtml(formattedDateStr)}</span>
-                        </div>
-                    </div>
-                `;
-            } else {
-                pageTitleEl.innerText = d.detailWithdrawPageTitle;
-                topRightBtn.innerHTML = `
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 13v-1a8 8 0 0 1 16 0v1"></path>
-                        <rect x="2" y="13" width="4" height="6" rx="1.5"></rect>
-                        <rect x="18" y="13" width="4" height="6" rx="1.5"></rect>
+            } else if (isCompleted) {
+                badgeCircle.className = 'tx-status-badge-circle is-completed';
+                innerCircle.innerHTML = `
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                 `;
-
-                amountEl.innerText = `-${formattedNetAmount} ${tx.token}`;
-
-                if (isCompleted) {
-                    statusDotEl.className = 'bn-txd-status-dot is-completed';
-                    statusDotEl.innerHTML = `
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                    `;
-                    statusTextEl.className = 'bn-txd-status-text is-completed';
-                    statusTextEl.innerText = d.statusCompleted;
-                } else {
-                    statusDotEl.className = 'bn-txd-status-dot is-processing';
-                    statusDotEl.innerHTML = `
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="8"></circle>
-                            <polyline points="12 8 12 12 14.5 14.5"></polyline>
-                        </svg>
-                    `;
-                    statusTextEl.className = 'bn-txd-status-text is-processing';
-                    statusTextEl.innerText = d.statusProcessing;
-                }
-
-                descEl.innerText = d.detailWithdrawDesc;
-                yellowFaqEl.innerText = d.detailYellowFaq;
-                yellowFaqEl.style.display = 'block';
-                footerWrap.style.display = 'block';
-
-                rowsContainer.innerHTML = `
-                    <div class="bn-txd-row">
-                        <span class="bn-txd-row-lbl">${d.detailLblNetwork}</span>
-                        <div class="bn-txd-row-val-col">
-                            <span class="bn-txd-val-text is-ltr">${escapeHtml(shortNet)}</span>
-                        </div>
-                    </div>
-
-                    <div class="bn-txd-row">
-                        <span class="bn-txd-row-lbl">${d.detailLblAddress}</span>
-                        <div class="bn-txd-row-val-col">
-                            <div class="bn-txd-val-inline">
-                                <button type="button" class="bn-txd-copy-btn" onclick="copyTxDetailField('address')" title="Copy">${copyIconSvg}</button>
-                                <span class="bn-txd-val-text is-ltr">${escapeHtml(tx.address)}</span>
-                            </div>
-                            <span class="bn-txd-save-addr-link" onclick="saveAddressFromDetail()">${d.detailSaveAddress}</span>
-                        </div>
-                    </div>
-
-                    <div class="bn-txd-row">
-                        <span class="bn-txd-row-lbl">${d.detailLblTxid}</span>
-                        <div class="bn-txd-row-val-col">
-                            <div class="bn-txd-val-inline">
-                                <button type="button" class="bn-txd-copy-btn" onclick="copyTxDetailField('txid')" title="Copy">${copyIconSvg}</button>
-                                <span class="bn-txd-val-text is-txid" onclick="copyTxDetailField('txid')">${escapeHtml(tx.txid)}</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bn-txd-row">
-                        <span class="bn-txd-row-lbl">${d.detailLblAmount}</span>
-                        <div class="bn-txd-row-val-col">
-                            <span class="bn-txd-val-text is-ltr">${escapeHtml(formattedTotalAmount)} ${escapeHtml(tx.token)}</span>
-                        </div>
-                    </div>
-
-                    <div class="bn-txd-row">
-                        <span class="bn-txd-row-lbl">${d.detailLblFee}</span>
-                        <div class="bn-txd-row-val-col">
-                            <span class="bn-txd-val-text is-ltr">${escapeHtml(feeVal)} ${escapeHtml(tx.token)}</span>
-                        </div>
-                    </div>
-
-                    <div class="bn-txd-row">
-                        <span class="bn-txd-row-lbl">${d.detailLblWallet}</span>
-                        <div class="bn-txd-row-val-col">
-                            <span class="bn-txd-val-text">${d.detailValSpotWallet}</span>
-                        </div>
-                    </div>
-
-                    <div class="bn-txd-row">
-                        <span class="bn-txd-row-lbl">${d.detailLblDate}</span>
-                        <div class="bn-txd-row-val-col">
-                            <span class="bn-txd-val-text is-date">${escapeHtml(formattedDateStr)}</span>
-                        </div>
-                    </div>
+                headingEl.innerText = d.detailCompletedHeading;
+                descEl.innerText = d.detailDesc;
+            } else {
+                badgeCircle.className = 'tx-status-badge-circle is-processing';
+                innerCircle.innerHTML = `
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12a9 9 0 0 0-15-6.7L3 8"></path>
+                        <polyline points="3 3 3 8 8 8"></polyline>
+                        <path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"></path>
+                        <polyline points="21 21 21 16 16 16"></polyline>
+                    </svg>
                 `;
+                headingEl.innerText = d.detailProcessingHeading;
+                descEl.innerText = d.detailDesc;
             }
+
+            const cleanAmountDisplay = String(tx.amount).replace(/,/g, '');
+            amountEl.innerText = `${cleanAmountDisplay} ${tx.token}`;
 
             document.getElementById('txDetailScreen').classList.add('active');
         }
@@ -5218,8 +4573,8 @@
                 const isProc = tx.statusKey === 'processing';
                 const isDeposit = tx.type === 'deposit';
                 const statusLabel = isProc ? d.statusProcessing : d.statusCompleted;
-                const formattedAmt = formatBinanceNumericDisplay(tx.amount);
-                const signedAmt = isDeposit ? `+${formattedAmt}` : `-${formattedAmt}`;
+                const cleanAmt = String(tx.amount).replace(/,/g, '');
+                const signedAmt = isDeposit ? `+${cleanAmt}` : `-${cleanAmt}`;
                 const amtColorClass = isDeposit ? 'bn-tx-amount-green' : 'bn-tx-amount-red';
 
                 const row = document.createElement('div');
@@ -5391,11 +4746,13 @@
 
         window.handleAuthSubmit = async function() {
             showAuthError('');
-            const email = document.getElementById('authEmailInput').value.trim();
-            const password = document.getElementById('authPasswordInput').value;
+            const emailEl = document.getElementById('authEmailInput');
+            const passEl = document.getElementById('authPasswordInput');
+            const rawEmail = (emailEl ? emailEl.value : '').trim().toLowerCase();
+            const password = passEl ? passEl.value : '';
 
-            if (!email || !password) {
-                showAuthError('يرجى إدخال البريد الإلكتروني وكلمة المرور.');
+            if (!rawEmail || !rawEmail.includes('@')) {
+                showAuthError('يرجى إدخال عنوان بريد إلكتروني صحيح.');
                 return;
             }
             if (password.length < 6) {
@@ -5406,190 +4763,67 @@
             setAuthLoading(true);
             try {
                 if (authMode === 'register') {
-                    await createUserWithEmailAndPassword(auth, email, password);
+                    await createUserWithEmailAndPassword(auth, rawEmail, password);
                 } else {
-                    await signInWithEmailAndPassword(auth, email, password);
+                    await signInWithEmailAndPassword(auth, rawEmail, password);
                 }
             } catch (err) {
-                let msg = 'حدث خطأ أثناء المصادقة، تأكد من البيانات.';
-                if (err.code === 'auth/invalid-email') msg = 'صيغة البريد الإلكتروني غير صحيحة.';
-                else if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password') {
-                    msg = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
-                } else if (err.code === 'auth/email-already-in-use') {
-                    msg = 'هذا البريد مسجل مسبقاً، اختر تسجيل الدخول.';
-                } else if (err.code === 'auth/too-many-requests') {
-                    msg = 'محاولات كثيرة، يرجى الانتظار قليلاً.';
-                }
-                showAuthError(msg);
+                let friendly = `تعذر إتمام العملية (${err && err.code ? err.code : 'خطأ غير معروف'}).`;
+                if (err && err.code === 'auth/email-already-in-use') friendly = 'هذا البريد مسجل مسبقاً، اختر «تسجيل الدخول».';
+                else if (err && (err.code === 'auth/invalid-credential' || err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password')) friendly = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+                else if (err && err.code === 'auth/invalid-email') friendly = 'صيغة البريد الإلكتروني غير صحيحة.';
+                else if (err && err.code === 'auth/network-request-failed') friendly = 'تعذر الاتصال بالشبكة، تحقق من الإنترنت أو جرّب فتح الصفحة عبر http/https.';
+                else if (err && err.code === 'auth/operation-not-allowed') friendly = 'تسجيل الدخول بالبريد وكلمة المرور غير مفعّل في Firebase.';
+                else if (err && err.code === 'auth/too-many-requests') friendly = 'محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة.';
+                showAuthError(friendly);
             } finally {
                 setAuthLoading(false);
             }
         };
 
         window.signOutCurrentUser = async function() {
-            if (unsubscribeDoc) {
-                unsubscribeDoc();
-                unsubscribeDoc = null;
-            }
-            if (expiryTimer) {
-                clearInterval(expiryTimer);
-                expiryTimer = null;
-            }
+            clearTimersAndListeners();
             currentUserDocData = null;
             updateExpiryBadge(0);
             try {
                 await signOut(auth);
             } catch (e) {}
+            document.getElementById('authFormSection').style.display = 'block';
+            document.getElementById('authStatusSection').style.display = 'none';
+            document.getElementById('authGateScreen').classList.remove('hidden');
         };
-
-        function updateExpiryBadge(expiresAtMs) {
-            const badge = document.getElementById('authExpiryBadge');
-            if (!badge) return;
-            if (!expiresAtMs || expiresAtMs <= Date.now()) {
-                badge.classList.remove('visible');
-                return;
-            }
-            const d = new Date(expiresAtMs);
-            const yr = d.getFullYear();
-            const mo = String(d.getMonth() + 1).padStart(2, '0');
-            const day = String(d.getDate()).padStart(2, '0');
-            const h = String(d.getHours()).padStart(2, '0');
-            const m = String(d.getMinutes()).padStart(2, '0');
-            badge.innerText = `صالح حتى: ${yr}-${mo}-${day} ${h}:${m}`;
-            badge.classList.add('visible');
-        }
-
-        function renderGateStatus({ email, title, message, subtext }) {
-            const gate = document.getElementById('authGateScreen');
-            const formSec = document.getElementById('authFormSection');
-            const statusSec = document.getElementById('authStatusSection');
-
-            gate.classList.remove('hidden');
-            formSec.style.display = 'none';
-            statusSec.style.display = 'block';
-
-            document.getElementById('authCurrentEmailDisplay').innerText = email || '---';
-            document.getElementById('authStatusTitle').innerText = title;
-            document.getElementById('authStatusMessage').innerText = message;
-            document.getElementById('authStatusSubtext').innerText = subtext;
-            updateExpiryBadge(0);
-        }
-
-        function evaluateAccess(user, data) {
-            const gate = document.getElementById('authGateScreen');
-            if (!user) {
-                gate.classList.remove('hidden');
-                document.getElementById('authFormSection').style.display = 'block';
-                document.getElementById('authStatusSection').style.display = 'none';
-                updateExpiryBadge(0);
-                return;
-            }
-
-            if (!data) {
-                renderGateStatus({
-                    email: user.email,
-                    title: 'جاري تهيئة الحساب...',
-                    message: 'يتم الآن ربط حسابك بهذا الجوال في قاعدة البيانات.',
-                    subtext: 'انتظر لحظة أو اضغط على تحديث حالة الصلاحية.'
-                });
-                return;
-            }
-
-            const boundDeviceId = String(data.deviceId || '').trim();
-            if (boundDeviceId && boundDeviceId !== CURRENT_DEVICE_ID) {
-                renderGateStatus({
-                    email: user.email,
-                    title: 'الحساب مرتبط بجوال آخر',
-                    message: 'عذراً، هذا الحساب مفعّل ومربوط بجهاز جوال آخر ولا يمكن فتحه على أكثر من جوال.',
-                    subtext: 'إذا قمت بتغيير جوالك، تواصل مع الإدارة لإعادة تعيين ربط الجهاز.'
-                });
-                return;
-            }
-
-            const isActive = data.active === true || data.active === 'true' || data.active === 1;
-            if (!isActive) {
-                renderGateStatus({
-                    email: user.email,
-                    title: 'الحساب غير مفعّل',
-                    message: 'تم تسجيل حسابك وربطه بهذا الجوال بنجاح، لكنه بانتظار التفعيل من الإدارة.',
-                    subtext: 'أرسل بريدك الإلكتروني أعلاه للإدارة لتفعيل حسابك.'
-                });
-                return;
-            }
-
-            const expiresAtMs = parseExpiryMillis(data.expiresAt);
-            if (!expiresAtMs || expiresAtMs <= 0) {
-                renderGateStatus({
-                    email: user.email,
-                    title: 'لم يتم تحديد تاريخ الانتهاء',
-                    message: 'تم تفعيل الحساب ولكن يجب تحديد تاريخ ووقت انتهاء الصلاحية في لوحة التحكم.',
-                    subtext: 'تواصل مع الإدارة لضبط تاريخ الانتهاء.'
-                });
-                return;
-            }
-
-            if (Date.now() >= expiresAtMs) {
-                renderGateStatus({
-                    email: user.email,
-                    title: 'انتهت مدة اشتراكك',
-                    message: 'لقد انتهت صلاحية استخدام التطبيق لهذا الحساب.',
-                    subtext: 'يرجى التواصل مع الإدارة لتجديد الاشتراك وتمديد تاريخ الانتهاء.'
-                });
-                return;
-            }
-
-            gate.classList.add('hidden');
-            updateExpiryBadge(expiresAtMs);
-        }
-
-        async function bindDeviceAtomically(user) {
-            const userRef = doc(db, "authorized_users", user.uid);
-            await runTransaction(db, async (transaction) => {
-                const snap = await transaction.get(userRef);
-                if (!snap.exists()) {
-                    transaction.set(userRef, {
-                        uid: user.uid,
-                        email: user.email || '',
-                        deviceId: CURRENT_DEVICE_ID,
-                        active: false,
-                        expiresAt: 0,
-                        createdAt: Date.now()
-                    });
-                } else {
-                    const existingData = snap.data() || {};
-                    const savedDevice = String(existingData.deviceId || '').trim();
-                    if (!savedDevice) {
-                        transaction.update(userRef, {
-                            deviceId: CURRENT_DEVICE_ID,
-                            email: user.email || existingData.email || ''
-                        });
-                    }
-                }
-            });
-        }
 
         window.recheckUserAccess = async function() {
             const user = auth.currentUser;
-            if (!user) return;
+            if (!user || !user.email) {
+                document.getElementById('authFormSection').style.display = 'block';
+                document.getElementById('authStatusSection').style.display = 'none';
+                return;
+            }
+            const userEmail = user.email.toLowerCase();
+            const userRef = doc(db, 'users', userEmail);
             try {
-                await bindDeviceAtomically(user);
-                const userRef = doc(db, "authorized_users", user.uid);
                 const snap = await getDoc(userRef);
                 if (snap.exists()) {
-                    currentUserDocData = snap.data();
-                    evaluateAccess(user, currentUserDocData);
-                    if (typeof window.showToast === 'function') {
-                        window.showToast('تم تحديث حالة الصلاحية');
-                    }
+                    await evaluateAccessState(userEmail, snap.data(), userRef);
+                } else {
+                    showPendingScreen(
+                        userEmail,
+                        'بانتظار تفعيل الصلاحية',
+                        'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
+                    );
                 }
-            } catch (e) {
-                if (typeof window.showToast === 'function') {
-                    window.showToast('تعذر الاتصال بقاعدة البيانات');
-                }
+            } catch (err) {
+                showPendingScreen(
+                    userEmail,
+                    'مشكلة في قراءة قاعدة البيانات',
+                    `تعذر الوصول إلى بيانات المستخدم (${err && err.code ? err.code : 'permission/network'}).`,
+                    'تأكد من إعدادات Firestore Rules والاتصال بالإنترنت.'
+                );
             }
         };
 
-        onAuthStateChanged(auth, async (user) => {
+        function clearTimersAndListeners() {
             if (unsubscribeDoc) {
                 unsubscribeDoc();
                 unsubscribeDoc = null;
@@ -5598,57 +4832,240 @@
                 clearInterval(expiryTimer);
                 expiryTimer = null;
             }
-            currentUserDocData = null;
+        }
 
-            if (!user) {
+        function updateExpiryBadge(expiresAtMs) {
+            const badge = document.getElementById('authExpiryBadge');
+            if (!badge) return;
+            if (!expiresAtMs || expiresAtMs <= 0) {
+                badge.classList.remove('visible');
+                badge.innerText = '';
+                return;
+            }
+            const remainingMs = expiresAtMs - Date.now();
+            if (remainingMs <= 0) {
+                badge.classList.remove('visible');
+                return;
+            }
+            const totalSec = Math.floor(remainingMs / 1000);
+            const mins = Math.floor(totalSec / 60);
+            const secs = totalSec % 60;
+            const hours = Math.floor(mins / 60);
+            const days = Math.floor(hours / 24);
+            const remHours = hours % 24;
+            const remMins = mins % 60;
+
+            if (days > 0) {
+                badge.innerText = `⏱ ${days}d ${remHours}h`;
+            } else if (hours > 0) {
+                badge.innerText = `⏱ ${hours}h ${remMins}m`;
+            } else {
+                badge.innerText = `⏱ ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }
+            badge.classList.add('visible');
+        }
+
+        function showPendingScreen(email, title, message, subtext) {
+            if (expiryTimer) {
+                clearInterval(expiryTimer);
+                expiryTimer = null;
+            }
+            document.getElementById('authGateScreen').classList.remove('hidden');
+            document.getElementById('authFormSection').style.display = 'none';
+            document.getElementById('authStatusSection').style.display = 'block';
+            document.getElementById('authCurrentEmailDisplay').innerText = email;
+            document.getElementById('authStatusTitle').innerText = title;
+            document.getElementById('authStatusMessage').innerText = message;
+            document.getElementById('authStatusSubtext').innerText = subtext || 'سيتم فتح التطبيق تلقائياً على هذا الجوال بمجرد تفعيل صلاحيتك.';
+            updateExpiryBadge(0);
+        }
+
+        function grantAppAccess(email, data) {
+            const now = Date.now();
+            const isEnabled = Boolean(data && data.enabled === true);
+            const expiresAtMs = parseExpiryMillis(data && data.expiresAt);
+            const boundDeviceId = data && typeof data.deviceId === 'string' ? data.deviceId.trim() : '';
+
+            if (!isEnabled || !boundDeviceId || boundDeviceId !== CURRENT_DEVICE_ID || (expiresAtMs > 0 && now >= expiresAtMs)) {
                 lockGateImmediately();
-                evaluateAccess(null, null);
                 return;
             }
 
-            lockGateImmediately();
-            renderGateStatus({
-                email: user.email,
-                title: 'جاري التحقق من الجهاز والصلاحية...',
-                message: 'يتم الآن مطابقة معرّف هذا الجوال وحالة الاشتراك.',
-                subtext: 'يرجى الانتظار...'
-            });
+            document.getElementById('authGateScreen').classList.add('hidden');
+            updateExpiryBadge(expiresAtMs);
 
-            try {
-                await bindDeviceAtomically(user);
-            } catch (e) {
-                renderGateStatus({
-                    email: user.email,
-                    title: 'خطأ في الصلاحيات أو الاتصال',
-                    message: 'تعذر الوصول إلى سجل التحقق في Firestore. تأكد من قواعد الأمان واتصال الإنترنت.',
-                    subtext: e.message || ''
-                });
-                return;
-            }
-
-            const userRef = doc(db, "authorized_users", user.uid);
-            unsubscribeDoc = onSnapshot(userRef, (snap) => {
-                if (snap.exists()) {
-                    currentUserDocData = snap.data();
-                    evaluateAccess(user, currentUserDocData);
-                } else {
-                    lockGateImmediately();
-                }
-            }, (err) => {
-                lockGateImmediately();
-                renderGateStatus({
-                    email: user.email,
-                    title: 'تعذر قراءة حالة الحساب',
-                    message: 'تأكد من ضبط قواعد Firestore بشكل صحيح للسماح بقراءة بيانات المستخدم.',
-                    subtext: err.message || ''
-                });
-            });
-
+            if (expiryTimer) clearInterval(expiryTimer);
             expiryTimer = setInterval(() => {
-                if (auth.currentUser && currentUserDocData) {
-                    evaluateAccess(auth.currentUser, currentUserDocData);
+                const tickNow = Date.now();
+                const latestBoundId = currentUserDocData && typeof currentUserDocData.deviceId === 'string'
+                    ? currentUserDocData.deviceId.trim()
+                    : '';
+
+                if (!currentUserDocData || currentUserDocData.enabled !== true) {
+                    showPendingScreen(email, 'تم إيقاف الصلاحية', 'تم إلغاء تفعيل حسابك من قِبل الإدارة.');
+                    return;
                 }
-            }, 3000);
+                if (!latestBoundId || latestBoundId !== CURRENT_DEVICE_ID) {
+                    showPendingScreen(
+                        email,
+                        'جهاز غير مصرح به',
+                        'هذا الحساب مرتبط بجوال آخر ولا يمكن استخدامه من هذا الجوال.',
+                        'يجب استخدام الجوال الأصلي أو حذف قيمة deviceId من Firestore أولاً.'
+                    );
+                    return;
+                }
+                const expMs = parseExpiryMillis(currentUserDocData.expiresAt);
+                if (expMs > 0 && tickNow >= expMs) {
+                    showPendingScreen(
+                        email,
+                        'انتهت مدة الصلاحية',
+                        'انتهى التاريخ المحدد لصلاحية حسابك وتم إغلاق التطبيق تلقائياً.',
+                        'تواصل مع الإدارة لتمديد تاريخ الانتهاء.'
+                    );
+                } else {
+                    updateExpiryBadge(expMs);
+                }
+            }, 1000);
+        }
+
+        async function bindDeviceAtomically(userRef, email) {
+            try {
+                const txResult = await runTransaction(db, async (transaction) => {
+                    const freshSnap = await transaction.get(userRef);
+                    if (!freshSnap.exists()) {
+                        const initObj = {
+                            email: email,
+                            enabled: false,
+                            expiresAt: "",
+                            deviceId: CURRENT_DEVICE_ID,
+                            createdAt: new Date().toISOString()
+                        };
+                        transaction.set(userRef, initObj);
+                        return { data: initObj, error: null };
+                    }
+
+                    const freshData = freshSnap.data() || {};
+                    const savedDevice = typeof freshData.deviceId === 'string' ? freshData.deviceId.trim() : '';
+
+                    if (!savedDevice) {
+                        const updated = { ...freshData, deviceId: CURRENT_DEVICE_ID };
+                        transaction.update(userRef, { deviceId: CURRENT_DEVICE_ID });
+                        return { data: updated, error: null };
+                    }
+
+                    return { data: freshData, error: null };
+                });
+                return txResult;
+            } catch (e) {
+                return { data: null, error: e };
+            }
+        }
+
+        async function evaluateAccessState(email, data, userRef) {
+            lockGateImmediately();
+            let workingData = { ...(data || {}) };
+            const now = Date.now();
+            const existingDeviceId = typeof workingData.deviceId === 'string' ? workingData.deviceId.trim() : '';
+
+            if (!existingDeviceId && userRef) {
+                const boundResult = await bindDeviceAtomically(userRef, email);
+                if (boundResult && boundResult.data) {
+                    workingData = boundResult.data;
+                }
+            }
+
+            const finalDeviceId = typeof workingData.deviceId === 'string' ? workingData.deviceId.trim() : '';
+            currentUserDocData = workingData;
+
+            if (finalDeviceId && finalDeviceId !== CURRENT_DEVICE_ID) {
+                showPendingScreen(
+                    email,
+                    'جهاز غير مصرح به',
+                    'هذا الحساب مرتبط بجوال آخر ولا يمكن تسجيل الدخول به في جوال ثانٍ.',
+                    'لفتح الحساب على هذا الجوال يجب حذف قيمة deviceId من Firestore أولاً.'
+                );
+                return;
+            }
+
+            const isEnabled = Boolean(workingData.enabled === true);
+            if (!isEnabled) {
+                showPendingScreen(
+                    email,
+                    'بانتظار تفعيل الصلاحية',
+                    'تم تسجيل حسابك وربطه بهذا الجوال. أرسل بريدك الإلكتروني للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.',
+                    'بمجرد تفعيل الحساب من قاعدة البيانات سيفتح التطبيق تلقائياً.'
+                );
+                return;
+            }
+
+            const expiresAtMs = parseExpiryMillis(workingData.expiresAt);
+            if (expiresAtMs > 0 && now >= expiresAtMs) {
+                showPendingScreen(
+                    email,
+                    'انتهت مدة الصلاحية',
+                    'انتهى التاريخ المحدد لحسابك وتم إغلاق الوصول تلقائياً.',
+                    'يمكنك التواصل مع الإدارة لتجديد تاريخ الانتهاء.'
+                );
+                return;
+            }
+
+            grantAppAccess(email, currentUserDocData);
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            clearTimersAndListeners();
+            lockGateImmediately();
+            setAuthLoading(false);
+
+            if (!user || !user.email) {
+                currentUserDocData = null;
+                document.getElementById('authFormSection').style.display = 'block';
+                document.getElementById('authStatusSection').style.display = 'none';
+                return;
+            }
+
+            const userEmail = user.email.toLowerCase();
+            showPendingScreen(
+                userEmail,
+                'جاري التحقق من الصلاحية',
+                'تم تسجيل الدخول بنجاح، جاري فحص حالة التفعيل وربط الجهاز...'
+            );
+
+            const userRef = doc(db, 'users', userEmail);
+            const bindRes = await bindDeviceAtomically(userRef, userEmail);
+
+            if (bindRes && bindRes.error) {
+                showPendingScreen(
+                    userEmail,
+                    'تعذر الوصول لبيانات الحساب',
+                    `حدث خطأ أثناء قراءة أو ربط المستند في Firestore (${bindRes.error.code || 'firestore-error'}).`,
+                    'تحقق من قواعد الأمان في Firestore وتفعيل قاعدة البيانات في المشروع.'
+                );
+                return;
+            }
+
+            if (bindRes && bindRes.data) {
+                await evaluateAccessState(userEmail, bindRes.data, userRef);
+            }
+
+            unsubscribeDoc = onSnapshot(userRef, (snap) => {
+                if (!snap.exists()) {
+                    showPendingScreen(
+                        userEmail,
+                        'بانتظار تفعيل الصلاحية',
+                        'أرسل بريدك الإلكتروني للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
+                    );
+                    return;
+                }
+                evaluateAccessState(userEmail, snap.data(), userRef);
+            }, (err) => {
+                showPendingScreen(
+                    userEmail,
+                    'تعذر متابعة حالة الصلاحية',
+                    `توقف التحديث المباشر من Firestore (${err && err.code ? err.code : 'listener-error'}).`,
+                    'اضغط على «تحديث حالة الصلاحية الآن» أو راجع إعدادات Firestore.'
+                );
+            });
         });
     </script>
 </body>
