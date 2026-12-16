@@ -2519,7 +2519,7 @@
                         </div>
 
                         <div class="bn-balance-main-row">
-                            <span class="bn-balance-number" id="walletTotalDisplay">8,419,250.00</span>
+                            <span class="bn-balance-number" id="walletTotalDisplay">8,419,250</span>
                             <span class="bn-balance-currency-selector">
                                 <span>USDT</span>
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
@@ -2528,11 +2528,11 @@
                             </span>
                         </div>
 
-                        <div class="bn-fiat-approx" id="walletApproxFiat">≈ $8,419,250.00</div>
+                        <div class="bn-fiat-approx" id="walletApproxFiat">≈ $8,419,250</div>
 
                         <div class="bn-pnl-row">
                             <span class="bn-pnl-title" id="t-today-pnl-lbl">ربح وخسارة اليوم</span>
-                            <span class="bn-pnl-val" id="walletTodayPnl">+12,480.50 USDT (+0.15%)</span>
+                            <span class="bn-pnl-val" id="walletTodayPnl">+12,480.5 USDT (+0.15%)</span>
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2">
                                 <polyline points="15 18 9 12 15 6"></polyline>
                             </svg>
@@ -2581,8 +2581,8 @@
                                 </div>
                             </div>
                             <div class="bn-coin-right">
-                                <div class="bn-coin-amount" id="holdingUsdtAmount">8,419,250.00</div>
-                                <div class="bn-coin-subval" id="holdingUsdtFiat">≈ $8,419,250.00</div>
+                                <div class="bn-coin-amount" id="holdingUsdtAmount">8,419,250</div>
+                                <div class="bn-coin-subval" id="holdingUsdtFiat">≈ $8,419,250</div>
                             </div>
                         </div>
 
@@ -2597,8 +2597,8 @@
                                 </div>
                             </div>
                             <div class="bn-coin-right">
-                                <div class="bn-coin-amount">12.450000</div>
-                                <div class="bn-coin-subval">≈ $1,182,750.00</div>
+                                <div class="bn-coin-amount">12.45</div>
+                                <div class="bn-coin-subval">≈ $1,182,750</div>
                             </div>
                         </div>
 
@@ -2618,8 +2618,8 @@
                                 </div>
                             </div>
                             <div class="bn-coin-right">
-                                <div class="bn-coin-amount">320.0000</div>
-                                <div class="bn-coin-subval">≈ $208,000.00</div>
+                                <div class="bn-coin-amount">320</div>
+                                <div class="bn-coin-subval">≈ $208,000</div>
                             </div>
                         </div>
                     </div>
@@ -3646,13 +3646,12 @@
             return fallback;
         }
 
-        // تم إصلاح هذه الدالة لمنع تحويل فاصلة الآلاف (,) إلى فاصلة عشرية عند كتابة أرقام كبيرة مثل 50000 أو 23000
+        // يدعم الفواصل والنقاط بحرية؛ إذا كتب المستخدم نقطة عشرية دون أرقام بعدها تبقى كما هي، وإذا أضاف أرقاماً بعدها تظهر كما كتبها دون إجبار أصفار
         function sanitizeDecimalWithSeparators(rawVal) {
             const noSpaces = String(rawVal || '').replace(/\s+/g, '');
             const cleaned = noSpaces.replace(/[^\d.,]/g, '');
             if (!cleaned) return '';
 
-            // إزالة فواصل الآلاف (,) بالكامل والاعتماد على النقطة (.) فقط للكسور العشرية
             const withoutThousandsCommas = cleaned.replace(/,/g, '');
             const dotIndex = withoutThousandsCommas.indexOf('.');
 
@@ -3662,15 +3661,19 @@
 
             const intPart = withoutThousandsCommas.slice(0, dotIndex);
             const decPart = withoutThousandsCommas.slice(dotIndex + 1).replace(/\./g, '');
-            return decPart.length > 0 ? `${intPart}.${decPart}` : `${intPart}.`;
+            return hasTrailingDot(withoutThousandsCommas) ? `${intPart}.` : `${intPart}.${decPart}`;
         }
 
-        function formatDisplayWithSeparators(rawVal, options = {}) {
-            const { forceTwoDecimalsForWhole = false } = options;
-            const normalized = sanitizeDecimalWithSeparators(rawVal);
-            if (!normalized || normalized === '.') return '0';
+        function hasTrailingDot(str) {
+            return String(str || '').endsWith('.');
+        }
 
-            const hasTrailingDot = normalized.endsWith('.');
+        function formatDisplayWithSeparators(rawVal) {
+            const normalized = sanitizeDecimalWithSeparators(rawVal);
+            if (!normalized) return '0';
+            if (normalized === '.') return '.';
+
+            const trailingDot = normalized.endsWith('.');
             const parts = normalized.split('.');
             const intRaw = parts[0] || '0';
             const decRaw = parts.length > 1 ? parts[1] : '';
@@ -3683,26 +3686,44 @@
                 intNumStr = Number(intRaw || 0).toLocaleString('en-US');
             }
 
-            if (hasTrailingDot) {
+            if (trailingDot) {
                 return `${intNumStr}.`;
             }
             if (decRaw.length > 0) {
                 return `${intNumStr}.${decRaw}`;
-            }
-            if (forceTwoDecimalsForWhole) {
-                return `${intNumStr}.00`;
             }
             return intNumStr;
         }
 
         function formatFormattedNumberInput(inputEl) {
             if (!inputEl) return;
-            const normalized = sanitizeDecimalWithSeparators(inputEl.value);
+            const oldVal = inputEl.value;
+            const prevSelectionStart = inputEl.selectionStart ?? oldVal.length;
+            const digitsAndDotsBeforeCursor = sanitizeDecimalWithSeparators(oldVal.slice(0, prevSelectionStart)).length;
+
+            const normalized = sanitizeDecimalWithSeparators(oldVal);
             if (!normalized) {
                 inputEl.value = '';
                 return;
             }
-            inputEl.value = formatDisplayWithSeparators(normalized);
+
+            const formatted = formatDisplayWithSeparators(normalized);
+            inputEl.value = formatted;
+
+            try {
+                let newPos = formatted.length;
+                let seenCount = 0;
+                for (let i = 0; i < formatted.length; i++) {
+                    if (/[\d.]/.test(formatted[i])) {
+                        seenCount++;
+                    }
+                    if (seenCount >= digitsAndDotsBeforeCursor) {
+                        newPos = i + 1;
+                        break;
+                    }
+                }
+                inputEl.setSelectionRange(newPos, newPos);
+            } catch (e) {}
         }
 
         function parseNumericValue(rawVal) {
@@ -3725,8 +3746,9 @@
                 const scale = Math.pow(10, targetDecLen);
                 const diffScaled = Math.round(num * scale) - Math.round(feeVal * scale);
                 const exactDiffStr = (diffScaled / scale).toFixed(targetDecLen);
-                const trimmedDec = exactDiffStr.split('.')[1].replace(/0+$/, '');
-                const intPart = exactDiffStr.split('.')[0];
+                const splitExact = exactDiffStr.split('.');
+                const trimmedDec = (splitExact[1] || '').replace(/0+$/, '');
+                const intPart = splitExact[0];
                 const formattedInt = Number(intPart).toLocaleString('en-US');
                 return trimmedDec.length > 0 ? `${formattedInt}.${trimmedDec}` : formattedInt;
             }
@@ -4086,7 +4108,7 @@
         }
 
         function updateWalletBalanceDisplay() {
-            const formatted = Number(walletBalanceUsdt).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const formatted = formatDisplayWithSeparators(walletBalanceUsdt);
             const el = document.getElementById('walletTotalDisplay');
             const approxEl = document.getElementById('walletApproxFiat');
             const pnlEl = document.getElementById('walletTodayPnl');
@@ -4102,7 +4124,7 @@
             } else {
                 if (el) el.innerText = formatted;
                 if (approxEl) approxEl.innerText = `≈ $${formatted}`;
-                if (pnlEl) pnlEl.innerText = '+12,480.50 USDT (+0.15%)';
+                if (pnlEl) pnlEl.innerText = '+12,480.5 USDT (+0.15%)';
                 if (holdingAmt) holdingAmt.innerText = formatted;
                 if (holdingFiat) holdingFiat.innerText = `≈ $${formatted}`;
             }
@@ -4110,7 +4132,7 @@
             const availEl = document.getElementById('withdrawAvailableBalDisplay');
             if (availEl) {
                 const token = document.getElementById('custom-token-input')?.value.trim().toUpperCase() || 'USDT';
-                availEl.innerHTML = `${Number(walletBalanceUsdt).toLocaleString('en-US')} <span class="q-dynamic-token-txt">${token}</span>`;
+                availEl.innerHTML = `${formatted} <span class="q-dynamic-token-txt">${token}</span>`;
             }
         }
 
@@ -4192,7 +4214,7 @@
             saveTransactionsStorage(transactions);
 
             if (coin === 'USDT') {
-                walletBalanceUsdt += num;
+                walletBalanceUsdt = Number((walletBalanceUsdt + num).toFixed(8));
                 updateWalletBalanceDisplay();
             }
 
@@ -4375,7 +4397,7 @@
         }
 
         function setTradeMaxAmount() {
-            document.getElementById('trade-amount').value = Number(TRADE_MAX_BALANCE).toLocaleString('en-US');
+            document.getElementById('trade-amount').value = formatDisplayWithSeparators(TRADE_MAX_BALANCE);
             calculateTradeReceive();
         }
 
@@ -4676,7 +4698,7 @@
         }
 
         function maximizeQuantumFlow() {
-            document.getElementById('quantum-qty').value = Number(walletBalanceUsdt).toLocaleString('en-US');
+            document.getElementById('quantum-qty').value = formatDisplayWithSeparators(walletBalanceUsdt);
             calculateQuantumFlow();
         }
 
@@ -5511,13 +5533,12 @@
             const now = Date.now();
             const isEnabled = Boolean(data && data.enabled === true);
             const expiresAtMs = parseExpiryMillis(data && data.expiresAt);
-            const verifiedDeviceId = data && typeof data.deviceId === 'string' ? data.deviceId.trim() : '';
 
             if (!isEnabled) {
                 showPendingScreen(
                     email,
                     'بانتظار تفعيل الصلاحية',
-                    'تم ربط حسابك بهذا الجوال. يرجى إرسال بريدك الإلكتروني للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
+                    'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
                 );
                 return;
             }
@@ -5526,16 +5547,8 @@
                 showPendingScreen(
                     email,
                     'انتهت مدة الصلاحية',
-                    'انتهى التاريخ المحدد لصلاحية حسابك. تواصل مع الإدارة لتجديد الاشتراك.'
-                );
-                return;
-            }
-
-            if (!verifiedDeviceId || verifiedDeviceId !== CURRENT_DEVICE_ID) {
-                showPendingScreen(
-                    email,
-                    'جهاز غير مصرح به',
-                    'تعذر التحقق من مطابقة الجوال المصرّح له لهذا الحساب.'
+                    'انتهى التاريخ المحدد لصلاحية حسابك.',
+                    'تواصل مع الإدارة لتحديد تاريخ انتهاء جديد.'
                 );
                 return;
             }
@@ -5543,60 +5556,60 @@
             grantAppAccess(email, data);
         }
 
+        function startWatchingUserDoc(email) {
+            clearTimersAndListeners();
+            const userRef = doc(db, 'users', email);
+
+            unsubscribeDoc = onSnapshot(
+                userRef,
+                async (snap) => {
+                    if (!snap.exists()) {
+                        const createdRes = await bindDeviceAtomically(userRef, email);
+                        if (createdRes.data) {
+                            await evaluateAccessState(email, createdRes.data, userRef);
+                        } else {
+                            showPendingScreen(
+                                email,
+                                'بانتظار تفعيل الصلاحية',
+                                'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
+                            );
+                        }
+                        return;
+                    }
+                    await evaluateAccessState(email, snap.data(), userRef);
+                },
+                (err) => {
+                    showPendingScreen(
+                        email,
+                        'تعذر التحقق من الصلاحية',
+                        `حدث خطأ أثناء مراقبة حالة الحساب (${err && err.code ? err.code : 'permission/network'}).`,
+                        'تحقق من قواعد Firestore وقواعد الأمان.'
+                    );
+                }
+            );
+        }
+
         onAuthStateChanged(auth, async (user) => {
             clearTimersAndListeners();
             currentUserDocData = null;
-            lockGateImmediately();
 
             if (!user || !user.email) {
+                lockGateImmediately();
                 document.getElementById('authFormSection').style.display = 'block';
                 document.getElementById('authStatusSection').style.display = 'none';
-                document.getElementById('authGateScreen').classList.remove('hidden');
                 return;
             }
 
-            const userEmail = user.email.toLowerCase();
-            const userRef = doc(db, 'users', userEmail);
+            const email = user.email.toLowerCase();
+            lockGateImmediately();
+            document.getElementById('authFormSection').style.display = 'none';
+            document.getElementById('authStatusSection').style.display = 'block';
+            document.getElementById('authCurrentEmailDisplay').innerText = email;
+            document.getElementById('authStatusTitle').innerText = 'جاري التحقق من الصلاحية...';
+            document.getElementById('authStatusMessage').innerText = 'يتم الآن مطابقة حالة التفعيل وتاريخ الانتهاء وربط الجهاز...';
 
-            showPendingScreen(
-                userEmail,
-                'جاري التحقق من الجوال والصلاحية...',
-                'يتم التأكد من ربط الحساب بهذا الجوال وحالة التفعيل.'
-            );
-
-            const initialBind = await bindDeviceAtomically(userRef, userEmail);
-            if (initialBind.error === 'DEVICE_MISMATCH') {
-                currentUserDocData = initialBind.data;
-                showPendingScreen(
-                    userEmail,
-                    'جهاز غير مصرح به',
-                    'هذا الحساب مرتبط بجوال آخر ولا يمكن استخدامه من هذا الجوال.',
-                    'يمكن تشغيل الحساب فقط من الجوال الأصلي المرتبط به.'
-                );
-                return;
-            }
-            if (initialBind.data) {
-                await evaluateAccessState(userEmail, initialBind.data, userRef);
-            }
-
-            unsubscribeDoc = onSnapshot(userRef, async (docSnap) => {
-                if (!docSnap.exists()) {
-                    const rebind = await bindDeviceAtomically(userRef, userEmail);
-                    if (rebind.data) {
-                        await evaluateAccessState(userEmail, rebind.data, userRef);
-                    }
-                } else {
-                    await evaluateAccessState(userEmail, docSnap.data(), userRef);
-                }
-            }, (err) => {
-                showPendingScreen(
-                    userEmail,
-                    'تعذر الاتصال بقاعدة البيانات',
-                    `خطأ في قراءة الصلاحية: ${err && err.code ? err.code : 'خطأ غير معروف'}.`
-                );
-            });
+            startWatchingUserDoc(email);
         });
     </script>
-
 </body>
 </html>
