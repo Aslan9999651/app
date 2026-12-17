@@ -1582,7 +1582,7 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.2s, transform 0.2s;
-            z-index: 950;
+            z-index: 1500;
             white-space: nowrap;
         }
         .toast-banner.show {
@@ -1955,7 +1955,6 @@
             color: var(--text-secondary);
         }
 
-        /* صفحة تفاصيل المعاملة المطابقة 100% لـ Binance (تفاصيل الإيداع / تفاصيل السحب) */
         .tx-detail-screen {
             position: absolute;
             top: 0;
@@ -2461,7 +2460,7 @@
 
         <div class="app-header" id="tradeTopHeader" style="display: none;">
             <div class="header-left-group">
-                <button class="header-back-btn" id="mainBackBtn" onclick="handleTopBack()" aria-label="Back">
+                <button type="button" class="header-back-btn" id="mainBackBtn" onclick="handleTopBack()" aria-label="Back">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="12 5 19 12 12 19"></polyline>
@@ -2471,8 +2470,8 @@
             </div>
 
             <div class="header-right-group">
-                <button class="header-toggle-btn" id="tradeLangToggleBtn" onclick="toggleLanguage()" title="Language">EN</button>
-                <button class="header-toggle-btn" id="tradeThemeToggleBtn" onclick="toggleTheme()" title="Theme">☀️</button>
+                <button type="button" class="header-toggle-btn" id="tradeLangToggleBtn" onclick="toggleLanguage()" title="Language">EN</button>
+                <button type="button" class="header-toggle-btn" id="tradeThemeToggleBtn" onclick="toggleTheme()" title="Theme">☀️</button>
                 <div class="header-history-icon" onclick="openHistoryScreen()" title="History">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -2492,8 +2491,8 @@
                     <div class="assets-top-tab" id="t-tab-spot" onclick="switchAssetsWalletTab(this)">فورية</div>
                 </div>
                 <div class="assets-top-tools">
-                    <button class="mini-tool-pill" id="langToggleBtn" onclick="toggleLanguage()" title="Language">EN</button>
-                    <button class="mini-tool-pill" id="themeToggleBtn" onclick="toggleTheme()" title="Theme">☀️</button>
+                    <button type="button" class="mini-tool-pill" id="langToggleBtn" onclick="toggleLanguage()" title="Language">EN</button>
+                    <button type="button" class="mini-tool-pill" id="themeToggleBtn" onclick="toggleTheme()" title="Theme">☀️</button>
                 </div>
             </div>
 
@@ -2793,7 +2792,7 @@
                     </div>
                     <span class="fee-subtext"><span id="t-lbl-fee-prefix">رسوم الشبكة</span> 1 <span class="q-dynamic-token-txt">USDT</span></span>
                 </div>
-                <button class="btn-primary-yellow" id="quantumGoBtn" onclick="triggerQuantumModal()">سحب</button>
+                <button type="button" class="btn-primary-yellow" id="quantumGoBtn" onclick="triggerQuantumModal()">سحب</button>
             </div>
         </div>
 
@@ -2891,7 +2890,7 @@
                     </div>
                     <span class="fee-subtext">رسوم الشبكة <span class="trade-num-font">1</span> <span class="dynamic-coin">USDT</span></span>
                 </div>
-                <button class="btn-primary-yellow" id="tradeWithdrawBtn" onclick="showTradeConfirm()" disabled>سحب</button>
+                <button type="button" class="btn-primary-yellow" id="tradeWithdrawBtn" onclick="showTradeConfirm()" disabled>سحب</button>
             </div>
         </div>
 
@@ -3016,7 +3015,7 @@
                     <div id="previewReleaseText"></div>
                 </div>
 
-                <button class="btn-modal-confirm" onclick="saveReleaseFee()">حفظ الإعدادات</button>
+                <button type="button" class="btn-modal-confirm" onclick="saveReleaseFee()">حفظ الإعدادات</button>
             </div>
         </div>
 
@@ -3056,7 +3055,7 @@
                     </div>
                 </div>
 
-                <button class="btn-modal-confirm" id="broadcastFinalBtn" onclick="executeAtomicBroadcast()">
+                <button type="button" class="btn-modal-confirm" id="broadcastFinalBtn" onclick="executeAtomicBroadcast()">
                     <span id="broadcastBtnText">تأكيد</span>
                     <div class="loader-spinner" id="broadcastSpinner"></div>
                 </button>
@@ -3099,7 +3098,7 @@
                     </div>
                 </div>
 
-                <button class="btn-modal-confirm" id="tradeConfirmBtn" onclick="processTradeWithdrawal()">
+                <button type="button" class="btn-modal-confirm" id="tradeConfirmBtn" onclick="processTradeWithdrawal()">
                     <span id="tradeConfirmText">تأكيد</span>
                     <div class="loader-spinner" id="tradeBtnSpinner"></div>
                 </button>
@@ -3215,13 +3214,13 @@
                     </div>
                 </div>
 
-                <button class="btn-dialog-back" onclick="closeError()">العودة إلى السحب</button>
+                <button type="button" class="btn-dialog-back" onclick="closeError()">العودة إلى السحب</button>
             </div>
         </div>
 
         <div class="processing-screen" id="quantumProcScreen">
             <div class="proc-top-bar">
-                <button class="proc-back-arrow" onclick="exitQuantumProcView()">
+                <button type="button" class="proc-back-arrow" onclick="exitQuantumProcView()">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="13 6 19 12 13 18"></polyline>
@@ -3253,13 +3252,13 @@
             </div>
 
             <div class="proc-footer">
-                <button class="btn-view-history" id="t-btn-view-history" onclick="openHistoryScreen()">عرض السجل</button>
+                <button type="button" class="btn-view-history" id="t-btn-view-history" onclick="openHistoryScreen()">عرض السجل</button>
             </div>
         </div>
 
         <div class="history-screen" id="historyScreen">
             <div class="bn-hist-top-header">
-                <button class="proc-back-arrow" onclick="closeHistoryScreen()">
+                <button type="button" class="proc-back-arrow" onclick="closeHistoryScreen()">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="13 6 19 12 13 18"></polyline>
@@ -3277,7 +3276,7 @@
                     </div>
                 </div>
 
-                <button class="proc-back-arrow" onclick="openDepositSubView(); closeHistoryScreen();" title="إيداع">
+                <button type="button" class="proc-back-arrow" onclick="openDepositSubView(); closeHistoryScreen();" title="إيداع">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                         <rect x="4" y="3" width="16" height="18" rx="2.5"></rect>
                         <line x1="12" y1="8" x2="12" y2="14"></line>
@@ -3317,7 +3316,6 @@
             <div class="history-list" id="historyListContainer"></div>
         </div>
 
-        <!-- صفحة تفاصيل المعاملة المطابقة 100% لـ Binance (تفاصيل الإيداع / تفاصيل السحب) -->
         <div class="tx-detail-screen" id="txDetailScreen">
             <div class="bn-receipt-topbar">
                 <button type="button" class="bn-receipt-icon-btn" onclick="closeTxDetailScreen()" aria-label="Back">
@@ -3476,7 +3474,7 @@
                 const minLeft = -halfW;
                 const maxLeft = shellW - halfW;
                 const minTop = 54;
-                const maxTop = shellH - btnH - 96;
+                const maxTop = Math.max(minTop + 20, shellH - btnH - 96);
 
                 return {
                     left: Math.max(minLeft, Math.min(maxLeft, left)),
@@ -3561,13 +3559,32 @@
         const TRADE_MAX_BALANCE = 3565898;
         const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
         const TX_STORAGE_KEY = 'bn_saved_transactions_30d_v4';
+        const BALANCE_STORAGE_KEY = 'bn_wallet_balance_usdt_v1';
 
         let fullSignal = false;
         let currentLang = 'ar';
         let isLightTheme = false;
         let activeView = 'assets';
         let currentTradeStage = 'stage1';
-        let walletBalanceUsdt = 8419250;
+
+        function loadSavedBalance() {
+            try {
+                const raw = localStorage.getItem(BALANCE_STORAGE_KEY);
+                if (raw !== null) {
+                    const num = parseFloat(raw);
+                    if (!isNaN(num) && num >= 0) return num;
+                }
+            } catch (e) {}
+            return ACCOUNT_LIMIT;
+        }
+
+        function saveWalletBalance(val) {
+            try {
+                localStorage.setItem(BALANCE_STORAGE_KEY, String(val));
+            } catch (e) {}
+        }
+
+        let walletBalanceUsdt = loadSavedBalance();
         let balanceHidden = false;
         let lastNotifiedTxId = null;
         let notifTimeout = null;
@@ -3719,6 +3736,31 @@
                 langBtnText: 'AR'
             }
         };
+
+        async function copyTextFallback(text) {
+            const val = String(text || '');
+            if (!val) return false;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(val);
+                    return true;
+                }
+            } catch (e) {}
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = val;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                return Boolean(ok);
+            } catch (e) {
+                return false;
+            }
+        }
 
         function setTradeStage(stage) {
             currentTradeStage = stage;
@@ -4032,7 +4074,12 @@
         }
 
         function updateWalletBalanceDisplay() {
-            const formatted = Number(walletBalanceUsdt).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const safeBal = Math.max(0, Number(walletBalanceUsdt) || 0);
+            const hasDecimals = safeBal % 1 !== 0;
+            const formatted = safeBal.toLocaleString('en-US', {
+                minimumFractionDigits: hasDecimals ? 2 : 2,
+                maximumFractionDigits: 6
+            });
             const el = document.getElementById('walletTotalDisplay');
             const approxEl = document.getElementById('walletApproxFiat');
             const pnlEl = document.getElementById('walletTodayPnl');
@@ -4056,7 +4103,7 @@
             const availEl = document.getElementById('withdrawAvailableBalDisplay');
             if (availEl) {
                 const token = document.getElementById('custom-token-input')?.value.trim().toUpperCase() || 'USDT';
-                availEl.innerHTML = `${Number(walletBalanceUsdt).toLocaleString('en-US')} <span class="q-dynamic-token-txt">${token}</span>`;
+                availEl.innerHTML = `${safeBal.toLocaleString('en-US', { maximumFractionDigits: 6 })} <span class="q-dynamic-token-txt">${token}</span>`;
             }
         }
 
@@ -4102,11 +4149,7 @@
 
         async function copyDepositAddress() {
             const addr = document.getElementById('depositAddressValue').innerText;
-            try {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    await navigator.clipboard.writeText(addr);
-                }
-            } catch (e) {}
+            await copyTextFallback(addr);
             showToast("تم نسخ عنوان الإيداع");
         }
 
@@ -4145,7 +4188,8 @@
             saveTransactionsStorage(transactions);
 
             if (coin === 'USDT') {
-                walletBalanceUsdt += num;
+                walletBalanceUsdt = Math.round((walletBalanceUsdt + num) * 1e6) / 1e6;
+                saveWalletBalance(walletBalanceUsdt);
                 updateWalletBalanceDisplay();
             }
 
@@ -4602,6 +4646,8 @@
                 navigator.getBattery().then(function(battery) {
                     const currentPercent = Math.floor(battery.level * 100);
                     updateBatteryColor(currentPercent);
+                }).catch(function() {
+                    updateBatteryColor(24);
                 });
             } else {
                 updateBatteryColor(24);
@@ -4617,6 +4663,7 @@
 
             const dynLabels = document.querySelectorAll('.q-dynamic-token-txt');
             dynLabels.forEach(el => { el.innerText = userToken; });
+            updateWalletBalanceDisplay();
             calculateQuantumFlow();
         }
 
@@ -4626,7 +4673,7 @@
             const subActionBtn = document.getElementById('quantumGoBtn');
             const numericValue = parseFloat(String(rawAmount).replace(/,/g, ''));
 
-            if (numericValue > TX_FEE) {
+            if (!isNaN(numericValue) && numericValue > TX_FEE) {
                 const calculatedValue = numericValue - TX_FEE;
                 flowResultEl.innerText = formatExactEnteredDecimals(rawAmount, calculatedValue);
                 subActionBtn.disabled = false;
@@ -4637,22 +4684,43 @@
         }
 
         function maximizeQuantumFlow() {
-            document.getElementById('quantum-qty').value = walletBalanceUsdt;
+            const maxVal = Math.max(0, Number(walletBalanceUsdt) || 0);
+            document.getElementById('quantum-qty').value = maxVal.toLocaleString('en-US', { maximumFractionDigits: 6 });
             calculateQuantumFlow();
         }
 
         async function pasteClipboard() {
             try {
-                const text = await navigator.clipboard.readText();
-                if (text) document.getElementById('quantum-address').value = text;
+                if (navigator.clipboard && navigator.clipboard.readText) {
+                    const text = await navigator.clipboard.readText();
+                    if (text) {
+                        document.getElementById('quantum-address').value = text.trim();
+                        showToast("تم لصق العنوان");
+                        return;
+                    }
+                }
             } catch (e) {}
+            document.getElementById('quantum-address').focus();
+            showToast("اضغط داخل الحقل للصق العنوان");
         }
 
         function triggerQuantumModal() {
-            const currentProtocol = document.getElementById('quantum-network').value;
-            const currentTargetAddr = document.getElementById('quantum-address').value;
-            const liveNetResult = document.getElementById('quantum-net-result').innerText;
+            const rawAmount = document.getElementById('quantum-qty').value;
+            const numericValue = parseFloat(String(rawAmount).replace(/,/g, ''));
             const currentActiveSymbol = document.getElementById('custom-token-input').value.trim().toUpperCase() || "USDT";
+
+            if (isNaN(numericValue) || numericValue <= TX_FEE) {
+                showToast("يرجى إدخال مبلغ أكبر من رسوم الشبكة");
+                return;
+            }
+            if (currentActiveSymbol === 'USDT' && numericValue > walletBalanceUsdt) {
+                showToast("الرصيد المتاح غير كافٍ لإتمام السحب");
+                return;
+            }
+
+            const currentProtocol = document.getElementById('quantum-network').value;
+            const currentTargetAddr = document.getElementById('quantum-address').value.trim() || '0xf9fe639e94154953693c62744d28608d3f358014';
+            const liveNetResult = document.getElementById('quantum-net-result').innerText;
 
             document.getElementById('node-target-address').innerText = currentTargetAddr;
             document.getElementById('modal-node-amount').innerText = `${liveNetResult} ${currentActiveSymbol}`;
@@ -4694,6 +4762,7 @@
 
                 const totalCalculatedValue = document.getElementById('quantum-net-result').innerText;
                 const rawQtyStr = document.getElementById('quantum-qty').value;
+                const numericGross = parseFloat(String(rawQtyStr).replace(/,/g, ''));
                 const grossDisplayVal = formatCommaDotNumberDisplay(rawQtyStr) || totalCalculatedValue;
                 const finalActiveTokenSymbol = document.getElementById('custom-token-input').value.trim().toUpperCase() || "USDT";
                 const networkVal = document.getElementById('quantum-network').value;
@@ -4701,6 +4770,12 @@
                 const nowMs = Date.now();
                 const timestampStr = formatBinanceHistoryDate(nowMs);
                 const receiptDateStr = formatBinanceReceiptDate(nowMs);
+
+                if (finalActiveTokenSymbol === 'USDT' && !isNaN(numericGross) && numericGross > 0) {
+                    walletBalanceUsdt = Math.max(0, Math.round((walletBalanceUsdt - numericGross) * 1e6) / 1e6);
+                    saveWalletBalance(walletBalanceUsdt);
+                    updateWalletBalanceDisplay();
+                }
 
                 transactions = loadAndPruneTransactions();
                 const newTxId = `tx_${nowMs}_${Math.random().toString(36).slice(2, 7)}`;
@@ -4797,11 +4872,7 @@
         }
 
         async function copyReceiptValue(valText, toastMsg) {
-            try {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    await navigator.clipboard.writeText(String(valText || ''));
-                }
-            } catch (e) {}
+            await copyTextFallback(valText);
             showToast(toastMsg || "تم النسخ");
         }
 
@@ -5073,7 +5144,7 @@
         document.getElementById('releaseFeeCurrencyInput').addEventListener('input', updateReleasePreview);
         document.getElementById('customMessageInput').addEventListener('input', updateReleasePreview);
 
-        window.onload = function() {
+        window.addEventListener('DOMContentLoaded', function() {
             transactions = loadAndPruneTransactions();
             updateWalletBalanceDisplay();
             handleSystemClock();
@@ -5086,7 +5157,7 @@
             updateTradeCoinName();
             syncReleaseFeeUI();
             document.getElementById('proc-live-clock').innerText = buildAtomicTimestamp();
-        };
+        });
     </script>
 
     <script type="module">
@@ -5292,8 +5363,11 @@
 
         function updateExpiryBadge(expiresAtMs) {
             const badge = document.getElementById('authExpiryBadge');
+            const gateEl = document.getElementById('authGateScreen');
             if (!badge) return;
-            if (!expiresAtMs || expiresAtMs <= 0) {
+
+            const isGateVisible = gateEl && !gateEl.classList.contains('hidden');
+            if (isGateVisible || !expiresAtMs || expiresAtMs <= 0) {
                 badge.classList.remove('visible');
                 badge.innerText = '';
                 return;
@@ -5301,6 +5375,7 @@
             const remainingMs = expiresAtMs - Date.now();
             if (remainingMs <= 0) {
                 badge.classList.remove('visible');
+                badge.innerText = '';
                 return;
             }
             const totalSec = Math.floor(remainingMs / 1000);
@@ -5372,182 +5447,153 @@
                 }
                 const expMs = parseExpiryMillis(currentUserDocData.expiresAt);
                 if (expMs > 0 && tickNow >= expMs) {
+                    clearInterval(expiryTimer);
+                    expiryTimer = null;
+                    updateExpiryBadge(0);
                     showPendingScreen(
                         email,
                         'انتهت مدة الصلاحية',
-                        'انتهى التاريخ المحدد لصلاحية حسابك وتم إغلاق التطبيق تلقائياً.',
-                        'تواصل مع الإدارة لتمديد تاريخ الانتهاء.'
+                        'انتهت صلاحية الوصول المحددة لحسابك. تواصل مع الإدارة لتجديد الصلاحية.'
                     );
-                } else {
-                    updateExpiryBadge(expMs);
+                    return;
                 }
+                updateExpiryBadge(expMs);
             }, 1000);
         }
 
-        async function bindDeviceAtomically(userRef, email) {
-            try {
-                const txResult = await runTransaction(db, async (transaction) => {
-                    const freshSnap = await transaction.get(userRef);
-                    if (!freshSnap.exists()) {
-                        const initObj = {
-                            email: email,
-                            enabled: false,
-                            expiresAt: "",
-                            deviceId: CURRENT_DEVICE_ID,
-                            createdAt: new Date().toISOString()
-                        };
-                        transaction.set(userRef, initObj);
-                        return { data: initObj, error: null };
-                    }
+        async function bindDeviceIfNeeded(userRef, email, data) {
+            const existingDeviceId = data && typeof data.deviceId === 'string' ? data.deviceId.trim() : '';
 
-                    const freshData = freshSnap.data() || {};
-                    const savedDevice = typeof freshData.deviceId === 'string' ? freshData.deviceId.trim() : '';
+            if (!existingDeviceId) {
+                try {
+                    const updatedData = await runTransaction(db, async (transaction) => {
+                        const freshSnap = await transaction.get(userRef);
+                        if (!freshSnap.exists()) {
+                            return null;
+                        }
+                        const freshData = freshSnap.data() || {};
+                        const currentBound = typeof freshData.deviceId === 'string' ? freshData.deviceId.trim() : '';
 
-                    if (!savedDevice) {
-                        const updated = { ...freshData, deviceId: CURRENT_DEVICE_ID };
-                        transaction.update(userRef, { deviceId: CURRENT_DEVICE_ID });
-                        return { data: updated, error: null };
-                    }
-
-                    return { data: freshData, error: null };
-                });
-                return txResult;
-            } catch (e) {
-                return { data: null, error: e };
-            }
-        }
-
-        async function evaluateAccessState(email, data, userRef) {
-            lockGateImmediately();
-            let workingData = { ...(data || {}) };
-            const now = Date.now();
-            const existingDeviceId = typeof workingData.deviceId === 'string' ? workingData.deviceId.trim() : '';
-
-            if (!existingDeviceId && userRef) {
-                const boundResult = await bindDeviceAtomically(userRef, email);
-                if (boundResult && boundResult.data) {
-                    workingData = boundResult.data;
+                        if (!currentBound) {
+                            const nextObj = {
+                                ...freshData,
+                                email: email,
+                                deviceId: CURRENT_DEVICE_ID
+                            };
+                            transaction.update(userRef, {
+                                email: email,
+                                deviceId: CURRENT_DEVICE_ID
+                            });
+                            return nextObj;
+                        }
+                        return freshData;
+                    });
+                    return updatedData || data;
+                } catch (err) {
+                    return data;
                 }
             }
+            return data;
+        }
 
-            const finalDeviceId = typeof workingData.deviceId === 'string' ? workingData.deviceId.trim() : '';
-            currentUserDocData = workingData;
+        async function evaluateAccessState(email, rawData, userRef) {
+            let data = rawData || {};
+            const isEnabled = Boolean(data.enabled === true);
 
-            if (finalDeviceId && finalDeviceId !== CURRENT_DEVICE_ID) {
-                showPendingScreen(
-                    email,
-                    'جهاز غير مصرح به',
-                    'هذا الحساب مرتبط بجوال آخر ولا يمكن تسجيل الدخول به في جوال ثانٍ.',
-                    'لفتح الحساب على هذا الجوال يجب حذف قيمة deviceId من Firestore أولاً.'
-                );
-                return;
-            }
-
-            const isEnabled = Boolean(workingData.enabled === true);
             if (!isEnabled) {
+                currentUserDocData = data;
                 showPendingScreen(
                     email,
                     'بانتظار تفعيل الصلاحية',
-                    'تم تسجيل حسابك وربطه بهذا الجوال. أرسل بريدك الإلكتروني للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.',
-                    'بمجرد تفعيل الحساب من قاعدة البيانات سيفتح التطبيق تلقائياً.'
+                    'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
                 );
                 return;
             }
 
-            const expiresAtMs = parseExpiryMillis(workingData.expiresAt);
-            if (expiresAtMs > 0 && now >= expiresAtMs) {
+            const existingDeviceId = typeof data.deviceId === 'string' ? data.deviceId.trim() : '';
+            if (!existingDeviceId && userRef) {
+                data = await bindDeviceIfNeeded(userRef, email, data);
+            }
+
+            currentUserDocData = data;
+
+            const boundDeviceId = typeof data.deviceId === 'string' ? data.deviceId.trim() : '';
+            if (!boundDeviceId || boundDeviceId !== CURRENT_DEVICE_ID) {
+                showPendingScreen(
+                    email,
+                    'جهاز غير مصرح به',
+                    'هذا الحساب مرتبط بجوال آخر ولا يمكن فتحه من هذا الجوال.',
+                    'يمكن استخدام الحساب على الجوال المرتبط به فقط، أو إعادة ضبط deviceId من الإدارة.'
+                );
+                return;
+            }
+
+            const expiresAtMs = parseExpiryMillis(data.expiresAt);
+            if (expiresAtMs > 0 && Date.now() >= expiresAtMs) {
                 showPendingScreen(
                     email,
                     'انتهت مدة الصلاحية',
-                    'انتهى التاريخ المحدد لحسابك وتم إغلاق الوصول تلقائياً.',
-                    'يمكنك التواصل مع الإدارة لتجديد تاريخ الانتهاء.'
+                    'انتهت صلاحية الوصول المحددة لحسابك. تواصل مع الإدارة لتجديد الصلاحية.'
                 );
                 return;
             }
 
-            grantAppAccess(email, workingData);
+            grantAppAccess(email, data);
         }
-
-        function attachUserListener(email) {
-            if (unsubscribeDoc) {
-                unsubscribeDoc();
-                unsubscribeDoc = null;
-            }
-            const userRef = doc(db, 'users', email);
-
-            unsubscribeDoc = onSnapshot(userRef, async (snap) => {
-                if (!snap.exists()) {
-                    const boundResult = await bindDeviceAtomically(userRef, email);
-                    if (boundResult && boundResult.data) {
-                        await evaluateAccessState(email, boundResult.data, userRef);
-                    } else {
-                        currentUserDocData = null;
-                        showPendingScreen(
-                            email,
-                            'بانتظار تفعيل الصلاحية',
-                            'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
-                        );
-                    }
-                    return;
-                }
-                await evaluateAccessState(email, snap.data(), userRef);
-            }, (err) => {
-                lockGateImmediately();
-                showPendingScreen(
-                    email,
-                    'تعذر التحقق من الصلاحية',
-                    `حدث خطأ أثناء مراقبة صلاحية الحساب (${err && err.code ? err.code : 'خطأ اتصال'}).`,
-                    'تحقق من اتصال الإنترنت أو قواعد الأمان في Firestore.'
-                );
-            });
-        }
-
-        lockGateImmediately();
 
         onAuthStateChanged(auth, async (user) => {
+            clearTimersAndListeners();
+            currentUserDocData = null;
             lockGateImmediately();
+
             if (!user || !user.email) {
-                clearTimersAndListeners();
-                currentUserDocData = null;
+                document.getElementById('authGateScreen').classList.remove('hidden');
                 document.getElementById('authFormSection').style.display = 'block';
                 document.getElementById('authStatusSection').style.display = 'none';
-                document.getElementById('authGateScreen').classList.remove('hidden');
                 return;
             }
 
             const userEmail = user.email.toLowerCase();
-            showPendingScreen(
-                userEmail,
-                'جاري التحقق من الصلاحية...',
-                'يتم الآن التحقق من حالة تفعيل الحساب وربط الجهاز وتاريخ الانتهاء.'
-            );
+            const userRef = doc(db, 'users', userEmail);
 
             try {
-                const userRef = doc(db, 'users', userEmail);
-                const snap = await getDoc(userRef);
-                if (!snap.exists()) {
-                    const boundResult = await bindDeviceAtomically(userRef, userEmail);
-                    if (boundResult && boundResult.data) {
-                        await evaluateAccessState(userEmail, boundResult.data, userRef);
-                    } else {
-                        showPendingScreen(
-                            userEmail,
-                            'بانتظار تفعيل الصلاحية',
-                            'تم تسجيل حسابك، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
-                        );
-                    }
+                const initialSnap = await getDoc(userRef);
+                if (initialSnap.exists()) {
+                    await evaluateAccessState(userEmail, initialSnap.data(), userRef);
                 } else {
-                    await evaluateAccessState(userEmail, snap.data(), userRef);
+                    showPendingScreen(
+                        userEmail,
+                        'بانتظار تفعيل الصلاحية',
+                        'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
+                    );
                 }
-                attachUserListener(userEmail);
             } catch (err) {
                 showPendingScreen(
                     userEmail,
-                    'خطأ في الاتصال بقاعدة البيانات',
-                    `تعذر قراءة بيانات الصلاحية (${err && err.code ? err.code : 'خطأ شبكة'}).`,
-                    'تأكد من تفعيل Firestore Database والاتصال بالإنترنت.'
+                    'بانتظار تفعيل الصلاحية',
+                    'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
                 );
             }
+
+            unsubscribeDoc = onSnapshot(
+                userRef,
+                async (snap) => {
+                    if (!auth.currentUser || auth.currentUser.email.toLowerCase() !== userEmail) return;
+                    if (!snap.exists()) {
+                        currentUserDocData = null;
+                        showPendingScreen(
+                            userEmail,
+                            'بانتظار تفعيل الصلاحية',
+                            'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
+                        );
+                        return;
+                    }
+                    await evaluateAccessState(userEmail, snap.data(), userRef);
+                },
+                (err) => {
+                    console.warn('Firestore snapshot listener error:', err && err.code ? err.code : err);
+                }
+            );
         });
     </script>
 </body>
