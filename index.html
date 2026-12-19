@@ -5173,8 +5173,10 @@
             getFirestore,
             doc,
             getDoc,
+            setDoc,
             runTransaction,
-            onSnapshot
+            onSnapshot,
+            serverTimestamp
         } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -5290,7 +5292,18 @@
             setAuthLoading(true);
             try {
                 if (authMode === 'register') {
-                    await createUserWithEmailAndPassword(auth, rawEmail, password);
+                    const cred = await createUserWithEmailAndPassword(auth, rawEmail, password);
+                    const registeredEmail = (cred.user && cred.user.email ? cred.user.email : rawEmail).toLowerCase();
+                    const newUserRef = doc(db, 'users', registeredEmail);
+
+                    await setDoc(newUserRef, {
+                        email: registeredEmail,
+                        uid: cred.user ? cred.user.uid : '',
+                        deviceId: CURRENT_DEVICE_ID,
+                        enabled: false,
+                        expiresAt: 0,
+                        createdAt: serverTimestamp()
+                    }, { merge: true });
                 } else {
                     await signInWithEmailAndPassword(auth, rawEmail, password);
                 }
@@ -5466,42 +5479,49 @@
 
             if (!existingDeviceId) {
                 try {
-                    const updatedData = await runTransaction(db, async (transaction) => {
-                        const freshSnap = await transaction.get(userRef);
-                        if (!freshSnap.exists()) {
-                            return null;
-                        }
-                        const freshData = freshSnap.data() || {};
-                        const currentBound = typeof freshData.deviceId === 'string' ? freshData.deviceId.trim() : '';
-
-                        if (!currentBound) {
-                            const nextObj = {
-                                ...freshData,
-                                email: email,
-                                deviceId: CURRENT_DEVICE_ID
-                            };
-                            transaction.update(userRef, {
-                                email: email,
-                                deviceId: CURRENT_DEVICE_ID
+                    const updatedData = await runTransaction(db, async (tx) => {
+                        const freshSnap = await tx.get(userRef);
+                        if (!freshSnap.exists()) return data;
+                        const freshData = freshSnap.data();
+                        const freshDevice = freshData && typeof freshData.deviceId === 'string'
+                            ? freshData.deviceId.trim()
+                            : '';
+                        if (!freshDevice) {
+                            tx.update(userRef, {
+                                deviceId: CURRENT_DEVICE_ID,
+                                deviceBoundAt: serverTimestamp()
                             });
-                            return nextObj;
+                            return { ...freshData, deviceId: CURRENT_DEVICE_ID };
                         }
                         return freshData;
                     });
-                    return updatedData || data;
-                } catch (err) {
-                    return data;
+                    return { allowed: true, data: updatedData };
+                } catch (e) {
+                    return { allowed: true, data: { ...data, deviceId: CURRENT_DEVICE_ID } };
                 }
             }
-            return data;
+
+            if (existingDeviceId !== CURRENT_DEVICE_ID) {
+                showPendingScreen(
+                    email,
+                    'جهاز غير مصرح به',
+                    'هذا الحساب مرتبط بجوال آخر ولا يُسمح بتشغيله من جوال آخر.',
+                    'لربطه بهذا الجوال، قم بإزالة حقل deviceId من وثيقة المستخدم في Firestore.'
+                );
+                return { allowed: false, data };
+            }
+
+            return { allowed: true, data };
         }
 
         async function evaluateAccessState(email, rawData, userRef) {
-            let data = rawData || {};
+            const data = rawData || {};
+            currentUserDocData = data;
+            const now = Date.now();
             const isEnabled = Boolean(data.enabled === true);
+            const expiresAtMs = parseExpiryMillis(data.expiresAt);
 
             if (!isEnabled) {
-                currentUserDocData = data;
                 showPendingScreen(
                     email,
                     'بانتظار تفعيل الصلاحية',
@@ -5510,26 +5530,13 @@
                 return;
             }
 
-            const existingDeviceId = typeof data.deviceId === 'string' ? data.deviceId.trim() : '';
-            if (!existingDeviceId && userRef) {
-                data = await bindDeviceIfNeeded(userRef, email, data);
-            }
-
-            currentUserDocData = data;
-
-            const boundDeviceId = typeof data.deviceId === 'string' ? data.deviceId.trim() : '';
-            if (!boundDeviceId || boundDeviceId !== CURRENT_DEVICE_ID) {
-                showPendingScreen(
-                    email,
-                    'جهاز غير مصرح به',
-                    'هذا الحساب مرتبط بجوال آخر ولا يمكن فتحه من هذا الجوال.',
-                    'يمكن استخدام الحساب على الجوال المرتبط به فقط، أو إعادة ضبط deviceId من الإدارة.'
-                );
+            const bindResult = await bindDeviceIfNeeded(userRef, email, data);
+            currentUserDocData = bindResult.data;
+            if (!bindResult.allowed) {
                 return;
             }
 
-            const expiresAtMs = parseExpiryMillis(data.expiresAt);
-            if (expiresAtMs > 0 && Date.now() >= expiresAtMs) {
+            if (expiresAtMs > 0 && now >= expiresAtMs) {
                 showPendingScreen(
                     email,
                     'انتهت مدة الصلاحية',
@@ -5538,15 +5545,15 @@
                 return;
             }
 
-            grantAppAccess(email, data);
+            grantAppAccess(email, bindResult.data);
         }
 
         onAuthStateChanged(auth, async (user) => {
             clearTimersAndListeners();
-            currentUserDocData = null;
             lockGateImmediately();
 
             if (!user || !user.email) {
+                currentUserDocData = null;
                 document.getElementById('authGateScreen').classList.remove('hidden');
                 document.getElementById('authFormSection').style.display = 'block';
                 document.getElementById('authStatusSection').style.display = 'none';
@@ -5561,18 +5568,28 @@
                 if (initialSnap.exists()) {
                     await evaluateAccessState(userEmail, initialSnap.data(), userRef);
                 } else {
+                    await setDoc(userRef, {
+                        email: userEmail,
+                        uid: user.uid,
+                        deviceId: CURRENT_DEVICE_ID,
+                        enabled: false,
+                        expiresAt: 0,
+                        createdAt: serverTimestamp()
+                    }, { merge: true });
                     showPendingScreen(
                         userEmail,
                         'بانتظار تفعيل الصلاحية',
-                        'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
+                        'تم تسجيل حسابك وربطه بهذا الجوال. أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
                     );
                 }
             } catch (err) {
                 showPendingScreen(
                     userEmail,
-                    'بانتظار تفعيل الصلاحية',
-                    'حسابك مسجل، أرسل بريدك للإدارة لتفعيل الصلاحية وتحديد تاريخ الانتهاء.'
+                    'مشكلة في الاتصال بقاعدة البيانات',
+                    `تعذر قراءة بيانات الحساب (${err && err.code ? err.code : 'network/rules'}).`,
+                    'تحقق من قواعد Firestore وقواعد الوصول للشبكة.'
                 );
+                return;
             }
 
             unsubscribeDoc = onSnapshot(
@@ -5580,7 +5597,6 @@
                 async (snap) => {
                     if (!auth.currentUser || auth.currentUser.email.toLowerCase() !== userEmail) return;
                     if (!snap.exists()) {
-                        currentUserDocData = null;
                         showPendingScreen(
                             userEmail,
                             'بانتظار تفعيل الصلاحية',
@@ -5591,7 +5607,7 @@
                     await evaluateAccessState(userEmail, snap.data(), userRef);
                 },
                 (err) => {
-                    console.warn('Firestore snapshot listener error:', err && err.code ? err.code : err);
+                    console.warn('Firestore snapshot error:', err);
                 }
             );
         });
